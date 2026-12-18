@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Präpositionen">
-<meta name="claude:search" content="A flashcard and quiz app for German prepositions taken from three reading lessons, for Chinese-speaking learners. Learners study each preposition with its case and example sentences, fill prepositions into sentences from the texts, decide between accusative and dative, and fill in the article ending after the preposition. It looks like a purple card box with white index cards.">
+<meta name="claude:search" content="A flashcard and quiz app for German prepositions taken from three reading lessons, for Chinese-speaking learners. Learners study each preposition with its case and its uses in the texts, then fill the missing preposition into the original lesson sentences. It looks like a purple card box with white index cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 </style>
 <div class="app">
 <header class="top">
-  <div><h1>Präpositionen</h1><p>介係詞・格位・詞尾</p></div>
+  <div><h1>Präpositionen</h1><p>介係詞</p></div>
   <div class="seg" id="lesson" role="group" aria-label="選擇課次">
     <button data-l="22" aria-pressed="false">L22</button><button data-l="23" aria-pressed="false">L23</button><button data-l="24" aria-pressed="false">L24</button><button data-l="all" aria-pressed="true">全部</button>
   </div>
@@ -105,9 +105,6 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 .acts .no,.acts .skip{background:var(--boxd);color:var(--on)}
 .acts .skip{font-size:16px}
 .acts .yes{background:var(--on);color:var(--ok)}
-.qtypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--boxd);border-radius:10px;padding:3px;margin-bottom:10px}
-.qtypes button{min-height:40px;border-radius:8px;color:var(--on);font-weight:600;font-size:15px}
-.qtypes button[aria-pressed=true]{background:var(--on);color:var(--btn)}
 .qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
 .qlab{margin:0;font-size:14px;color:var(--mute)}
 .qzh{margin:0;font:15px/1.45 "Noto Sans TC",sans-serif;color:var(--mute)}
@@ -170,86 +167,90 @@ innerhalb:{c:"G",zh:"在…之內",o:"+ Genitiv，或 innerhalb von + Dativ"}
 // p = Präposition, k = Kasus im Satz (A/D), r = Grund bei Wechselpräpositionen (wo/wohin/zeit/fix/fest)
 // s: [Präposition so wie im Text], {Artikelwort für die Endungsübung}
 const X=[
-{l:22,p:"von",k:"D",s:"Das Fleisch kommt nicht [vom] Bauernhof.",zh:"這肉不是來自農場。",o:"vom = von + dem",u:"來源：從…來"},
-{l:22,p:"aus",k:"D",s:"Es kommt direkt [aus] {dem} Chemielabor.",zh:"它直接來自化學實驗室。",u:"來源：從…來"},
-{l:22,p:"in",k:"D",r:"wo",s:"Tiere sieht man [in] {den} Labors nicht.",zh:"在實驗室裡看不到動物。",u:"地點：在…裡"},
-{l:22,p:"aus",k:"D",s:"Kein Kuhmist muss [aus] {den} Labors gebracht werden.",zh:"不必把牛糞從實驗室運出去。",u:"方向：從…裡出來"},
-{l:22,p:"aus",k:"D",s:"[Aus] {dem} Rücken eines Rindes werden Zellen genommen.",zh:"從一頭牛的背部取出細胞。",u:"方向：從…裡出來"},
-{l:22,p:"in",k:"A",r:"wohin",s:"Die Zellen werden [in] {eine} besondere Flüssigkeit gelegt.",zh:"細胞被放進一種特別的液體裡。",u:"方向：放進…裡"},
-{l:22,p:"auf",k:"D",r:"wo",s:"[Auf] Grillpartys kann man es braten und essen.",zh:"在烤肉派對上可以把它煎來吃。",u:"場合：在…上"},
-{l:22,p:"auf",k:"D",r:"wo",s:"Das Klima [auf] {der} Erde ändert sich.",zh:"地球上的氣候在改變。",u:"地點：在…上"},
-{l:22,p:"für",k:"A",s:"Eine Hauptursache [für] {den} Klimawandel ist der Fleischkonsum.",zh:"氣候變遷的一個主要原因是肉類消費。",u:"固定搭配：die Ursache für + Akk"},
-{l:22,p:"an",k:"A",r:"fix",s:"Wir gewöhnen uns [an] Kunstfleisch.",zh:"我們習慣人造肉。",u:"固定搭配：sich gewöhnen an + Akk"},
-{l:22,p:"mit",k:"D",s:"Viele haben ein Problem [mit] {der} Vorstellung.",zh:"很多人對這個想法有疑慮。",u:"固定搭配：ein Problem mit + Dat haben"},
-{l:22,p:"aus",k:"D",s:"Ihre Lebensmittel kommen [aus] {dem} Labor.",zh:"他們的食物來自實驗室。",u:"來源：從…來"},
-{l:22,p:"in",k:"D",r:"wo",s:"[In] vielen Ländern wird das Thema intensiv diskutiert.",zh:"在許多國家，這個議題被熱烈討論。",u:"地點：在…裡"},
-{l:22,p:"aus",k:"D",s:"Der Käse wird nicht [aus] Milch hergestellt.",zh:"這種起司不是用牛奶做的。",o:"aus + 材料：用…做的",u:"材料：用…做的"},
-{l:22,p:"an",k:"D",r:"fix",s:"Die Wissenschaftler haben [an] {der} Entwicklung mitgearbeitet.",zh:"科學家們參與了研發。",u:"固定搭配：mitarbeiten an + Dat"},
-{l:22,p:"von",k:"D",s:"Sie arbeiten an der Entwicklung [von] Kunstfleisch.",zh:"他們致力於人造肉的研發。",u:"所屬：…的"},
-{l:22,p:"in",k:"D",r:"zeit",s:"[In] einigen Jahren kann man das Produkt kaufen.",zh:"幾年後就可以買到這個產品。",o:"in + 時間（未來）：…之後",u:"時間：…之後（未來）"},
-{l:22,p:"in",k:"D",r:"wo",s:"Man kann es [in] {jedem} Supermarkt kaufen.",zh:"在每一家超市都買得到。",u:"地點：在…裡"},
-{l:22,p:"für",k:"A",s:"Natürlich nicht [für] 250 000 Euro.",zh:"當然不是用二十五萬歐元的價格。",o:"für + 價格：以…的價錢",u:"價格：以…的價錢"},
+{l:22,p:"von",k:"D",s:"Denn das Fleisch kommt nicht [vom] Bauernhof, sondern direkt aus dem Chemielabor.",zh:"因為這肉不是來自農場，而是直接來自化學實驗室。",o:"vom = von + dem",u:"來源：從…來"},
+{l:22,p:"aus",k:"D",s:"Denn das Fleisch kommt nicht vom Bauernhof, sondern direkt [aus] dem Chemielabor.",zh:"因為這肉不是來自農場，而是直接來自化學實驗室。",u:"來源：從…來"},
+{l:22,p:"in",k:"D",r:"wo",s:"Tiere hört und sieht man [in] den wissenschaftlichen Labors natürlich nicht.",zh:"在科學實驗室裡當然聽不到也看不到動物。",u:"地點：在…裡"},
+{l:22,p:"aus",k:"D",s:"Keine Kühe müssen gefüttert werden, kein Kuhmist muss [aus] den Labors gebracht werden und kein Tier muss getötet werden.",zh:"不必餵牛，不必把牛糞從實驗室運出去，也不必殺任何動物。",u:"方向：從…裡出來"},
+{l:22,p:"aus",k:"D",s:"Zuerst werden [aus] dem Rücken eines Rindes einige Zellen genommen, die Zellen werden in eine besondere Flüssigkeit gelegt, und dann wartet man.",zh:"首先從一頭牛的背部取出一些細胞，把細胞放進一種特別的液體裡，然後等待。",u:"方向：從…裡出來"},
+{l:22,p:"in",k:"A",r:"wohin",s:"Zuerst werden aus dem Rücken eines Rindes einige Zellen genommen, die Zellen werden [in] eine besondere Flüssigkeit gelegt, und dann wartet man.",zh:"首先從一頭牛的背部取出一些細胞，把細胞放進一種特別的液體裡，然後等待。",u:"方向：放進…裡"},
+{l:22,p:"auf",k:"D",r:"wo",s:"[Auf] Grillpartys kann es wie ein ganz normaler Hamburger gebraten und gegessen werden.",zh:"在烤肉派對上，它可以像一般漢堡一樣煎來吃。",u:"場合：在…上"},
+{l:22,p:"auf",k:"D",r:"wo",s:"Das Klima [auf] der Erde ändert sich, und wir alle wissen, dass wir dagegen etwas tun müssen.",zh:"地球上的氣候在改變，我們都知道必須採取行動。",u:"地點：在…上"},
+{l:22,p:"für",k:"A",s:"Eine Hauptursache [für] den Klimawandel ist die Tatsache, dass weltweit zu viel Fleisch produziert und gegessen wird.",zh:"氣候變遷的一個主要原因是，全世界生產和吃掉的肉太多了。",u:"固定搭配：die Ursache für + Akk"},
+{l:22,p:"an",k:"A",r:"fix",s:"Wir haben deshalb drei Möglichkeiten: Wir essen viel weniger Fleisch, wir essen vegetarisch oder wir gewöhnen uns [an] Kunstfleisch.",zh:"因此我們有三個選擇：少吃很多肉、吃素，或是習慣人造肉。",u:"固定搭配：sich gewöhnen an + Akk"},
+{l:22,p:"mit",k:"D",s:"Viele Menschen haben allerdings ein Problem [mit] der Vorstellung, dass ihre Lebensmittel aus dem Labor kommen.",zh:"不過，很多人無法接受自己的食物來自實驗室這個想法。",u:"固定搭配：ein Problem mit + Dat haben"},
+{l:22,p:"aus",k:"D",s:"Viele Menschen haben allerdings ein Problem mit der Vorstellung, dass ihre Lebensmittel [aus] dem Labor kommen.",zh:"不過，很多人無法接受自己的食物來自實驗室這個想法。",u:"來源：從…來"},
+{l:22,p:"in",k:"D",r:"wo",s:"So wird [in] vielen Ländern das Thema „Kunstkäse“ intensiv diskutiert: Fertigpizzen und andere Lebensmittel enthalten oft Käse, der nicht aus Milch hergestellt wird.",zh:"所以在許多國家，「人造起司」這個議題被熱烈討論：即食披薩和其他食品常含有不是用牛奶做的起司。",u:"地點：在…裡"},
+{l:22,p:"aus",k:"D",s:"So wird in vielen Ländern das Thema „Kunstkäse“ intensiv diskutiert: Fertigpizzen und andere Lebensmittel enthalten oft Käse, der nicht [aus] Milch hergestellt wird.",zh:"所以在許多國家，「人造起司」這個議題被熱烈討論：即食披薩和其他食品常含有不是用牛奶做的起司。",o:"aus + 材料：用…做的",u:"材料：用…做的"},
+{l:22,p:"an",k:"D",r:"fix",s:"Die Wissenschaftler, die [an] der Entwicklung von Kunstfleisch mitgearbeitet haben, sind jedenfalls überzeugt, dass man ihr Produkt in einigen Jahren in jedem Supermarkt so kaufen kann.",zh:"無論如何，參與人造肉研發的科學家們都深信，幾年後在每家超市都買得到他們的產品。",u:"固定搭配：mitarbeiten an + Dat"},
+{l:22,p:"von",k:"D",s:"Die Wissenschaftler, die an der Entwicklung [von] Kunstfleisch mitgearbeitet haben, sind jedenfalls überzeugt, dass man ihr Produkt in einigen Jahren in jedem Supermarkt so kaufen kann.",zh:"無論如何，參與人造肉研發的科學家們都深信，幾年後在每家超市都買得到他們的產品。",u:"所屬：…的"},
+{l:22,p:"in",k:"D",r:"zeit",s:"Die Wissenschaftler, die an der Entwicklung von Kunstfleisch mitgearbeitet haben, sind jedenfalls überzeugt, dass man ihr Produkt [in] einigen Jahren in jedem Supermarkt so kaufen kann.",zh:"無論如何，參與人造肉研發的科學家們都深信，幾年後在每家超市都買得到他們的產品。",o:"in + 時間（未來）：…之後",u:"時間：…之後（未來）"},
+{l:22,p:"in",k:"D",r:"wo",s:"Die Wissenschaftler, die an der Entwicklung von Kunstfleisch mitgearbeitet haben, sind jedenfalls überzeugt, dass man ihr Produkt in einigen Jahren [in] jedem Supermarkt so kaufen kann.",zh:"無論如何，參與人造肉研發的科學家們都深信，幾年後在每家超市都買得到他們的產品。",u:"地點：在…裡"},
+{l:22,p:"für",k:"A",s:"Natürlich nicht [für] 250 000 Euro, sondern viel, viel billiger.",zh:"當然不是二十五萬歐元，而是便宜很多很多。",o:"für + 價格：以…的價錢",u:"價格：以…的價錢"},
 
-{l:23,p:"in",k:"D",r:"wo",s:"Neubeginn [in] {der} Fremde",zh:"在異鄉重新開始",o:"in der Fremde：在異鄉",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"seit",k:"D",s:"[Seit] fünf Wochen ist die Familie auf See.",zh:"這家人已經在海上五個星期了。",o:"seit + 時間：已經…了（到現在還是）",u:"時間：自從…以來（持續到現在）"},
-{l:23,p:"mit",k:"D",s:"Dietrich ist [mit] {seiner} Familie auf See.",zh:"迪特里希和他的家人在海上。",u:"同伴：和…一起"},
-{l:23,p:"auf",k:"D",r:"fest",s:"Dietrich ist mit seiner Familie [auf] See.",zh:"迪特里希和家人在海上。",u:"固定說法：auf See（在海上）"},
+{l:23,p:"in",k:"D",r:"wo",s:"Neubeginn [in] der Fremde",zh:"在異鄉重新開始",o:"in der Fremde：在異鄉",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"seit",k:"D",s:"[Seit] fünf Wochen ist Dietrich Wagner mit seiner Familie auf See.",zh:"迪特里希・華格納和家人已經在海上五個星期了。",o:"seit + 時間：已經…了（到現在還是）",u:"時間：自從…以來（持續到現在）"},
+{l:23,p:"mit",k:"D",s:"Seit fünf Wochen ist Dietrich Wagner [mit] seiner Familie auf See.",zh:"迪特里希・華格納和家人已經在海上五個星期了。",u:"同伴：和…一起"},
+{l:23,p:"auf",k:"D",r:"fest",s:"Seit fünf Wochen ist Dietrich Wagner mit seiner Familie [auf] See.",zh:"迪特里希・華格納和家人已經在海上五個星期了。",u:"固定說法：auf See（在海上）"},
 {l:23,p:"in",k:"D",r:"wo",s:"[In] Bremerhaven haben sie die Reise angetreten.",zh:"他們在不來梅港踏上旅程。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"an",k:"A",r:"fest",s:"Sie sind [an] Bord der Leipzig gegangen.",zh:"他們登上了萊比錫號。",nocase:1,u:"固定說法：an Bord gehen（上船）"},
-{l:23,p:"nach",k:"D",s:"Das Schiff bringt sie [nach] Amerika.",zh:"這艘船帶他們去美國。",u:"方向：往（國家、城市）"},
-{l:23,p:"mit",k:"D",s:"Sie reisen [mit] 500 anderen Auswanderern.",zh:"他們和另外五百名移民一起旅行。",u:"同伴：和…一起"},
-{l:23,p:"in",k:"D",r:"wo",s:"Sie suchen [in] {der} Ferne ihr Glück.",zh:"他們在遠方尋找幸福。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"auf",k:"A",r:"fix",s:"Es ist die Aussicht [auf] {ein} besseres Leben.",zh:"那是對更好生活的期盼。",u:"固定搭配：die Aussicht auf + Akk"},
-{l:23,p:"aus",k:"D",s:"Sie gehen [aus] {ihrer} deutschen Heimat in die Fremde.",zh:"他們離開德國的家鄉，前往異鄉。",u:"方向：從…出來（離開）"},
-{l:23,p:"in",k:"A",r:"wohin",s:"Sie gehen aus ihrer Heimat [in] {die} Fremde.",zh:"他們離開家鄉，前往異鄉。",u:"方向：到…去"},
-{l:23,p:"auf",k:"D",r:"wo",s:"Es gab einen Brand [auf] {der} Austria.",zh:"奧地利號上發生了火災。",u:"地點：在（船）上"},
-{l:23,p:"vor",k:"D",r:"zeit",s:"Das Unglück passierte [vor] einigen Wochen.",zh:"這場災難發生在幾週前。",o:"vor + 時間：…以前",u:"時間：…以前"},
-{l:23,p:"von",k:"D",s:"Nur 80 [von] 500 Menschen wurden gerettet.",zh:"五百人中只有八十人獲救。",u:"部分：…之中的"},
-{l:23,p:"für",k:"A",s:"Es soll genug Land [für] alle geben.",zh:"據說有足夠的土地給所有人。",u:"對象：給…"},
-{l:23,p:"von",k:"D",s:"Er hat das Geld [vom] Schiffseigentümer geliehen.",zh:"他向船東借了錢。",o:"vom = von + dem・sich etwas von jemandem leihen",u:"來源：從（某人）那裡"},
-{l:23,p:"für",k:"A",s:"Er hat das Geld [für] {die} Überfahrt geliehen.",zh:"他借錢來支付渡海的船費。",u:"目的：為了支付…"},
-{l:23,p:"in",k:"D",r:"zeit",s:"[Im] 19. Jahrhundert sind viele Deutsche ausgewandert.",zh:"十九世紀有很多德國人移民。",o:"im = in + dem・in + 世紀、年份、月份",u:"時間：在（某個世紀）"},
-{l:23,p:"nach",k:"D",s:"Viele Deutsche sind [nach] Amerika ausgewandert.",zh:"很多德國人移民到美國。",u:"方向：往（國家、城市）"},
-{l:23,p:"an",k:"D",r:"fix",s:"Ein Grund war der Mangel [an] Lebensmitteln.",zh:"原因之一是糧食不足。",u:"固定搭配：der Mangel an + Dat"},
-{l:23,p:"in",k:"D",r:"wo",s:"Die politische Situation [in] Deutschland war gefährlich.",zh:"德國的政治情勢很危險。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"für",k:"A",s:"Es gab [für] {die} Auswanderer kein Zurück mehr.",zh:"對移民來說已經沒有回頭路了。",u:"對象：對…來說"},
-{l:23,p:"in",k:"D",r:"wo",s:"Sie mussten [in] {ihrer} neuen Heimat Herausforderungen annehmen.",zh:"他們必須在新家鄉接受挑戰。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"in",k:"D",r:"wo",s:"Clemens sitzt [im] Flugzeug.",zh:"克萊門斯坐在飛機上。",o:"im = in + dem",u:"地點：在…裡"},
-{l:23,p:"nach",k:"D",s:"Clemens sitzt im Flugzeug [nach] Chile.",zh:"克萊門斯坐在飛往智利的飛機上。",u:"方向：往（國家、城市）"},
-{l:23,p:"in",k:"D",r:"wo",s:"Er will sich [in] Chile ein neues Leben aufbauen.",zh:"他想在智利建立新生活。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"in",k:"D",r:"wo",s:"Er möchte [im] sozialen Wohnungsbau tätig sein.",zh:"他想從事社會住宅建設。",o:"im = in + dem",u:"領域：在…領域"},
-{l:23,p:"für",k:"A",s:"Er will [für] Menschen Wohnhäuser bauen.",zh:"他想為人們蓋住宅。",u:"對象：為…"},
-{l:23,p:"in",k:"D",r:"wo",s:"Die Menschen haben vorher [in] Slums gewohnt.",zh:"這些人以前住在貧民窟。",u:"地點：在…裡"},
-{l:23,p:"auf",k:"A",r:"fix",s:"Er hat sich [auf] {diesen} Tag vorbereitet.",zh:"他為這一天做了準備。",u:"固定搭配：sich vorbereiten auf + Akk"},
-{l:23,p:"mit",k:"D",s:"[Mit] {einer} gültigen Einreisegenehmigung kann er sich auf sein neues Leben freuen.",zh:"有了有效的入境許可，他可以期待他的新生活了。",u:"條件：有了…；帶著…"},
-{l:23,p:"auf",k:"A",r:"fix",s:"Er kann sich [auf] {sein} neues Leben freuen.",zh:"他可以期待他的新生活。",u:"固定搭配：sich freuen auf + Akk"},
-{l:23,p:"ohne",k:"A",s:"[Ohne] Kontakte wird das anfangs schwierig.",zh:"沒有人脈，一開始會很困難。",u:"缺少：沒有…"},
-{l:23,p:"in",k:"D",r:"wo",s:"Sie wollen irgendwo [im] Ausland neu beginnen.",zh:"他們想在國外某個地方重新開始。",o:"im = in + dem・im Ausland：在國外",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"auf",k:"A",r:"fix",s:"Manche sind neugierig [auf] {ein} Leben im Ausland.",zh:"有些人對國外的生活感到好奇。",u:"固定搭配：neugierig auf + Akk"},
-{l:23,p:"in",k:"A",r:"fix",s:"Sie haben sich [in] {einen} Menschen verliebt.",zh:"他們愛上了一個人。",u:"固定搭配：sich verlieben in + Akk"},
-{l:23,p:"in",k:"D",r:"wo",s:"Der Mensch lebt [in] {einem} anderen Land.",zh:"那個人住在另一個國家。",u:"地點：在（國家、城市、某地）"},
-{l:23,p:"in",k:"A",r:"wohin",s:"Man kann wieder [in] {die} Heimat zurück.",zh:"可以再回到家鄉。",u:"方向：到…去"},
-{l:23,p:"innerhalb",k:"D",s:"Viele kehren [innerhalb] von zwei Jahren zurück.",zh:"很多人在兩年內就回來了。",o:"innerhalb von + Dat，也可以說 innerhalb zweier Jahre（+ Gen）",nocase:1,u:"時間：在…之內"},
-{l:23,p:"nach",k:"D",s:"Drei Viertel kehren [nach] Hause zurück.",zh:"四分之三的人回家了。",u:"固定說法：nach Hause（回家）"},
+{l:23,p:"an",k:"A",r:"fest",s:"Dort sind sie [an] Bord der Leipzig gegangen.",zh:"他們在那裡登上了萊比錫號。",nocase:1,u:"固定說法：an Bord gehen（上船）"},
+{l:23,p:"nach",k:"D",s:"Die Leipzig ist ein Segelschiff, das sie [nach] Amerika bringen soll.",zh:"萊比錫號是一艘要載他們去美國的帆船。",u:"方向：往（國家、城市）"},
+{l:23,p:"mit",k:"D",s:"Gemeinsam [mit] 500 anderen deutschen Auswanderern haben die Wagners ihr Heim verlassen, um in der Ferne ihr Glück zu suchen.",zh:"華格納一家和另外五百名德國移民一起離開家園，到遠方尋找幸福。",u:"同伴：和…一起"},
+{l:23,p:"in",k:"D",r:"wo",s:"Gemeinsam mit 500 anderen deutschen Auswanderern haben die Wagners ihr Heim verlassen, um [in] der Ferne ihr Glück zu suchen.",zh:"華格納一家和另外五百名德國移民一起離開家園，到遠方尋找幸福。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"auf",k:"A",r:"fix",s:"Es ist die Aussicht [auf] ein besseres Leben, die sie aus ihrer deutschen Heimat in die Fremde führt.",zh:"是對更好生活的期盼，帶著他們離開德國家鄉，前往異鄉。",u:"固定搭配：die Aussicht auf + Akk"},
+{l:23,p:"aus",k:"D",s:"Es ist die Aussicht auf ein besseres Leben, die sie [aus] ihrer deutschen Heimat in die Fremde führt.",zh:"是對更好生活的期盼，帶著他們離開德國家鄉，前往異鄉。",u:"方向：從…出來（離開）"},
+{l:23,p:"in",k:"A",r:"wohin",s:"Es ist die Aussicht auf ein besseres Leben, die sie aus ihrer deutschen Heimat [in] die Fremde führt.",zh:"是對更好生活的期盼，帶著他們離開德國家鄉，前往異鄉。",u:"方向：到…去"},
+{l:23,p:"auf",k:"D",r:"wo",s:"Denn immer wieder passiert ein Unglück, wie der Brand [auf] der Austria vor einigen Wochen.",zh:"因為災難一再發生，就像幾週前奧地利號上的火災。",u:"地點：在（船）上"},
+{l:23,p:"vor",k:"D",r:"zeit",s:"Denn immer wieder passiert ein Unglück, wie der Brand auf der Austria [vor] einigen Wochen.",zh:"因為災難一再發生，就像幾週前奧地利號上的火災。",o:"vor + 時間：…以前",u:"時間：…以前"},
+{l:23,p:"von",k:"D",s:"Nur 80 [von] 500 Menschen konnten gerettet werden.",zh:"五百人中只有八十人獲救。",u:"部分：…之中的"},
+{l:23,p:"in",k:"D",r:"wo",s:"Die Wagners wissen nicht genau, was sie [in] Amerika erwartet, sie lassen sich überraschen.",zh:"華格納一家不太清楚在美國等著他們的是什麼，他們就等著瞧。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"für",k:"A",s:"Es soll genug Land [für] alle geben und auch viermal höhere Löhne.",zh:"據說那裡有足夠的土地給所有人，工資也高四倍。",u:"對象：給…"},
+{l:23,p:"von",k:"D",s:"Und nur wenn sich diese Hoffnungen bestätigen, kann Dietrich Wagner das Geld zurückzahlen, das er [vom] Schiffseigentümer für die Überfahrt geliehen hat.",zh:"只有這些希望成真，迪特里希・華格納才能還清他為了船費向船東借的錢。",o:"vom = von + dem・sich etwas von jemandem leihen",u:"來源：從（某人）那裡"},
+{l:23,p:"für",k:"A",s:"Und nur wenn sich diese Hoffnungen bestätigen, kann Dietrich Wagner das Geld zurückzahlen, das er vom Schiffseigentümer [für] die Überfahrt geliehen hat.",zh:"只有這些希望成真，迪特里希・華格納才能還清他為了船費向船東借的錢。",u:"目的：為了支付…"},
+{l:23,p:"in",k:"D",r:"zeit",s:"So wie die Wagners sind [im] 19. Jahrhundert mehr als fünf Millionen Deutsche nach Amerika ausgewandert.",zh:"和華格納一家一樣，十九世紀有超過五百萬德國人移民到美國。",o:"im = in + dem・in + 世紀、年份、月份",u:"時間：在（某個世紀）"},
+{l:23,p:"nach",k:"D",s:"So wie die Wagners sind im 19. Jahrhundert mehr als fünf Millionen Deutsche [nach] Amerika ausgewandert.",zh:"和華格納一家一樣，十九世紀有超過五百萬德國人移民到美國。",u:"方向：往（國家、城市）"},
+{l:23,p:"an",k:"D",r:"fix",s:"Die Gründe waren der Mangel [an] Lebensmitteln, die schlechteren Arbeitsbedingungen, die größere Armut und nicht zuletzt die gefährlichere politische Situation in Deutschland.",zh:"原因是糧食不足、較差的工作條件、更嚴重的貧窮，以及德國更危險的政治情勢。",u:"固定搭配：der Mangel an + Dat"},
+{l:23,p:"in",k:"D",r:"wo",s:"Die Gründe waren der Mangel an Lebensmitteln, die schlechteren Arbeitsbedingungen, die größere Armut und nicht zuletzt die gefährlichere politische Situation [in] Deutschland.",zh:"原因是糧食不足、較差的工作條件、更嚴重的貧窮，以及德國更危險的政治情勢。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"für",k:"A",s:"Meist gab es dann [für] die deutschen Auswanderer aber kein Zurück mehr.",zh:"不過對德國移民來說，大多已經沒有回頭路了。",u:"對象：對…來說"},
+{l:23,p:"in",k:"D",r:"wo",s:"Sie mussten die Herausforderungen [in] ihrer neuen Heimat annehmen und sich bemühen, erfolgreich zu sein.",zh:"他們必須接受新家鄉的挑戰，努力獲得成功。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"in",k:"D",r:"wo",s:"Clemens Tausch sitzt [im] Flugzeug nach Chile.",zh:"克萊門斯・陶希坐在飛往智利的飛機上。",o:"im = in + dem",u:"地點：在…裡"},
+{l:23,p:"nach",k:"D",s:"Clemens Tausch sitzt im Flugzeug [nach] Chile.",zh:"克萊門斯・陶希坐在飛往智利的飛機上。",u:"方向：往（國家、城市）"},
+{l:23,p:"in",k:"D",r:"wo",s:"Seine Absicht ist es, sich [in] Chile ein neues Leben aufzubauen.",zh:"他打算在智利建立新生活。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"in",k:"D",r:"wo",s:"Als selbstständiger Architekt möchte er [im] sozialen Wohnungsbau tätig sein.",zh:"他想以自營建築師的身分從事社會住宅建設。",o:"im = in + dem",u:"領域：在…領域"},
+{l:23,p:"für",k:"A",s:"Es muss schön sein, [für] Menschen Wohnhäuser zu bauen, die vorher in Slums gewohnt haben.",zh:"為以前住在貧民窟的人蓋住宅，一定很美好。",u:"對象：為…"},
+{l:23,p:"in",k:"D",r:"wo",s:"Es muss schön sein, für Menschen Wohnhäuser zu bauen, die vorher [in] Slums gewohnt haben.",zh:"為以前住在貧民窟的人蓋住宅，一定很美好。",u:"地點：在…裡"},
+{l:23,p:"auf",k:"A",r:"fix",s:"Ein ganzes Jahr lang hat er sich [auf] diesen Tag vorbereitet.",zh:"他為這一天準備了整整一年。",u:"固定搭配：sich vorbereiten auf + Akk"},
+{l:23,p:"mit",k:"D",s:"Aber jetzt kann er sich [mit] einer gültigen Einreisegenehmigung auf sein neues, besseres Leben freuen.",zh:"但現在有了有效的入境許可，他可以期待嶄新、更好的生活了。",u:"條件：有了…；帶著…"},
+{l:23,p:"auf",k:"A",r:"fix",s:"Aber jetzt kann er sich mit einer gültigen Einreisegenehmigung [auf] sein neues, besseres Leben freuen.",zh:"但現在有了有效的入境許可，他可以期待嶄新、更好的生活了。",u:"固定搭配：sich freuen auf + Akk"},
+{l:23,p:"ohne",k:"A",s:"[Ohne] Kontakte wird das anfangs sicher schwierig.",zh:"沒有人脈，一開始一定很困難。",u:"缺少：沒有…"},
+{l:23,p:"in",k:"D",r:"wo",s:"Fast 200 000 Menschen verlassen jährlich die deutschsprachigen Länder, um irgendwo [im] Ausland ein neues Leben zu beginnen.",zh:"每年有將近二十萬人離開德語國家，到國外某個地方開始新生活。",o:"im = in + dem・im Ausland：在國外",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"auf",k:"A",r:"fix",s:"Die Motive sind sehr verschieden: Manche Auswanderer suchen einen interessanteren Job, manche sind einfach neugierig [auf] ein Leben im Ausland, andere haben sich in einen Menschen verliebt, der in einem anderen Land lebt.",zh:"動機各不相同：有些移民想找更有趣的工作，有些只是對國外的生活感到好奇，還有些人愛上了住在另一個國家的人。",u:"固定搭配：neugierig auf + Akk"},
+{l:23,p:"in",k:"D",r:"wo",s:"Die Motive sind sehr verschieden: Manche Auswanderer suchen einen interessanteren Job, manche sind einfach neugierig auf ein Leben [im] Ausland, andere haben sich in einen Menschen verliebt, der in einem anderen Land lebt.",zh:"動機各不相同：有些移民想找更有趣的工作，有些只是對國外的生活感到好奇，還有些人愛上了住在另一個國家的人。",o:"im = in + dem",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"in",k:"A",r:"fix",s:"Die Motive sind sehr verschieden: Manche Auswanderer suchen einen interessanteren Job, manche sind einfach neugierig auf ein Leben im Ausland, andere haben sich [in] einen Menschen verliebt, der in einem anderen Land lebt.",zh:"動機各不相同：有些移民想找更有趣的工作，有些只是對國外的生活感到好奇，還有些人愛上了住在另一個國家的人。",u:"固定搭配：sich verlieben in + Akk"},
+{l:23,p:"in",k:"D",r:"wo",s:"Die Motive sind sehr verschieden: Manche Auswanderer suchen einen interessanteren Job, manche sind einfach neugierig auf ein Leben im Ausland, andere haben sich in einen Menschen verliebt, der [in] einem anderen Land lebt.",zh:"動機各不相同：有些移民想找更有趣的工作，有些只是對國外的生活感到好奇，還有些人愛上了住在另一個國家的人。",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"in",k:"A",r:"wohin",s:"Wenn der Neustart im Ausland nicht klappt, kann man wieder [in] die Heimat zurück.",zh:"如果在國外重新開始不順利，還可以回到家鄉。",u:"方向：到…去"},
+{l:23,p:"in",k:"D",r:"wo",s:"Wenn der Neustart [im] Ausland nicht klappt, kann man wieder in die Heimat zurück.",zh:"如果在國外重新開始不順利，還可以回到家鄉。",o:"im = in + dem",u:"地點：在（國家、城市、某地）"},
+{l:23,p:"innerhalb",k:"D",s:"Drei Viertel der Auswanderer kehren [innerhalb] von zwei Jahren nach Hause zurück.",zh:"四分之三的移民在兩年內就回家了。",o:"innerhalb von + Dat，也可以說 innerhalb zweier Jahre（+ Gen）",nocase:1,u:"時間：在…之內"},
+{l:23,p:"von",k:"D",s:"Drei Viertel der Auswanderer kehren innerhalb [von] zwei Jahren nach Hause zurück.",zh:"四分之三的移民在兩年內就回家了。",u:"固定搭配：innerhalb von + Dat"},
+{l:23,p:"nach",k:"D",s:"Drei Viertel der Auswanderer kehren innerhalb von zwei Jahren [nach] Hause zurück.",zh:"四分之三的移民在兩年內就回家了。",u:"固定說法：nach Hause（回家）"},
 
-{l:24,p:"vor",k:"D",r:"zeit",s:"[Vor] zwei Monaten hat sie Dirk kennengelernt.",zh:"她兩個月前認識了德克。",o:"vor + 時間：…以前",u:"時間：…以前"},
-{l:24,p:"bei",k:"D",s:"Sie hat ihn [bei] {der} Eröffnung einer Ausstellung kennengelernt.",zh:"她在一場展覽的開幕式上認識了他。",u:"場合：在…（活動）上"},
-{l:24,p:"über",k:"A",r:"fix",s:"Sie hat einen Vortrag [über] {den} Künstler gehalten.",zh:"她發表了一場關於那位藝術家的演講。",o:"über + Akk：關於",u:"主題：關於…"},
-{l:24,p:"mit",k:"D",s:"Ein großer Typ [mit] dunklen Augen.",zh:"一個有著深色眼睛的高個子男人。",o:"mit：帶有（外表特徵）",u:"特徵：有著…"},
-{l:24,p:"bei",k:"D",s:"[Beim] Büfett war er plötzlich hinter ihr.",zh:"在自助餐檯旁，他突然站在她後面。",o:"beim = bei + dem",u:"地點：在…旁邊"},
-{l:24,p:"hinter",k:"D",r:"wo",s:"Beim Büfett war er plötzlich [hinter] ihr.",zh:"在自助餐檯旁，他突然站在她後面。",u:"位置：在…後面"},
-{l:24,p:"auf",k:"D",r:"wo",s:"Er hat einen Freund [auf] {dem} Heimweg getroffen.",zh:"他在回家的路上遇到一個朋友。",o:"auf dem Heimweg：在回家路上",u:"途中：在（路）上"},
-{l:24,p:"von",k:"D",s:"Er war auf dem Heimweg [von] {der} Arbeit.",zh:"他正在下班回家的路上。",u:"起點：從…"},
+{l:24,p:"vor",k:"D",r:"zeit",s:"[Vor] zwei Monaten hat sie Dirk kennengelernt, bei der Eröffnung einer Ausstellung.",zh:"兩個月前，她在一場展覽的開幕式上認識了德克。",o:"vor + 時間：…以前",u:"時間：…以前"},
+{l:24,p:"bei",k:"D",s:"Vor zwei Monaten hat sie Dirk kennengelernt, [bei] der Eröffnung einer Ausstellung.",zh:"兩個月前，她在一場展覽的開幕式上認識了德克。",u:"場合：在…（活動）上"},
+{l:24,p:"über",k:"A",r:"fix",s:"Sie hatte als Museumsleiterin die Besucher begrüßt und einen kurzen Vortrag [über] den Künstler gehalten.",zh:"她以博物館館長的身分迎接來賓，並發表了一場關於那位藝術家的簡短演講。",o:"über + Akk：關於",u:"主題：關於…"},
+{l:24,p:"mit",k:"D",s:"Ein großer, schlanker Typ [mit] dunklen Augen.",zh:"一個高大苗條、有著深色眼睛的男人。",o:"mit：帶有（外表特徵）",u:"特徵：有著…"},
+{l:24,p:"bei",k:"D",s:"[Beim] Büfett war er plötzlich hinter ihr, und dann hat er sie angesprochen.",zh:"在自助餐檯旁，他突然出現在她身後，然後跟她搭話。",o:"beim = bei + dem",u:"地點：在…旁邊"},
+{l:24,p:"hinter",k:"D",r:"wo",s:"Beim Büfett war er plötzlich [hinter] ihr, und dann hat er sie angesprochen.",zh:"在自助餐檯旁，他突然出現在她身後，然後跟她搭話。",u:"位置：在…後面"},
+{l:24,p:"auf",k:"D",r:"wo",s:"Ein Freund, dem er [auf] dem Heimweg von der Arbeit begegnet war, hatte ihm die Einladung gegeben.",zh:"他下班回家的路上遇到一個朋友，是那個朋友給了他邀請函。",o:"auf dem Heimweg：在回家路上",u:"途中：在（路）上"},
+{l:24,p:"von",k:"D",s:"Ein Freund, dem er auf dem Heimweg [von] der Arbeit begegnet war, hatte ihm die Einladung gegeben.",zh:"他下班回家的路上遇到一個朋友，是那個朋友給了他邀請函。",u:"起點：從…"},
 {l:24,p:"von",k:"D",s:"Er hatte keine Ahnung [von] Kunst.",zh:"他對藝術一竅不通。",u:"固定搭配：keine Ahnung von + Dat haben"},
-{l:24,p:"vor",k:"D",r:"fest",s:"Er hatte [vor] Kurzem sein Studium beendet.",zh:"他不久前剛完成學業。",u:"固定說法：vor Kurzem（不久前）"},
-{l:24,p:"für",k:"A",s:"Er arbeitete [für] {eine} Versicherung.",zh:"他在一家保險公司工作。",o:"für eine Firma arbeiten：為某公司工作",u:"對象：為…（工作）"},
-{l:24,p:"zu",k:"D",s:"Er lud sie [zu] {einem} Abendessen ein.",zh:"他邀請她去吃晚餐。",u:"固定搭配：jemanden zu + Dat einladen"},
-{l:24,p:"bei",k:"D",s:"Es blieb nicht [bei] {dem} einen Abendessen.",zh:"不只吃了那一次晚餐。",u:"固定搭配：bei etwas bleiben"},
-{l:24,p:"seit",k:"D",s:"[Seit] {ihrer} Scheidung hat ihr kein Mann so viel bedeutet.",zh:"自從離婚後，沒有一個男人對她這麼重要。",u:"時間：自從…以來"},
-{l:24,p:"vor",k:"D",r:"zeit",s:"Ihre Scheidung war [vor] acht Jahren.",zh:"她八年前離婚。",u:"時間：…以前"},
-{l:24,p:"in",k:"D",r:"wo",s:"Sie haben viel Unabhängigkeit [in] {ihrer} Beziehung.",zh:"他們在感情中有很多自主空間。",u:"範圍：在…之中"},
-{l:24,p:"ohne",k:"A",s:"Sie können [ohne] Druck zusammen sein.",zh:"他們可以沒有壓力地在一起。",u:"缺少：沒有…"},
-{l:24,p:"gegen",k:"A",s:"Seine Eltern sind [gegen] {die} neue Beziehung.",zh:"他的父母反對這段新感情。",o:"gegen etwas sein：反對某事",u:"反對：反對…（gegen etwas sein）"}
+{l:24,p:"vor",k:"D",r:"fest",s:"Er hatte [vor] Kurzem sein Studium beendet und arbeitete für eine Versicherung.",zh:"他不久前剛完成學業，在一家保險公司工作。",u:"固定說法：vor Kurzem（不久前）"},
+{l:24,p:"für",k:"A",s:"Er hatte vor Kurzem sein Studium beendet und arbeitete [für] eine Versicherung.",zh:"他不久前剛完成學業，在一家保險公司工作。",o:"für eine Firma arbeiten：為某公司工作",u:"對象：為…（工作）"},
+{l:24,p:"zu",k:"D",s:"Irgendwie fand sie seinen Dialekt süß, und es amüsierte sie, als er sie [zu] einem Abendessen einlud.",zh:"不知怎麼地，她覺得他的方言很可愛；他邀她去吃晚餐時，她覺得很有趣。",u:"固定搭配：jemanden zu + Dat einladen"},
+{l:24,p:"bei",k:"D",s:"Es blieb dann nicht [bei] dem einen Abendessen.",zh:"後來不只吃了那一次晚餐。",u:"固定搭配：bei etwas bleiben"},
+{l:24,p:"seit",k:"D",s:"[Seit] ihrer Scheidung vor acht Jahren hat ihr kein Mann so viel bedeutet.",zh:"自從八年前離婚後，沒有一個男人對她這麼重要。",u:"時間：自從…以來"},
+{l:24,p:"vor",k:"D",r:"zeit",s:"Seit ihrer Scheidung [vor] acht Jahren hat ihr kein Mann so viel bedeutet.",zh:"自從八年前離婚後，沒有一個男人對她這麼重要。",u:"時間：…以前"},
+{l:24,p:"in",k:"D",r:"wo",s:"Die Unabhängigkeit, die sie [in] ihrer Beziehung haben, gefällt ihr besonders gut.",zh:"她特別喜歡他們在感情中擁有的獨立自主。",u:"範圍：在…之中"},
+{l:24,p:"ohne",k:"A",s:"Sie können spontan, frei und [ohne] Druck zusammen sein.",zh:"他們可以隨興、自由、沒有壓力地在一起。",u:"缺少：沒有…"},
+{l:24,p:"gegen",k:"A",s:"Es ist ärgerlich, dass seine Eltern [gegen] die neue Beziehung sind.",zh:"令人生氣的是，他的父母反對這段新感情。",o:"gegen etwas sein：反對某事",u:"反對：反對…（gegen etwas sein）"}
 ];
 
 const BOX=["新","學習中","熟悉","掌握"];
@@ -257,28 +258,22 @@ const BC=["var(--mute)","var(--acc)","var(--yel)","var(--ok)"];
 const CN={A:"+ Akkusativ",D:"+ Dativ",W:"Wechselpräposition",G:"+ Genitiv"};
 const CL={A:"永遠接 Akkusativ",D:"永遠接 Dativ",W:"Wo? → Dativ｜Wohin? → Akkusativ",G:"接 Genitiv"};
 const KN={A:"Akkusativ",D:"Dativ"};
-const WHY={wo:"問 Wo?（在哪裡、位置）→ Dativ",wohin:"問 Wohin?（往哪裡、方向）→ Akkusativ",zeit:"表示時間 → Dativ",fix:"固定搭配，要整組記",fest:"固定說法"};
 const CONTR=["vom","im","beim","zum","zur","ins","am","ans"];
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plain=s=>s.replace(/[\[\]{}]/g,"");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const form=x=>x.s.match(/\[([^\]]+)\]/)[1];
-const det=x=>{const m=x.s.match(/\{([^}]+)\}/);return m?m[1]:null};
 const cap=(w,like)=>/^[A-ZÄÖÜ]/.test(like)?w[0].toUpperCase()+w.slice(1):w;
-function paradigm(d){const w=d.toLowerCase();
-  if(["der","die","das","dem","den","des"].includes(w))return["der","die","das","dem","den","des"];
-  let m=w.match(/^(ein|kein|mein|dein|sein|ihr|unser|euer)(|e|en|em|er|es)$/);if(m)return["","e","en","em","er","es"].map(x=>m[1]+x);
-  m=w.match(/^(dies|jed|welch|all)(er|e|es|em|en)$/);if(m)return["er","e","es","em","en"].map(x=>m[1]+x);return null}
 
 const LS="praepositionen-kartei-v1";
 let saved={};try{saved=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){}
-const S={lesson:saved.lesson||"all",mode:saved.mode||"cards",qtype:saved.qtype||"mix",boxes:saved.boxes||{},q:[],flipped:false,quiz:null,score:{r:0,n:0},armed:false,sync:"進度存在這台裝置"};
+const S={lesson:saved.lesson||"all",mode:saved.mode||"cards",boxes:saved.boxes||{},q:[],flipped:false,quiz:null,score:{r:0,n:0},armed:false,sync:"進度存在這台裝置"};
 const B=p=>S.boxes[p]||0;
 const items=()=>X.filter(x=>S.lesson==="all"||String(x.l)===S.lesson);
 const preps=()=>{const seen=[];items().forEach(x=>{if(!seen.includes(x.p))seen.push(x.p)});return seen};
 let dbRef=null,saveT=0,saving=false,dirty=false;
-function persist(){try{localStorage.setItem(LS,JSON.stringify({lesson:S.lesson,mode:S.mode,qtype:S.qtype,boxes:S.boxes}))}catch(e){}
+function persist(){try{localStorage.setItem(LS,JSON.stringify({lesson:S.lesson,mode:S.mode,boxes:S.boxes}))}catch(e){}
   if(dbRef){dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}}
 async function flush(){if(!dbRef||saving||!dirty)return;saving=true;dirty=false;
   try{await dbRef.set({boxes:Object.assign({},S.boxes),t:Date.now()})}
@@ -318,33 +313,25 @@ function renderCards(){if(!S.q.length||!preps().includes(S.q[0]))buildQueue();co
   main.innerHTML=`<div class="deck"><div class="card${S.anim?" flip":""}">${head}<div class="face${S.flipped?" back":""}" id="face">${face}</div></div></div>`;S.anim=false;
   acts.innerHTML=S.flipped?`<button class="no" id="no">還不會・下一張</button><button class="yes" id="yes">會了・下一張</button><small>也可以把卡片往右滑＝會了，往左滑＝還不會</small>`:`<button class="skip" id="skip">跳過</button><button id="flip">翻面</button><small>點卡片或按「翻面」看答案，往左右滑可跳過</small>`}
 
-const QT=[["mix","混合"],["prep","填介係詞"],["case","格位"],["det","詞尾"]];
 const qdone=z=>z&&z.ans>=0;
-const okFor=(x,t)=>t==="prep"||(t==="case"&&!x.nocase)||(t==="det"&&det(x)&&paradigm(det(x)));
 function newQuiz(){const xs=items();if(!xs.length){S.quiz=null;return}
-  const want=S.qtype;const ranked=shuffle(xs).sort((a,b)=>B(a.p)-B(b.p));const prev=S.quiz&&S.quiz.x;
-  let pool=ranked.filter(x=>x!==prev&&(want==="mix"||okFor(x,want)));if(!pool.length)pool=ranked.filter(x=>want==="mix"||okFor(x,want));
+  const ranked=shuffle(xs).sort((a,b)=>B(a.p)-B(b.p));const prev=S.quiz&&S.quiz.x;
+  let pool=ranked.filter(x=>x!==prev);if(!pool.length)pool=ranked;
   pool=pool.slice(0,Math.max(6,Math.ceil(pool.length/3)));const x=pool[Math.random()*pool.length|0];
-  let t=want;if(t==="mix"){const ts=["prep","case","det"].filter(k=>okFor(x,k));t=ts[Math.random()*ts.length|0]}
-  let opts,ans;
-  if(t==="prep"){const f=form(x),lf=f.toLowerCase();let cand;
+  const t="prep";let opts,ans;
+  {const f=form(x),lf=f.toLowerCase();let cand;
     if(CONTR.includes(lf))cand=CONTR.filter(c=>c!==lf);
     else cand=[...new Set(X.map(y=>y.p))].filter(p=>p!==lf&&p!=="innerhalb"&&!(x.p==="innerhalb"&&p==="von"));
     opts=shuffle([lf,...shuffle(cand).slice(0,3)]).map(o=>cap(o,f));ans=opts.indexOf(cap(lf,f))}
-  else if(t==="case"){opts=["Akkusativ","Dativ"];ans=x.k==="A"?0:1}
-  else{const d=det(x),pd=paradigm(d),ld=d.toLowerCase();opts=shuffle([ld,...shuffle(pd.filter(o=>o!==ld)).slice(0,3)]);ans=opts.indexOf(ld)}
-  S.quiz={x,t,opts,ans,pick:-1,qt:want}}
-function qtypes(){return`<div class="qtypes" role="group" aria-label="題型">${QT.map(([k,l])=>`<button data-qt="${k}" aria-pressed="${S.qtype===k}">${l}</button>`).join("")}</div>`}
-function why(x){if(x.r==="fix"||x.r==="fest")return"";const info=L[x.p];let w=x.r?WHY[x.r]:CL[info.c];if(info.c==="W"&&!x.r)w=CL.W;return`<p class="why">${esc(x.p)}：${esc(w)}</p>`}
-function renderQuiz(){if(!S.quiz||!items().includes(S.quiz.x)||S.quiz.qt!==S.qtype)newQuiz();
+  S.quiz={x,t,opts,ans,pick:-1}}
+function renderQuiz(){if(!S.quiz||!items().includes(S.quiz.x))newQuiz();
   if(!S.quiz){main.innerHTML=`<p class="empty">這個範圍沒有題目</p>`;acts.innerHTML="";return}
   const{x,t,opts,ans,pick}=S.quiz,done=pick>=0,ok=pick===ans;
   const head=`<div class="meta"><span class="tag">L${x.l}</span><span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
-  const lab=t==="prep"?"哪個介係詞放進空格？（看中文意思）":t==="case"?`這句裡的 <b>${esc(form(x))}</b> 後面接哪一格？`:"空格裡的冠詞要用哪個形式？";
-  const body=`<p class="qlab">${lab}</p><p class="ex">${sent(x.s,done?"show":t==="prep"?"prep":t==="det"?"det":"show")}</p><p class="qzh">${esc(x.zh)}</p>`;
+  const body=`<p class="qlab">哪個介係詞放進空格？</p><p class="ex">${sent(x.s,done?"show":"prep")}</p><p class="qzh">${esc(x.zh)}</p>`;
   const ob=`<div class="opts">${opts.map((o,i)=>{let c="";if(done){if(i===ans)c="right";else if(i===pick)c="wrong"}return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${esc(o)}</button>`}).join("")}</div>`;
-  const fb=done?`<div class="fb"><strong>${ok?"答對了！":"再看一次："}</strong>${uHead(x.u)}${why(x)}${x.o?`<p class="why">${esc(x.o)}</p>`:""}${x.k?`<p class="why">這句：${esc(form(x))} + ${KN[x.k]}${det(x)?`（${esc(det(x))}）`:""}</p>`:""}<p>${spk(plain(x.s))}</p></div>`:"";
-  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div>${ob}${fb}</div></div>`;
+  const fb=done?`<div class="fb"><strong>${ok?"答對了！":"正確答案："+esc(form(x))}</strong>${uHead(x.u)}${x.o?`<p class="why">${esc(x.o)}</p>`:""}<p>${spk(plain(x.s))}</p></div>`:"";
+  main.innerHTML=`<div class="deck"><div class="card">${head}<div class="qbody">${body}</div>${ob}${fb}</div></div>`;
   acts.innerHTML=done?`<button id="next">下一題</button>`:""}
 function answer(i){const z=S.quiz;if(!z||z.pick>=0)return;z.pick=i;const ok=i===z.ans;S.score.n++;if(ok)S.score.r++;setBox(z.x.p,ok?B(z.x.p)+1:B(z.x.p)-1);render()}
 
@@ -374,7 +361,6 @@ document.addEventListener("click",ev=>{const s=ev.target.closest(".spk");if(s){e
   else if(t.id==="skip")skip();else if(t.id==="flip")flip();else if(t.id==="yes")grade(true);else if(t.id==="no")grade(false);
   else if(t.dataset.o!=null&&S.mode==="quiz")answer(+t.dataset.o);
   else if(t.id==="next"){newQuiz();render()}
-  else if(t.dataset.qt){if(S.qtype!==t.dataset.qt){S.qtype=t.dataset.qt;persist();newQuiz();render()}}
   else if(t.id==="reset"){if(!S.armed){S.armed=true;render()}else{preps().forEach(p=>delete S.boxes[p]);S.armed=false;S.q=[];persist();render()}}});
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.go){ev.preventDefault();openCard(ev.target.dataset.go);return}
   if(S.mode==="cards"){if((ev.key===" "||ev.key==="Enter")&&!S.flipped){ev.preventDefault();flip()}else if(S.flipped&&ev.key==="ArrowRight")grade(true);else if(S.flipped&&ev.key==="ArrowLeft")grade(false)}
