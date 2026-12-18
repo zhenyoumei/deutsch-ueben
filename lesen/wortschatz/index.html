@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d5fa8">
+<title>Wortschatz-Kartei L22–L24</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wortschatz">
+<meta name="claude:search" content="A flashcard and quiz app for German nouns, adjectives and adverbs from three reading lessons, for Chinese-speaking learners. Learners flip index cards, sort them into four boxes, pick meanings, fill gaps in sentences from the lesson texts, choose der/die/das and type words from memory. It looks like a blue card box with white index cards. Also called a vocabulary trainer or Karteikasten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A blue Karteikasten: blue box ground, white index cards with a blue top rule, four compartments as a live meter.
+   Articles in the usual DaF colours: der blue, die red, das green. */
+:root{color-scheme:light dark;--box:light-dark(#1d5fa8,#0d1c30);--boxd:light-dark(#164a85,#08121f);--on:#fff;--btn:#164a85;--card:light-dark(#fff,#1f2328);--ink:light-dark(#1a1d21,#eef1f5);--mute:light-dark(#5f6670,#a3abb5);--acc:light-dark(#1d5fa8,#7fb2ff);--line:light-dark(#e2e6eb,#363c44);--soft:light-dark(#f2f5f8,#2a3038);--ok:light-dark(#1d8048,#62d398);--bad:light-dark(#c62f2f,#ff8f8f);--der:light-dark(#1f5fbf,#83adff);--die:light-dark(#c62f2f,#ff8f8f);--das:light-dark(#1d8048,#62d398);--pl:light-dark(#86670a,#e9c763)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--box);color:var(--ink);font:16px/1.5 "Instrument Sans","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100svh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{min-height:100svh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px;color:var(--on)}
+.top h1{margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+.seg{display:flex;background:var(--boxd);border-radius:999px;padding:3px;flex:none}
+.seg button{min-height:38px;padding:0 12px;border-radius:999px;color:var(--on);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--btn)}
+.cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 16px 8px;background:var(--boxd);border-radius:10px;padding:3px}
+.cls button{min-height:38px;border-radius:8px;color:var(--on);font-weight:600;font-size:15px}
+.cls button[aria-pressed=true]{background:var(--on);color:var(--btn)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 16px 10px}
+.tabs button{min-height:44px;border-radius:10px;color:var(--on);font-weight:700;font-size:16px;background:rgb(255 255 255/.12)}
+.tabs button[aria-selected=true]{background:var(--on);color:var(--btn)}
+@media (max-width:420px){.top h1{font-size:21px}.seg button{padding:0 9px;font-size:14px}}
+</style>
+<div class="app">
+<header class="top">
+  <div><h1>Wortschatz-Kartei</h1><p>名詞・形容詞・副詞</p></div>
+  <div class="seg" id="lesson" role="group" aria-label="選擇課次">
+    <button data-l="22" aria-pressed="false">L22</button><button data-l="23" aria-pressed="false">L23</button><button data-l="24" aria-pressed="true">L24</button><button data-l="all" aria-pressed="false">全部</button>
+  </div>
+</header>
+<div class="cls" id="cls" role="group" aria-label="選擇詞類">
+  <button data-c="all" aria-pressed="true">全部</button><button data-c="n" aria-pressed="false">名詞</button><button data-c="a" aria-pressed="false">形容詞</button><button data-c="d" aria-pressed="false">副詞</button>
+</div>
+<nav class="tabs" id="tabs" role="tablist">
+  <button data-m="cards" role="tab" aria-selected="true">字卡</button><button data-m="quiz" role="tab" aria-selected="false">測驗</button><button data-m="list" role="tab" aria-selected="false">單字表</button>
+</nav>
+
+<style>
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 16px 12px;color:var(--on)}
+.comp{background:var(--boxd);border-radius:8px 8px 4px 4px;padding:6px 6px 5px;display:flex;flex-direction:column;gap:4px}
+.well{height:30px;display:flex;align-items:flex-end;justify-content:center}
+.stack{width:78%;min-height:2px;border-radius:2px 2px 0 0;background:repeating-linear-gradient(#fff 0 3px,#cfdcec 3px 4px);transition:height .4s}
+.comp[data-b="3"] .stack{background:repeating-linear-gradient(#fff 0 3px,#bfe6cf 3px 4px)}
+.comp span{display:flex;justify-content:space-between;font-size:13px;white-space:nowrap}
+.comp b{font-variant-numeric:tabular-nums}
+</style>
+<section class="meter" id="meter" aria-label="學習進度"></section>
+
+<style>
+main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
+.deck{position:relative;flex:1;display:flex;flex-direction:column;min-height:clamp(320px,48svh,520px);margin-bottom:4px}
+.deck::before,.deck::after{content:"";position:absolute;left:8px;right:8px;top:6px;bottom:-6px;background:var(--card);opacity:.55;border-radius:8px;z-index:0}
+.deck::after{left:16px;right:16px;bottom:-11px;top:12px;opacity:.3}
+.card{position:relative;z-index:1;touch-action:pan-y;flex:1;background:var(--card);border-radius:8px;box-shadow:0 2px 0 rgb(0 0 0/.12);display:flex;flex-direction:column;overflow:hidden}
+.card.flip{animation:fl .32s ease-out}
+@keyframes fl{from{transform:perspective(900px) rotateX(-70deg);opacity:.3}to{transform:none;opacity:1}}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 8px;border-bottom:2px solid var(--acc);font-size:13px;color:var(--mute)}
+.tag{font-weight:700;color:var(--acc)}
+.face{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px 20px;cursor:pointer}
+.word{margin:0;font-size:clamp(30px,9vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.word.sm{font-size:28px}
+.word sup{font-size:.45em;color:var(--mute);font-weight:600}
+.art{font-weight:700}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}.art.pl{color:var(--pl)}
+.pls{margin:0;font-size:16px;color:var(--mute)}
+.pls b{color:var(--ink);font-weight:600}
+.wc{align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);border:1.5px solid currentColor;border-radius:999px;padding:1px 10px}
+.zh{margin:0;font:700 clamp(24px,7vw,30px)/1.3 "Noto Sans TC",sans-serif}
+.hint{margin:0;color:var(--mute);font-size:14px}
+.ex{margin:0;font-size:18px;line-height:1.45;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.ex b{color:var(--acc)}
+.gap{display:inline-block;min-width:3.4em;border-bottom:2px solid var(--acc);margin:0 2px}
+.note{margin:0;font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.spk{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.spk svg{width:20px;height:20px}
+.dir-t{font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:999px;padding:4px 10px;min-height:32px}
+.acts{position:sticky;bottom:0;z-index:5;background:var(--box);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+.acts:empty{display:none}
+.acts button:only-of-type{grid-column:1/-1}
+.acts small{grid-column:1/-1;text-align:center;color:var(--on);opacity:.85;font-size:13px;margin-top:-4px}
+.acts button{min-height:54px;border-radius:12px;font-weight:700;font-size:18px;background:var(--on);color:var(--btn)}
+.acts .no,.acts .skip{background:var(--boxd);color:var(--on)}
+.acts .skip{font-size:16px}
+.acts .yes{background:var(--on);color:var(--ok)}
+.qtypes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--boxd);border-radius:10px;padding:3px;margin-bottom:10px}
+.qtypes button{min-height:40px;border-radius:8px;color:var(--on);font-weight:600;font-size:15px}
+.qtypes button[aria-pressed=true]{background:var(--on);color:var(--btn)}
+.qtypes button:disabled{opacity:.4;cursor:default}
+.qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.qlab{margin:0;font-size:14px;color:var(--mute)}
+.opts{display:grid;gap:8px;padding:0 14px 14px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts button{min-height:52px;text-align:left;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:18px;font-weight:600;background:var(--card)}
+.opts.three button{text-align:center;font-size:22px}
+.opts button.zhopt{font:600 17px/1.35 "Noto Sans TC",sans-serif}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.opts button:disabled{cursor:default}
+.fb{margin:0 14px 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+.fb strong{font-size:17px;display:block}
+.fb .ref{display:block;margin-top:4px}
+.fb .ref.f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#spIn{width:100%;font:18px/1.45 "Instrument Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#spIn:focus{outline:none;border-color:var(--acc)}
+#spIn[readonly]{background:var(--soft)}
+.ukeys{display:flex;flex-wrap:wrap;gap:6px}
+.ukeys button{min-width:40px;min-height:40px;border-radius:8px;background:var(--soft);font-size:18px;font-weight:600}
+.empty{color:var(--on);text-align:center;padding:40px 10px}
+</style>
+<main id="main"></main>
+<div class="acts" id="acts"></div>
+</div>
+
+<style>
+.list{background:var(--card);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:12px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;min-height:52px}
+.row:last-child{border-bottom:0}
+.row:hover,.row:focus-visible{background:var(--soft)}
+.row:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.row .v{font-weight:700}
+.row .v small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row .z{font:15px/1.35 "Noto Sans TC",sans-serif}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:13px;color:var(--mute);border-bottom:2px solid var(--acc)}
+.reset{min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.reset.arm{border-color:var(--bad);color:var(--bad)}
+.foot{color:var(--on);opacity:.85;font-size:13px;text-align:center;margin:10px 0 2px}
+@media (max-width:420px){.row{grid-template-columns:10px minmax(0,1fr) 40px}.row .z{grid-column:2}.row .spk{grid-row:1/3;grid-column:3}}
+</style>
+
+<script>
+{
+const D=[
+// ---------- L22 Wie „natürlich" kann Kunstfleisch sein? ----------
+{l:22,t:"n",g:"das",w:"Kunstfleisch",pl:"",zh:"人造肉",ex:["Wie „natürlich“ kann [Kunstfleisch] sein?"],o:"die Kunst + das Fleisch"},
+{l:22,t:"n",g:"die",w:"Ernährungsexpertin",pl:"Ernährungsexpertinnen",zh:"營養專家（女）",ex:["„Es schmeckt wirklich wie Fleisch“, meint die [Ernährungsexpertin]."],o:"男：der Ernährungsexperte, -n"},
+{l:22,t:"n",g:"das",w:"Hackfleisch",pl:"",zh:"絞肉",ex:["250 000 Euro hat das Stück [Hackfleisch] gekostet."]},
+{l:22,t:"n",g:"der",w:"Bauernhof",pl:"Bauernhöfe",zh:"農場",ex:["Das Fleisch kommt nicht vom [Bauernhof], sondern aus dem Labor."]},
+{l:22,t:"n",g:"das",w:"Labor",pl:"Labors / Labore",zh:"實驗室",ex:["Tiere sieht man in den [Labors] natürlich nicht."]},
+{l:22,t:"n",g:"der",w:"Wissenschaftler",pl:"Wissenschaftler",zh:"科學家",ex:["Jahrzehntelang haben [Wissenschaftler] geforscht."],o:"女：die Wissenschaftlerin, -nen"},
+{l:22,t:"n",g:"das",w:"Rind",pl:"Rinder",zh:"牛",ex:["Aus dem Rücken eines [Rindes] werden einige Zellen genommen."],o:"das Rindfleisch：牛肉"},
+{l:22,t:"n",g:"die",w:"Zelle",pl:"Zellen",zh:"細胞",ex:["Wenn die [Zellen] sich geteilt haben, werden sie verbunden."]},
+{l:22,t:"n",g:"die",w:"Flüssigkeit",pl:"Flüssigkeiten",zh:"液體",ex:["Die Zellen werden in eine besondere [Flüssigkeit] gelegt."],o:"flüssig：液態的"},
+{l:22,t:"n",g:"die",w:"Umweltorganisation",pl:"Umweltorganisationen",zh:"環保組織",ex:["Die Wissenschaftler und [Umweltorganisationen] sind zufrieden."],o:"die Umwelt：環境"},
+{l:22,t:"n",g:"das",w:"Klima",pl:"",zh:"氣候",ex:["Das [Klima] auf der Erde ändert sich."]},
+{l:22,t:"n",g:"die",w:"Hauptursache",pl:"Hauptursachen",zh:"主要原因",ex:["Eine [Hauptursache] für den Klimawandel ist der hohe Fleischkonsum."],o:"die Ursache：原因・die Ursache für etwas (Akk)"},
+{l:22,t:"n",g:"der",w:"Klimawandel",pl:"",zh:"氣候變遷",ex:["Wir müssen etwas gegen den [Klimawandel] tun."]},
+{l:22,t:"n",g:"die",w:"Tatsache",pl:"Tatsachen",zh:"事實",ex:["Eine Ursache ist die [Tatsache], dass weltweit zu viel Fleisch gegessen wird."],o:"die Tatsache, dass …"},
+{l:22,t:"n",g:"die",w:"Möglichkeit",pl:"Möglichkeiten",zh:"可能性；選擇",ex:["Wir haben deshalb drei [Möglichkeiten]."],o:"möglich → die Möglichkeit"},
+{l:22,t:"n",g:"die",w:"Vorstellung",pl:"Vorstellungen",zh:"想法；觀念",ex:["Viele Menschen haben ein Problem mit der [Vorstellung], dass ihre Lebensmittel aus dem Labor kommen."],o:"sich etwas vorstellen (L23) → die Vorstellung"},
+{l:22,t:"n",g:"die",w:"Fertigpizza",pl:"Fertigpizzen",zh:"即食披薩",ex:["[Fertigpizzen] enthalten oft Kunstkäse."]},
+{l:22,t:"n",g:"der",w:"Konsument",pl:"Konsumenten",zh:"消費者",ex:["Natürlich dürfen die [Konsumenten] nicht getäuscht werden."],o:"n-Deklination：den / dem / des Konsumenten"},
+{l:22,t:"n",g:"das",w:"Nahrungsmittel",pl:"Nahrungsmittel",zh:"食物；食品",ex:["Sie müssen wissen, ob sie natürliche oder künstliche [Nahrungsmittel] essen."],o:"≈ das Lebensmittel"},
+{l:22,t:"n",g:"das",w:"Bio-Produkt",pl:"Bio-Produkte",zh:"有機產品",alt:["Bioprodukt"],ex:["Künstliche Nahrungsmittel müssen genauso gesund sein wie natürliche [Bio-Produkte]."]},
+{l:22,t:"n",g:"die",w:"Entwicklung",pl:"Entwicklungen",zh:"發展；研發",ex:["Viele Wissenschaftler haben an der [Entwicklung] von Kunstfleisch mitgearbeitet."],o:"entwickeln → die Entwicklung"},
+{l:22,t:"a",w:"künstlich",zh:"人工的；人造的",ex:["Wissenschaftler haben geforscht, um [künstliches] Fleisch herzustellen."],o:"↔ natürlich"},
+{l:22,t:"a",w:"natürlich",n:1,zh:"天然的；自然的",ex:["Sie müssen wissen, ob sie [natürliche] oder künstliche Nahrungsmittel essen."],o:"≠ natürlich (2)：當然"},
+{l:22,t:"a",w:"wissenschaftlich",zh:"科學的",ex:["Tiere sieht man in den [wissenschaftlichen] Labors nicht."]},
+{l:22,t:"a",w:"besonder-",zh:"特別的；特殊的",ex:["Die Zellen werden in eine [besondere] Flüssigkeit gelegt."],o:"只放在名詞前，一定有詞尾・副詞：besonders"},
+{l:22,t:"a",w:"einzeln",zh:"個別的；單一的",ex:["Dann werden die [einzelnen] Zellhaufen verbunden."]},
+{l:22,t:"a",w:"roh",zh:"生的；未煮過的",ex:["Das fertige Fleisch sieht wie [rohes] Hackfleisch aus."]},
+{l:22,t:"a",w:"überzeugt",zh:"確信的；深信的",ex:["Sie sind sogar [überzeugt], dass Kunstfleisch die Welt retten kann."],o:"überzeugt sein, dass … / von etwas (Dat)"},
+{l:22,t:"a",w:"vegetarisch",zh:"素食的",ex:["Wir essen viel weniger Fleisch oder wir essen [vegetarisch]."],o:"der Vegetarier / die Vegetarierin：素食者"},
+{l:22,t:"a",w:"echt",zh:"真的；真正的",ex:["Kunstkäse ist nicht so gesund wie [echter] Käse."]},
+{l:22,t:"a",w:"intensiv",zh:"熱烈地；深入地",ex:["In vielen Ländern wird das Thema „Kunstkäse“ [intensiv] diskutiert."]},
+{l:22,t:"d",w:"natürlich",n:2,zh:"當然",ex:["[Natürlich] dürfen die Konsumenten nicht getäuscht werden."],o:"≠ natürlich (1)：天然的"},
+{l:22,t:"d",w:"jahrzehntelang",zh:"數十年之久",ex:["[Jahrzehntelang] haben Wissenschaftler geforscht."],o:"das Jahrzehnt：十年"},
+{l:22,t:"d",w:"trotzdem",zh:"儘管如此；還是",ex:["Kein Tier muss getötet werden. [Trotzdem] wird Rindfleisch produziert."]},
+{l:22,t:"d",w:"sogar",zh:"甚至",ex:["Sie sind [sogar] überzeugt, dass Kunstfleisch die Welt retten kann."]},
+{l:22,t:"d",w:"weltweit",zh:"全世界",ex:["[Weltweit] wird zu viel Fleisch produziert und gegessen."]},
+{l:22,t:"d",w:"allerdings",zh:"不過；然而",ex:["Viele Menschen haben [allerdings] ein Problem mit dieser Vorstellung."]},
+{l:22,t:"d",w:"jedenfalls",zh:"無論如何",ex:["Die Wissenschaftler sind [jedenfalls] überzeugt, dass man ihr Produkt bald kaufen kann."]},
+{l:22,t:"d",w:"genauso",zh:"同樣地",ex:["Künstliche Nahrungsmittel müssen [genauso] gesund sein wie natürliche."],o:"genauso … wie …"},
+// ---------- L23 Neubeginn in der Fremde ----------
+{l:23,t:"n",g:"der",w:"Neustart",pl:"Neustarts",zh:"重新開始",ex:["Wenn der [Neustart] im Ausland nicht klappt, kann man zurück."],o:"≈ der Neubeginn（課名）"},
+{l:23,t:"n",g:"die",w:"Fremde",pl:"",zh:"異鄉；外地",ex:["Die Aussicht auf ein besseres Leben führt sie in die [Fremde]."],o:"in der Fremde：在異鄉"},
+{l:23,t:"n",g:"das",w:"Segelschiff",pl:"Segelschiffe",zh:"帆船",ex:["Die Leipzig ist ein [Segelschiff], das sie nach Amerika bringen soll."]},
+{l:23,t:"n",g:"der",w:"Auswanderer",pl:"Auswanderer",zh:"移民（移出者）",ex:["Gemeinsam mit 500 anderen [Auswanderern] haben die Wagners ihr Heim verlassen."],o:"auswandern → der Auswanderer・女：die Auswanderin"},
+{l:23,t:"n",g:"das",w:"Heim",pl:"Heime",zh:"家",ex:["Die Wagners haben ihr [Heim] verlassen."]},
+{l:23,t:"n",g:"die",w:"Ferne",pl:"",zh:"遠方",ex:["Sie wollen in der [Ferne] ihr Glück suchen."],o:"fern：遙遠的"},
+{l:23,t:"n",g:"die",w:"Aussicht",pl:"Aussichten",zh:"前景；指望",ex:["Es ist die [Aussicht] auf ein besseres Leben, die sie in die Fremde führt."],o:"die Aussicht auf etwas (Akk)"},
+{l:23,t:"n",g:"die",w:"Heimat",pl:"",zh:"家鄉；故鄉",ex:["Sie verlassen ihre deutsche [Heimat]."]},
+{l:23,t:"n",g:"die",w:"Überfahrt",pl:"Überfahrten",zh:"（渡海的）航程",ex:["Die [Überfahrt] ist kein Vergnügen."]},
+{l:23,t:"n",g:"das",w:"Vergnügen",pl:"",zh:"樂趣；享受",ex:["Die Überfahrt ist kein [Vergnügen]."],o:"Viel Vergnügen!：玩得愉快！"},
+{l:23,t:"n",g:"das",w:"Unglück",pl:"Unglücke",zh:"不幸；事故；災難",ex:["Immer wieder passiert ein [Unglück]."],o:"↔ das Glück"},
+{l:23,t:"n",g:"der",w:"Brand",pl:"Brände",zh:"火災",ex:["Vor einigen Wochen gab es einen [Brand] auf der Austria."]},
+{l:23,t:"n",g:"die",w:"Hoffnung",pl:"Hoffnungen",zh:"希望",ex:["Nur wenn sich diese [Hoffnungen] bestätigen, kann er das Geld zurückzahlen."],o:"hoffen → die Hoffnung"},
+{l:23,t:"n",g:"der",w:"Lohn",pl:"Löhne",zh:"工資",ex:["In Amerika soll es viermal höhere [Löhne] geben."]},
+{l:23,t:"n",g:"der",w:"Eigentümer",pl:"Eigentümer",zh:"所有人；物主",ex:["Er hat das Geld vom [Eigentümer] des Schiffes geliehen."],o:"der Schiffseigentümer：船東"},
+{l:23,t:"n",g:"das",w:"Jahrhundert",pl:"Jahrhunderte",zh:"世紀",ex:["Im 19. [Jahrhundert] sind mehr als fünf Millionen Deutsche ausgewandert."]},
+{l:23,t:"n",g:"der",w:"Mangel",pl:"Mängel",zh:"缺乏；不足",ex:["Ein Grund war der [Mangel] an Lebensmitteln."],o:"der Mangel an etwas (Dat)"},
+{l:23,t:"n",g:"pl",w:"Arbeitsbedingungen",pl:"",zh:"工作條件",ex:["Ein Grund waren die schlechteren [Arbeitsbedingungen]."],o:"die Bedingung, -en：條件"},
+{l:23,t:"n",g:"die",w:"Armut",pl:"",zh:"貧窮",ex:["Ein Grund war die größere [Armut] in Deutschland."],o:"arm → die Armut"},
+{l:23,t:"n",g:"die",w:"Herausforderung",pl:"Herausforderungen",zh:"挑戰",ex:["Sie mussten die [Herausforderungen] in ihrer neuen Heimat annehmen."],o:"eine Herausforderung annehmen：接受挑戰"},
+{l:23,t:"n",g:"die",w:"Absicht",pl:"Absichten",zh:"意圖；打算",ex:["Seine [Absicht] ist es, sich in Chile ein neues Leben aufzubauen."]},
+{l:23,t:"n",g:"der",w:"Architekt",pl:"Architekten",zh:"建築師",ex:["Als selbstständiger [Architekt] möchte er in Chile arbeiten."],o:"n-Deklination：den / dem / des Architekten・女：die Architektin"},
+{l:23,t:"n",g:"der",w:"Wohnungsbau",pl:"",zh:"住宅建設",ex:["Er möchte im sozialen [Wohnungsbau] tätig sein."]},
+{l:23,t:"n",g:"die",w:"Überzeugung",pl:"Überzeugungen",zh:"信念；確信",ex:["Das war und ist seine [Überzeugung]."],o:"überzeugt (L22) → die Überzeugung"},
+{l:23,t:"n",g:"die",w:"Ausreise",pl:"Ausreisen",zh:"出境",ex:["Die [Ausreise] hatte er sich einfacher vorgestellt."],o:"↔ die Einreise：入境"},
+{l:23,t:"n",g:"die",w:"Einreisegenehmigung",pl:"Einreisegenehmigungen",zh:"入境許可",ex:["Die [Einreisegenehmigung] muss beantragt werden."],o:"die Einreise + die Genehmigung（許可）"},
+{l:23,t:"n",g:"der",w:"Amtsweg",pl:"Amtswege",zh:"行政手續",ex:["Etliche [Amtswege] müssen erledigt werden."],o:"多用於奧地利；德國常說 der Behördengang"},
+{l:23,t:"n",g:"der",w:"Auftrag",pl:"Aufträge",zh:"委託案；訂單",ex:["Er braucht [Aufträge], um genug Geld zu verdienen."]},
+{l:23,t:"n",g:"das",w:"Motiv",pl:"Motive",zh:"動機",ex:["Die [Motive] sind sehr verschieden."]},
+{l:23,t:"a",w:"gemeinsam",zh:"共同的；一起",ex:["[Gemeinsam] mit 500 anderen Auswanderern haben sie ihr Heim verlassen."],o:"gemeinsam mit jemandem (Dat)"},
+{l:23,t:"a",w:"politisch",zh:"政治的",ex:["Ein Grund war die gefährlichere [politische] Situation in Deutschland."],o:"die Politik → politisch"},
+{l:23,t:"a",w:"erfolgreich",zh:"成功的",ex:["Sie mussten sich bemühen, [erfolgreich] zu sein."],o:"der Erfolg → erfolgreich"},
+{l:23,t:"a",w:"selbstständig",zh:"自營的；獨立的",ex:["Als [selbstständiger] Architekt möchte er in Chile arbeiten."],o:"也寫作 selbständig"},
+{l:23,t:"a",w:"sozial",zh:"社會的",ex:["Er möchte im [sozialen] Wohnungsbau tätig sein."]},
+{l:23,t:"a",w:"tätig",zh:"從事（工作）的",ex:["Er möchte im sozialen Wohnungsbau [tätig] sein."],o:"tätig sein：工作；從事"},
+{l:23,t:"a",w:"gültig",zh:"有效的",ex:["Jetzt hat er eine [gültige] Einreisegenehmigung."],o:"↔ ungültig"},
+{l:23,t:"a",w:"finanziell",zh:"財務上的；經濟上的",ex:["Er kann zurückkommen, wenn es [finanziell] nicht so gut klappt."]},
+{l:23,t:"a",w:"deutschsprachig",zh:"說德語的",ex:["Fast 200 000 Menschen verlassen jährlich die [deutschsprachigen] Länder."]},
+{l:23,t:"a",w:"verschieden",zh:"不同的；各式各樣的",ex:["Die Motive sind sehr [verschieden]."]},
+{l:23,t:"a",w:"neugierig",zh:"好奇的",ex:["Manche sind einfach [neugierig] auf ein Leben im Ausland."],o:"neugierig auf etwas (Akk)"},
+{l:23,t:"d",w:"unterwegs",zh:"在途中；在路上",ex:["Acht Wochen lang sind sie [unterwegs]."]},
+{l:23,t:"d",w:"meist",zh:"大多；通常",ex:["[Meist] gab es für die Auswanderer kein Zurück mehr."],o:"≈ meistens"},
+{l:23,t:"d",w:"anfangs",zh:"起初；一開始",ex:["Ohne Kontakte wird das [anfangs] sicher schwierig."],o:"der Anfang → anfangs"},
+{l:23,t:"d",w:"jederzeit",zh:"隨時",ex:["Er kann [jederzeit] zurückkommen."]},
+{l:23,t:"d",w:"jährlich",zh:"每年",ex:["Fast 200 000 Menschen verlassen [jährlich] die deutschsprachigen Länder."],o:"das Jahr → jährlich"},
+{l:23,t:"d",w:"irgendwo",zh:"某處；隨便哪裡",ex:["Sie wollen [irgendwo] im Ausland ein neues Leben beginnen."]},
+// ---------- L24 Dirk und Sonja ----------
+{l:24,t:"n",g:"die",w:"Eröffnung",pl:"Eröffnungen",zh:"開幕",ex:["Sie hat Dirk bei der [Eröffnung] einer Ausstellung kennengelernt."],o:"eröffnen → die Eröffnung"},
+{l:24,t:"n",g:"die",w:"Ausstellung",pl:"Ausstellungen",zh:"展覽",ex:["Sie hat Dirk bei der Eröffnung einer [Ausstellung] kennengelernt."],o:"ausstellen → die Ausstellung"},
+{l:24,t:"n",g:"die",w:"Museumsleiterin",pl:"Museumsleiterinnen",zh:"博物館館長（女）",ex:["Sie hatte als [Museumsleiterin] die Besucher begrüßt."],o:"der Leiter / die Leiterin：負責人"},
+{l:24,t:"n",g:"der",w:"Vortrag",pl:"Vorträge",zh:"演講；報告",ex:["Sie hatte einen kurzen [Vortrag] über den Künstler gehalten."],o:"einen Vortrag halten"},
+{l:24,t:"n",g:"der",w:"Künstler",pl:"Künstler",zh:"藝術家",ex:["Sie hatte einen kurzen Vortrag über den [Künstler] gehalten."],o:"女：die Künstlerin, -nen"},
+{l:24,t:"n",g:"der",w:"Typ",pl:"Typen",zh:"（口語）傢伙；類型",ex:["Ein großer, schlanker [Typ] mit dunklen Augen."]},
+{l:24,t:"n",g:"das",w:"Büfett",pl:"Büfetts",zh:"自助餐檯",alt:["Buffet"],ex:["Beim [Büfett] war er plötzlich hinter ihr."],o:"也寫作 das Buffet"},
+{l:24,t:"n",g:"der",w:"Heimweg",pl:"",zh:"回家的路",ex:["Er war einem Freund auf dem [Heimweg] begegnet."]},
+{l:24,t:"n",g:"die",w:"Ahnung",pl:"Ahnungen",zh:"概念；預感",ex:["Er hatte keine [Ahnung] von Kunst."],o:"keine Ahnung von etwas (Dat) haben"},
+{l:24,t:"n",g:"die",w:"Versicherung",pl:"Versicherungen",zh:"保險；保險公司",ex:["Er arbeitete für eine [Versicherung]."]},
+{l:24,t:"n",g:"der",w:"Dialekt",pl:"Dialekte",zh:"方言",ex:["Irgendwie fand sie seinen [Dialekt] süß."]},
+{l:24,t:"n",g:"die",w:"Beziehung",pl:"Beziehungen",zh:"關係；感情",ex:["Allmählich wurde eine ernste [Beziehung] daraus."]},
+{l:24,t:"n",g:"die",w:"Scheidung",pl:"Scheidungen",zh:"離婚",ex:["Seit ihrer [Scheidung] vor acht Jahren hat ihr kein Mann so viel bedeutet."],o:"sich scheiden lassen：離婚"},
+{l:24,t:"n",g:"die",w:"Unabhängigkeit",pl:"",zh:"獨立；自主",ex:["Die [Unabhängigkeit] in ihrer Beziehung gefällt ihr besonders gut."],o:"unabhängig → die Unabhängigkeit"},
+{l:24,t:"n",g:"das",w:"Ehepaar",pl:"Ehepaare",zh:"夫妻",ex:["Sie wollen auch kein [Ehepaar] werden."]},
+{l:24,t:"n",g:"der",w:"Lebensplan",pl:"Lebenspläne",zh:"人生規劃",ex:["Seine bisherigen Freundinnen hatten immer einen [Lebensplan]."]},
+{l:24,t:"n",g:"der",w:"Druck",pl:"",zh:"壓力",ex:["Sie können spontan, frei und ohne [Druck] zusammen sein."]},
+{l:24,t:"n",g:"der",w:"Altersunterschied",pl:"Altersunterschiede",zh:"年齡差距",ex:["Der [Altersunterschied] ist groß."],o:"das Alter + der Unterschied"},
+{l:24,t:"a",w:"schlank",zh:"苗條的；修長的",ex:["Ein großer, [schlanker] Typ mit dunklen Augen."]},
+{l:24,t:"a",w:"zufällig",zh:"偶然的；碰巧",ex:["Er war nur [zufällig] da."],o:"der Zufall → zufällig"},
+{l:24,t:"a",w:"ernst",zh:"認真的；嚴肅的",ex:["Allmählich wurde eine [ernste] Beziehung daraus."]},
+{l:24,t:"a",w:"verliebt",zh:"戀愛中的",ex:["Ja, sie ist [verliebt]."],o:"verliebt sein in jemanden (Akk)"},
+{l:24,t:"a",w:"rücksichtsvoll",zh:"體貼的",ex:["Dirk ist [rücksichtsvoll], zärtlich und sensibel."],o:"die Rücksicht → rücksichtsvoll"},
+{l:24,t:"a",w:"zärtlich",zh:"溫柔的；親暱的",ex:["Dirk ist rücksichtsvoll, [zärtlich] und sensibel."]},
+{l:24,t:"a",w:"sensibel",zh:"敏感的；細膩的",ex:["Dirk ist rücksichtsvoll, zärtlich und [sensibel]."],o:"注意：sensible（-el 去 e）"},
+{l:24,t:"a",w:"bisherig",zh:"至今的；以前的",ex:["Seine [bisherigen] Freundinnen hatten immer einen Lebensplan."],o:"bisher → bisherig"},
+{l:24,t:"a",w:"spontan",zh:"隨興的；自發的",ex:["Sie können [spontan], frei und ohne Druck zusammen sein."]},
+{l:24,t:"a",w:"ehrlich",zh:"誠實的；真心的",ex:["Sonja ist sicher, dass Dirk es [ehrlich] meint."],o:"es ehrlich meinen：是真心的"},
+{l:24,t:"a",w:"treu",zh:"忠誠的；忠實的",ex:["Gelingt es ihnen, sich [treu] zu bleiben?"],o:"jemandem treu bleiben"},
+{l:24,t:"a",w:"ärgerlich",zh:"令人生氣的",ex:["Es ist [ärgerlich], dass seine Eltern gegen die Beziehung sind."],o:"sich ärgern → ärgerlich"},
+{l:24,t:"a",w:"ungewöhnlich",zh:"不尋常的",ex:["Es stimmt, dass ihre Beziehung [ungewöhnlich] ist."],o:"↔ gewöhnlich"},
+{l:24,t:"d",w:"bereits",zh:"已經",ex:["Da war er ihr [bereits] aufgefallen."],o:"≈ schon"},
+{l:24,t:"d",w:"plötzlich",zh:"突然",ex:["Beim Büfett war er [plötzlich] hinter ihr."]},
+{l:24,t:"d",w:"wenigstens",zh:"至少",ex:["Jetzt wollte er mehr wissen, … so sagte er [wenigstens]."],o:"≈ zumindest"},
+{l:24,t:"d",w:"irgendwie",zh:"不知怎麼地；總覺得",ex:["[Irgendwie] fand sie seinen Dialekt süß."]},
+{l:24,t:"d",w:"regelmäßig",zh:"定期地；規律地",ex:["Sie trafen sich [regelmäßig]."],o:"die Regel → regelmäßig"},
+{l:24,t:"d",w:"allmählich",zh:"逐漸地",ex:["[Allmählich] wurde eine ernste Beziehung daraus."]},
+{l:24,t:"d",w:"andererseits",zh:"另一方面",ex:["[Andererseits] stimmt es, dass ihre Beziehung ungewöhnlich ist."],o:"einerseits … andererseits …"}
+];
+
+const BOX=["新","學習中","熟悉","掌握"];
+const BC=["var(--mute)","var(--acc)","var(--pl)","var(--ok)"];
+const WC={n:"名詞",a:"形容詞",d:"副詞"};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=e=>e.l+"-"+e.t+"-"+e.w.replace(/[^A-Za-zÄÖÜäöüß]+/g,"_")+(e.n||"");
+const plain=s=>s.replace(/[\[\]]/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const artOf=e=>e.t!=="n"?"":e.g==="pl"?"die":e.g;
+const full=e=>(artOf(e)?artOf(e)+" ":"")+e.w;
+const spoken=e=>full(e).replace(/-$/,"e");
+const isArt=e=>e.t==="n"&&/^(der|die|das)$/.test(e.g);
+
+const LS="wortschatz-kartei-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){}
+const S={lesson:saved.lesson||"24",cls:saved.cls||"all",mode:saved.mode||"cards",dir:saved.dir||"de",qtype:saved.qtype||"mix",boxes:saved.boxes||{},q:[],flipped:false,quiz:null,score:{r:0,n:0},armed:false,sync:"進度存在這台裝置"};
+const B=e=>S.boxes[id(e)]||0;
+const pool=()=>D.filter(e=>(S.lesson==="all"||String(e.l)===S.lesson)&&(S.cls==="all"||e.t===S.cls));
+let dbRef=null,saveT=0,saving=false,dirty=false;
+function persist(){try{localStorage.setItem(LS,JSON.stringify({lesson:S.lesson,cls:S.cls,mode:S.mode,dir:S.dir,qtype:S.qtype,boxes:S.boxes}))}catch(e){}
+  if(dbRef){dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}}
+async function flush(){if(!dbRef||saving||!dirty)return;saving=true;dirty=false;
+  try{await dbRef.set({boxes:Object.assign({},S.boxes),t:Date.now()})}
+  catch(e){if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")){dbRef=null;S.sync="進度存在這台裝置";if(S.mode==="list")render()}else dirty=true}
+  saving=false;if(dirty&&dbRef)saveT=setTimeout(flush,2000)}
+
+const $=s=>document.querySelector(s);
+const main=$("#main"),acts=$("#acts");
+let TTS=null,deVoice=null;
+function findDe(){try{const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const de=vs.filter(v=>/^de([-_]|$)/i.test(v.lang));
+  deVoice=de.find(v=>/^de[-_]DE/i.test(v.lang)&&/Google|Anna|Petra|Helena|Katja|Markus|Conrad|Yannick|Vicki/i.test(v.name))||de.find(v=>/^de[-_]DE/i.test(v.lang))||de[0]||null}catch(e){deVoice=null}}
+findDe();try{window.speechSynthesis&&speechSynthesis.addEventListener("voiceschanged",()=>{const had=!!deVoice;findDe();if(!had&&deVoice)render()})}catch(e){}
+const canSpeak=()=>!!(TTS||deVoice);
+function say(t){if(TTS){TTS.speak(t,{language:"de-DE",rate:.9}).catch(e=>{if(e&&(e.code==="not_granted"||e.code==="unavailable")){TTS=null;render()}});return}
+  if(!deVoice)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=deVoice;u.lang=deVoice.lang;u.rate=.9;s.speak(u)}catch(e){}}
+const spk=t=>canSpeak()?`<button class="spk" data-say="${esc(t)}" aria-label="德語發音">${SPK}</button>`:"";
+const artH=e=>e.t!=="n"?"":`<span class="art ${e.g==="pl"?"pl":e.g}">${artOf(e)}</span> `;
+const wname=e=>`<span>${artH(e)}${esc(e.w)}${e.n?`<sup>${e.n}</sup>`:""}</span>`;
+const plH=e=>e.t!=="n"?"":e.g==="pl"?`<p class="pls">只有複數（Pl.）</p>`:`<p class="pls">複數：${e.pl?`<b>die ${esc(e.pl)}</b>`:"沒有複數"}</p>`;
+const sent=(s,gap)=>esc(s).replace(/\[([^\]]+)\]/g,(m,w)=>gap?'<span class="gap"></span>':"<b>"+w+"</b>");
+const exs=(e,gap)=>e.ex.map(x=>`<p class="ex"><span>${sent(x,gap)}</span>${gap?"":spk(plain(x))}</p>`).join("");
+const tags=e=>`<span><span class="tag">L${e.l}</span>　${WC[e.t]}</span>`;
+
+function buildQueue(){S.q=shuffle(pool()).sort((a,b)=>B(a)-B(b)).map(id);S.flipped=false}
+function meter(){const p=pool(),c=[0,0,0,0];p.forEach(e=>c[B(e)]++);const mx=Math.max(1,...c);
+  $("#meter").innerHTML=c.map((n,i)=>`<div class="comp" data-b="${i}"><div class="well"><div class="stack" style="height:${n?Math.max(8,n/mx*100):0}%"></div></div><span>${BOX[i]}<b>${n}</b></span></div>`).join("")}
+function cur(){return D.find(e=>id(e)===S.q[0])}
+
+function renderCards(){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();const e=cur();
+  const left=pool().filter(x=>B(x)<3).length;
+  const head=`<div class="meta">${tags(e)}<span>${left?`還有 ${left} 張未掌握`:"全部掌握了！"}</span><button class="dir-t" id="dirT">${S.dir==="de"?"德 → 中":"中 → 德"}</button></div>`;
+  let face;
+  if(!S.flipped){face=S.dir==="de"
+    ?`<h2 class="word">${wname(e)}${spk(spoken(e))}</h2><p class="hint">想想看：中文意思是什麼？${e.t==="n"?"複數呢？":""}點一下翻面</p>`
+    :`<span class="wc">${WC[e.t]}</span><p class="zh">${esc(e.zh)}</p>${exs({ex:[e.ex[0]]},true)}<p class="hint">想出德文了嗎？${e.t==="n"?"記得連冠詞一起想。":""}點一下翻面</p>`}
+  else{face=`<h2 class="word sm">${wname(e)}${spk(spoken(e))}</h2>${plH(e)}<p class="zh">${esc(e.zh)}</p>${exs(e,false)}${e.o?`<p class="note">${esc(e.o)}</p>`:""}`}
+  main.innerHTML=`<div class="deck"><div class="card${S.anim?" flip":""}">${head}<div class="face" id="face">${face}</div></div></div>`;S.anim=false;
+  acts.innerHTML=S.flipped?`<button class="no" id="no">還不會・下一張</button><button class="yes" id="yes">會了・下一張</button><small>也可以把卡片往右滑＝會了，往左滑＝還不會</small>`:`<button class="skip" id="skip">跳過</button><button id="flip">翻面</button><small>點卡片或按「翻面」看答案，往左右滑可跳過</small>`}
+
+const QT=[["mix","混合"],["zh","選意思"],["gap","填空"],["art","冠詞"],["sp","拼字"]];
+const fold=x=>String(x).normalize("NFC").toLowerCase().replace(/[‘’`´]/g,"'");
+const N1=x=>fold(x).replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const N2=x=>N1(x).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+const qdone=z=>z&&(z.t==="sp"?z.status==="done":z.ans>=0);
+const hasArt=()=>pool().some(isArt);
+function pickType(a){const qt=S.qtype;let t=qt;
+  if(qt==="mix"){const ts=["zh","gap","sp"];if(isArt(a))ts.push("art");t=ts[Math.random()*ts.length|0]}
+  if(t==="art"&&!isArt(a))t="gap";return t}
+function newQuiz(){let p=pool();if(!p.length){S.quiz=null;return}
+  if(S.qtype==="art"){const pa=p.filter(isArt);if(pa.length)p=pa}
+  const ranked=shuffle(p).sort((a,b)=>B(a)-B(b)),prev=S.quiz&&S.quiz.a;
+  let cand=ranked.slice(0,Math.max(4,Math.ceil(p.length/3))).filter(e=>e!==prev);if(!cand.length)cand=ranked;
+  const a=cand[Math.random()*cand.length|0],t=pickType(a);
+  if(t==="sp"){S.quiz={a,t,input:"",status:"open",qt:S.qtype};return}
+  if(t==="art"){S.quiz={a,t,opts:["der","die","das"],ans:-1,qt:S.qtype};return}
+  const usedW=new Set([a.w.toLowerCase()]),usedZ=new Set([a.zh]),ds=[];
+  const same=shuffle(D.filter(e=>e.t===a.t&&(S.lesson==="all"||String(e.l)===S.lesson))),rest=shuffle(D.filter(e=>e.t===a.t));
+  for(const e of [...same,...rest]){if(usedW.has(e.w.toLowerCase())||usedZ.has(e.zh))continue;usedW.add(e.w.toLowerCase());usedZ.add(e.zh);ds.push(e);if(ds.length===3)break}
+  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt:S.qtype}}
+function qtypes(){const na=!hasArt();return`<div class="qtypes" role="group" aria-label="題型">${QT.map(([k,l])=>`<button data-qt="${k}" aria-pressed="${S.qtype===k}"${k==="art"&&na?" disabled":""}>${l}</button>`).join("")}</div>`}
+function renderQuiz(){if(S.qtype==="art"&&!hasArt())S.qtype="mix";
+  if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==S.qtype)newQuiz();
+  if(!S.quiz){main.innerHTML=`<p class="empty">這個範圍沒有單字</p>`;acts.innerHTML="";return}
+  if(S.quiz.t==="sp")return renderSp();
+  const{a,t,opts,ans}=S.quiz,done=ans>=0;
+  const head=`<div class="meta">${tags(a)}<span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
+  let body,ob,ok;
+  if(t==="art"){ok=done&&opts[ans]===a.g;
+    body=`<p class="qlab">這個名詞的冠詞是？</p><h2 class="word">${done?`<span class="art ${a.g}">${a.g}</span> `:"___ "}${esc(a.w)}</h2>`;
+    ob=`<div class="opts three">${opts.map((o,i)=>{let c="";if(done){if(o===a.g)c="right";else if(i===ans)c="wrong"}return`<button class="${c}" data-o="${i}"${done?" disabled":""}><span class="art ${o}">${o}</span></button>`}).join("")}</div>`}
+  else{ok=done&&opts[ans]===a;
+    body=t==="zh"?`<p class="qlab">這個字是什麼意思？</p><h2 class="word">${wname(a)}${spk(spoken(a))}</h2>`
+      :`<p class="qlab">哪個字放進空格？${a.t==="a"?"（形容詞要自己加上正確詞尾）":a.t==="n"?"（注意單複數）":""}</p>${exs({ex:[a.ex[0]]},!done)}`;
+    ob=`<div class="opts">${opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
+      return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${t==="zh"?esc(o.zh):esc(o.w)}</button>`}).join("")}</div>`}
+  const fb=done?`<div class="fb"><strong>${ok?"答對了！":"再記一次："}</strong><span class="ref">${artH(a)}<b>${esc(a.w)}</b>${a.t==="n"&&a.g!=="pl"?`（Pl. ${a.pl?"die "+esc(a.pl):"—"}）`:""}　${esc(a.zh)}</span><span class="ref">${sent(a.ex[0],false)}</span></div>`:"";
+  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div>${ob}${fb}</div></div>`;
+  acts.innerHTML=done?`<button id="next">下一題</button>`:""}
+function answers(a){const base=[a.w,...(a.alt||[])];return a.t==="n"?base.map(w=>artOf(a)+" "+w):base}
+function renderSp(){const z=S.quiz,a=z.a,open=z.status==="open";
+  const head=`<div class="meta">${tags(a)}<span>拼字</span><span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
+  const keys=open?`<div class="ukeys" id="ukeys">${["ä","ö","ü","ß","Ä","Ö","Ü"].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join("")}</div>`:"";
+  const fb=open?"":`<div class="fb"><strong>${z.ok?"答對了！":"正確答案："}</strong>${z.note?`<span class="ref">${esc(z.note)}</span>`:""}<span class="ref f">${artH(a)}<b>${esc(a.w)}</b>${spk(spoken(a))}</span><span class="ref">${sent(a.ex[0],false)}</span></div>`;
+  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody"><p class="qlab">寫出德文${a.t==="n"?"（名詞要加冠詞，例如 die Zelle）":a.t==="a"?"（寫原形，不加詞尾）":""}</p><p class="zh">${esc(a.zh)}</p>${exs({ex:[a.ex[0]]},true)}<input id="spIn" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${a.t==="n"?"der / die / das + 名詞":"在這裡輸入德文"}"${open?"":" readonly"}>${keys}</div>${fb}</div></div>`;
+  const inp=$("#spIn");inp.value=z.input||"";
+  acts.innerHTML=open?`<button id="spCheck">檢查</button>`:`<button id="next">下一題</button>`}
+function checkSp(){const z=S.quiz;if(!z||z.t!=="sp"||z.status!=="open")return;const inp=$("#spIn");z.input=(inp?inp.value:z.input||"").trim();
+  if(!z.input){inp&&inp.focus();return}const a=z.a,all=answers(a);let ok=false;
+  if(all.some(x=>N1(x)===N1(z.input)))ok=true;
+  else if(all.some(x=>N2(x)===N2(z.input))){ok=true;z.note="拼對了！記得 ä、ö、ü、ß 要用正確拼法。"}
+  else if(a.t==="n"&&[a.w,...(a.alt||[])].some(w=>N2(w)===N2(z.input)))z.note="單字對了，但少了冠詞："+artOf(a)+"。";
+  else if(a.t==="n"&&[a.w,...(a.alt||[])].some(w=>N2(z.input).endsWith(" "+N2(w))))z.note="單字對了，但冠詞不對。";
+  z.status="done";z.ok=ok;S.score.n++;if(ok)S.score.r++;setBox(a,ok?B(a)+1:B(a)-1);render()}
+
+function renderList(){const p=pool();
+  main.innerHTML=`<div class="list"><div class="lh"><span>${p.length} 個字・點單字開字卡${canSpeak()?"，點喇叭聽發音":""}</span><button class="reset${S.armed?" arm":""}" id="reset">${S.armed?"確定重設？":"重設進度"}</button></div>${p.map(e=>`<div class="row" role="button" tabindex="0" data-go="${id(e)}" aria-label="${esc(full(e))} 開字卡"><span class="dot" style="--c:${BC[B(e)]}" title="${BOX[B(e)]}"></span><span class="v">${artH(e)}${esc(e.w)}${e.n?`<sup>${e.n}</sup>`:""}<small>${S.lesson==="all"?"L"+e.l+"・":""}${WC[e.t]}・${BOX[B(e)]}${e.t==="n"&&e.pl?"・Pl. "+esc(e.pl):""}</small></span><span class="z">${esc(e.zh)}</span>${spk(spoken(e))}</div>`).join("")}</div><p class="foot">${esc(S.sync)}</p>${canSpeak()?"":`<p class="foot">這台裝置找不到德語語音，所以沒有發音按鈕。可在手機設定的「語言／文字轉語音」下載德語（Deutsch）語音後重新開啟。</p>`}`;
+  acts.innerHTML=""}
+
+function render(){const fa=document.activeElement,keep=fa&&fa.id==="spIn"?[fa.selectionStart,fa.selectionEnd]:null;meter();
+  document.querySelectorAll("#lesson button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lesson));
+  document.querySelectorAll("#cls button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===S.cls));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===S.mode));
+  if(!pool().length&&S.mode==="cards"){main.innerHTML=`<p class="empty">這個範圍沒有單字</p>`;acts.innerHTML=""}
+  else if(S.mode==="cards")renderCards();else if(S.mode==="quiz")renderQuiz();else renderList();
+  if(keep){const t=$("#spIn");if(t&&!t.readOnly){t.focus();try{t.setSelectionRange(keep[0],keep[1])}catch(e){}}}}
+
+function setBox(e,v){S.boxes[id(e)]=Math.max(0,Math.min(3,v));persist()}
+function flip(){S.flipped=!S.flipped;S.anim=true;render()}
+function openCard(k){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();S.q=[k,...S.q.filter(x=>x!==k)];S.mode="cards";S.flipped=false;S.anim=true;S.armed=false;persist();render();window.scrollTo(0,0)}
+function skip(){const e=cur();if(!e)return;S.q.shift();S.q.push(id(e));S.flipped=false;S.anim=true;render()}
+function grade(ok){const e=cur();setBox(e,ok?(B(e)===0?2:B(e)+1):1);S.q.shift();S.q.splice(ok?S.q.length:Math.min(3,S.q.length),0,id(e));S.flipped=false;S.anim=true;render()}
+function answer(i){const z=S.quiz;if(!z||z.t==="sp"||z.ans>=0)return;z.ans=i;const ok=z.t==="art"?z.opts[i]===z.a.g:z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
+function scope(){S.q=[];S.quiz=null;S.score={r:0,n:0};S.armed=false;persist();render()}
+
+$("#lesson").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.dataset.l===S.lesson)return;S.lesson=b.dataset.l;scope()});
+$("#cls").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.dataset.c===S.cls)return;S.cls=b.dataset.c;scope()});
+$("#tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.mode=b.dataset.m;S.armed=false;persist();render()});
+document.addEventListener("click",ev=>{const s=ev.target.closest(".spk");if(s){ev.stopPropagation();say(s.dataset.say);return}
+  const t=ev.target.closest("button,#face,.row");if(!t)return;
+  if(t.dataset.go){openCard(t.dataset.go);return}
+  if(t.id==="face"&&S.mode==="cards"){if(swiped){swiped=false;return}flip()}
+  else if(t.id==="skip")skip();else if(t.id==="flip")flip();else if(t.id==="yes")grade(true);else if(t.id==="no")grade(false);
+  else if(t.id==="dirT"){S.dir=S.dir==="de"?"zh":"de";S.flipped=false;persist();render()}
+  else if(t.dataset.o!=null&&S.mode==="quiz")answer(+t.dataset.o);
+  else if(t.id==="next"){newQuiz();render();if(S.quiz&&S.quiz.t==="sp"){const x=$("#spIn");x&&x.focus()}}
+  else if(t.dataset.qt){if(S.qtype!==t.dataset.qt){S.qtype=t.dataset.qt;persist();newQuiz();render()}}
+  else if(t.id==="spCheck")checkSp();
+  else if(t.dataset.k){const x=$("#spIn");if(x&&!x.readOnly){const a0=x.selectionStart??x.value.length,b0=x.selectionEnd??a0;x.value=x.value.slice(0,a0)+t.dataset.k+x.value.slice(b0);S.quiz.input=x.value;x.focus();x.setSelectionRange(a0+1,a0+1)}}
+  else if(t.id==="reset"){if(!S.armed){S.armed=true;render()}else{pool().forEach(e=>delete S.boxes[id(e)]);S.armed=false;S.q=[];persist();render()}}});
+main.addEventListener("input",ev=>{if(ev.target.id==="spIn"&&S.quiz)S.quiz.input=ev.target.value});
+main.addEventListener("pointerdown",ev=>{if(ev.target.closest("#ukeys"))ev.preventDefault()});
+document.addEventListener("keydown",ev=>{if(ev.target.id==="spIn"&&ev.key==="Enter"&&!ev.isComposing){ev.preventDefault();checkSp();return}
+  if(ev.target.closest&&ev.target.closest("input,textarea"))return;
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.go){ev.preventDefault();openCard(ev.target.dataset.go);return}
+  if(S.mode==="cards"){if((ev.key===" "||ev.key==="Enter")&&!S.flipped){ev.preventDefault();flip()}else if(S.flipped&&ev.key==="ArrowRight")grade(true);else if(S.flipped&&ev.key==="ArrowLeft")grade(false)}
+  else if(S.mode==="quiz"){if(/^[1-4]$/.test(ev.key))answer(+ev.key-1);else if(ev.key==="Enter"&&qdone(S.quiz)){newQuiz();render()}}});
+
+let sx=null,sy=0,swiped=false;
+main.addEventListener("pointerdown",ev=>{if(S.mode!=="cards"||!ev.target.closest(".card")||ev.target.closest("button"))return;sx=ev.clientX;sy=ev.clientY});
+main.addEventListener("pointerup",ev=>{if(sx==null)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;setTimeout(()=>{swiped=false},400);if(!S.flipped)skip();else grade(dx>0)}});
+main.addEventListener("pointercancel",()=>{sx=null});
+
+render();
+
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const t=await c.use("tts");if(!t)return;
+  let langs;try{langs=t.languages?await t.languages():undefined}catch(e){}
+  if(langs&&!langs.some(l=>/^de\b/i.test(l)))return;TTS=t;render()}catch(e){}})();
+
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const db=await c.use("db"),u=await c.use("user");if(!db||!u)return;
+  const uid=await u.id();if(!uid)return;const ref=db.doc("data/users/"+uid+"/wortschatz");const snap=await ref.get();let more=false;
+  if(snap.exists){const b=(snap.data()||{}).boxes||{};for(const k in b){const v=+b[k];if(v>=0&&v<=3&&v>(S.boxes[k]||0))S.boxes[k]=v}
+    for(const k in S.boxes)if((S.boxes[k]||0)>(+b[k]||0))more=true}else more=Object.keys(S.boxes).length>0;
+  dbRef=ref;S.sync="進度已跟你的 Claude 帳號同步";if(more){dirty=true;flush()}
+  if(!S.flipped&&!(S.quiz&&(qdone(S.quiz)||S.quiz.t==="sp")))render();else meter()}catch(e){}})();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9412f">
+<title>Verben-Kartei L22–L24</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Verben">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, brisk and friendly, thumb-sized
+   IDEA a German Karteikasten: red box, white index cards with the red top rule, four compartments
+   PICTURE the index card itself, large, flipping; the box's four compartments as a live meter above
+   COLOUR box red ground, white cards, one colour per Ergänzung (valency) on the back of each card
+   TYPE Instrument Sans for German + Noto Sans TC for Chinese
+   LAYOUT one-screen app column: brand + lesson switch, tabs, box meter, card, action bar; 560px max on wide screens */
+:root{color-scheme:light dark;--box:light-dark(#d9412f,#2b100c);--boxd:light-dark(#b8301f,#1f0a08);--on:#fff;--card:light-dark(#fff,#24201e);--ink:light-dark(#1d1b1a,#f3eee9);--mute:light-dark(#6b6460,#a9a19b);--red:light-dark(#e0483a,#ff7a6b);--line:light-dark(#e8e2dc,#3b3532);--soft:light-dark(#f7f3ef,#2e2a27);--ok:light-dark(#1d8048,#62d398);--bad:light-dark(#c62f2f,#ff8f8f);--sub:light-dark(#46536a,#b9c6da);--akk:light-dark(#1f5fbf,#83adff);--dat:light-dark(#b9500a,#ffa868);--prp:light-dark(#7a3db0,#c9a0ff);--dir:light-dark(#0f7a6c,#5ad8c5);--mod:light-dark(#86670a,#e9c763)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--box);color:var(--ink);font:16px/1.5 "Instrument Sans","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100svh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{min-height:100svh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px;color:var(--on)}
+.top h1{margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+.seg{display:flex;background:var(--boxd);border-radius:999px;padding:3px;flex:none}
+.seg button{min-height:38px;padding:0 13px;border-radius:999px;color:var(--on);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--on);color:#b8301f}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 16px 10px}
+.tabs button{min-height:44px;border-radius:10px;color:var(--on);font-weight:700;font-size:16px;background:rgb(255 255 255/.12)}
+.tabs button[aria-selected=true]{background:var(--on);color:#b8301f}
+</style>
+<div class="app">
+<header class="top">
+  <div><h1>Verben-Kartei</h1><p>大二德語會話・動詞與補足語</p></div>
+  <div class="seg" id="lesson" role="group" aria-label="選擇課次">
+    <button data-l="22" aria-pressed="true">L22</button><button data-l="23" aria-pressed="false">L23</button><button data-l="24" aria-pressed="false">L24</button><button data-l="all" aria-pressed="false">全部</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist">
+  <button data-m="cards" role="tab" aria-selected="true">字卡</button><button data-m="quiz" role="tab" aria-selected="false">測驗</button><button data-m="list" role="tab" aria-selected="false">單字表</button>
+</nav>
+
+<style>
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 16px 12px;color:var(--on)}
+.comp{background:var(--boxd);border-radius:8px 8px 4px 4px;padding:6px 6px 5px;display:flex;flex-direction:column;gap:4px}
+.well{height:34px;display:flex;align-items:flex-end;justify-content:center}
+.stack{width:78%;min-height:2px;border-radius:2px 2px 0 0;background:repeating-linear-gradient(#fff 0 3px,#f0d9d4 3px 4px);transition:height .4s}
+.comp[data-b="3"] .stack{background:repeating-linear-gradient(#fff 0 3px,#bfe6cf 3px 4px)}
+.comp span{display:flex;justify-content:space-between;font-size:13px;white-space:nowrap}
+.comp b{font-variant-numeric:tabular-nums}
+</style>
+<section class="meter" id="meter" aria-label="學習進度"></section>
+
+<style>
+main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
+.deck{position:relative;flex:1;display:flex;flex-direction:column;min-height:clamp(320px,50svh,520px);margin-bottom:4px}
+.deck::before,.deck::after{content:"";position:absolute;left:8px;right:8px;top:6px;bottom:-6px;background:var(--card);opacity:.55;border-radius:8px;z-index:0}
+.deck::after{left:16px;right:16px;bottom:-11px;top:12px;opacity:.3}
+.card{position:relative;z-index:1;touch-action:pan-y;flex:1;background:var(--card);border-radius:8px;box-shadow:0 2px 0 rgb(0 0 0/.12);display:flex;flex-direction:column;overflow:hidden}
+.card.flip{animation:fl .32s ease-out}
+@keyframes fl{from{transform:perspective(900px) rotateX(-70deg);opacity:.3}to{transform:none;opacity:1}}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 8px;border-bottom:2px solid var(--red);font-size:13px;color:var(--mute)}
+.tag{font-weight:700;color:var(--red)}
+.face{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px 20px;cursor:pointer}
+.verb{margin:0;font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.verb.sm{font-size:28px}
+.verb sup{font-size:.45em;color:var(--mute);font-weight:600}
+.perf{align-self:flex-start;font-size:13px;font-weight:600;color:var(--dat);border:1.5px solid currentColor;border-radius:999px;padding:1px 10px}
+.zh{margin:0;font:700 clamp(24px,7vw,30px)/1.3 "Noto Sans TC",sans-serif}
+.hint{margin:0;color:var(--mute);font-size:14px}
+.val{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.val li{border-left:4px solid var(--c);background:var(--soft);border-radius:4px;padding:3px 9px;font-size:15px}
+.val li span{display:block;font-size:13px;font-weight:700;color:var(--c)}
+.sub{--c:var(--sub)}.akk{--c:var(--akk)}.dat{--c:var(--dat)}.prp{--c:var(--prp)}.dir{--c:var(--dir)}.mod{--c:var(--mod)}
+.ex{margin:0;font-size:18px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+.ex b{color:var(--red)}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--red);margin:0 2px}
+.note{margin:0;font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.spk{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.spk svg{width:20px;height:20px}
+.dir-t{font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:999px;padding:4px 10px;min-height:32px}
+.acts{position:sticky;bottom:0;z-index:5;background:var(--box);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+.acts:empty{display:none}
+.acts button:only-of-type{grid-column:1/-1}
+.acts small{grid-column:1/-1;text-align:center;color:var(--on);opacity:.85;font-size:13px;margin-top:-4px}
+.acts .skip{background:var(--boxd);color:var(--on);font-size:16px}
+.acts button{min-height:54px;border-radius:12px;font-weight:700;font-size:18px;background:var(--on);color:#b8301f}
+.acts .no{background:var(--boxd);color:var(--on)}
+.acts .yes{background:var(--on);color:var(--ok)}
+.opts{display:grid;gap:8px;padding:0 14px 14px}
+.opts button{min-height:52px;text-align:left;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:18px;font-weight:600;background:var(--card)}
+.opts button.zhopt{font:600 17px/1.35 "Noto Sans TC",sans-serif}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.opts button:disabled{cursor:default}
+.qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.qlab{margin:0;font-size:14px;color:var(--mute)}
+.fb{margin:0 14px 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+.fb strong{font-size:17px;display:block}
+.fb .ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.fb .alt{color:var(--mute);font-size:14px}
+.fb.ai{border-left:4px solid var(--akk)}
+.qtypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--boxd);border-radius:10px;padding:3px;margin-bottom:10px}
+.qtypes button{min-height:40px;border-radius:8px;color:var(--on);font-weight:600;font-size:15px}
+.qtypes button[aria-pressed=true]{background:var(--on);color:#b8301f}
+#trIn{width:100%;font:18px/1.45 "Instrument Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical;min-height:84px}
+#trIn:focus{outline:none;border-color:var(--red)}
+#trIn[readonly]{background:var(--soft)}
+.ukeys{display:flex;flex-wrap:wrap;gap:6px}
+.ukeys button{min-width:40px;min-height:40px;border-radius:8px;background:var(--soft);font-size:18px;font-weight:600}
+.lnk{align-self:flex-start;color:var(--red);font-weight:600;font-size:15px;min-height:36px;padding:0}
+.hintbox{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.acts .wide{grid-column:1/-1;background:var(--boxd);color:var(--on);font-size:16px}
+</style>
+<main id="main"></main>
+<div class="acts" id="acts"></div>
+</div>
+
+<style>
+.list{background:var(--card);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1fr) 40px;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row{cursor:pointer;min-height:52px}
+.row:hover,.row:focus-visible{background:var(--soft)}
+.row:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.row .v{font-weight:700}
+.row .v small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row .z{font:15px/1.35 "Noto Sans TC",sans-serif}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:13px;color:var(--mute);border-bottom:2px solid var(--red)}
+.reset{min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.reset.arm{border-color:var(--bad);color:var(--bad)}
+.foot{color:var(--on);opacity:.85;font-size:13px;text-align:center;margin:10px 0 2px}
+@media (max-width:420px){.row{grid-template-columns:10px minmax(0,1fr) 40px}.row .z{grid-column:2}.row .spk{grid-row:1/3;grid-column:3}.top h1{font-size:22px}.seg button{padding:0 9px;font-size:14px}}
+</style>
+
+<script>
+{
+const D=[
+{l:22,v:"kosten",n:1,zh:"品嚐；試吃",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Die Expertin hat den Hamburger [gekostet]."]},
+{l:22,v:"kosten",n:2,zh:"價值；花費（多少錢）",val:["Subjekt: etwas","Akk-Objekt: Preis/Betrag"],ex:["Der Hamburger hat 250 000 Euro [gekostet]."]},
+{l:22,v:"forschen",zh:"研究",val:["Subjekt: jemand","Präp-Objekt: an etwas (Dat)"],ex:["Die Wissenschaftler haben lange an Kunstfleisch [geforscht]."]},
+{l:22,v:"herstellen",zh:"製造；生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Die Wissenschaftler [stellen] künstliches Fleisch [her]."]},
+{l:22,v:"gelingen",p:1,zh:"（某事）成功",val:["Subjekt: etwas","Dat-Objekt: jemandem"],ex:["Den Wissenschaftlern ist das Experiment [gelungen]."]},
+{l:22,v:"füttern",zh:"餵食；餵養",val:["Subjekt: jemand","Akk-Objekt: jemanden/etwas"],ex:["Im Labor muss man keine Kühe [füttern]."]},
+{l:22,v:"töten",zh:"殺死；宰殺",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Für Kunstfleisch muss man kein Tier [töten]."]},
+{l:22,v:"sich teilen",zh:"（細胞）分裂",val:["Subjekt: etwas","Akk-Objekt: sich"],ex:["Die Zellen [teilen] sich in der Flüssigkeit."]},
+{l:22,v:"verbinden",zh:"連接；結合",val:["Subjekt: jemand","Akk-Objekt: etwas","Präp-Objekt: mit etwas (Dat)"],ex:["Man [verbindet] die Zellhaufen miteinander."]},
+{l:22,v:"aussehen",zh:"看起來",val:["Subjekt: jemand/etwas","Modal-Ergänzung: wie etwas"],ex:["Das Kunstfleisch [sieht] wie Hackfleisch [aus]."]},
+{l:22,v:"riechen",zh:"聞起來",val:["Subjekt: jemand/etwas","Modal-Ergänzung: wie etwas"],ex:["Das Fleisch aus dem Labor [riecht] wie echtes Fleisch."]},
+{l:22,v:"retten",zh:"拯救",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Kunstfleisch kann die Welt [retten]."]},
+{l:22,v:"sich ändern",zh:"改變；變化",val:["Subjekt: etwas","Akk-Objekt: sich"],ex:["Das Klima [ändert] sich."]},
+{l:22,v:"etwas gegen etwas tun",zh:"採取行動對付…",val:["Subjekt: jemand","Akk-Objekt: etwas","Präp-Objekt: gegen etwas (Akk)"],ex:["Wir müssen etwas gegen den Klimawandel [tun]."],o:"auch: etwas dagegen tun"},
+{l:22,v:"produzieren",zh:"生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Man [produziert] weltweit zu viel Fleisch."]},
+{l:22,v:"diskutieren",zh:"討論",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Viele Länder [diskutieren] das Thema „Kunstkäse“."]},
+{l:22,v:"enthalten",zh:"含有；包含",val:["Subjekt: etwas","Akk-Objekt: etwas"],ex:["Fertigpizzen [enthalten] oft Kunstkäse."]},
+{l:22,v:"beruhigen",zh:"安撫；使安心",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden"],ex:["Die Wissenschaftler [beruhigen] die Konsumenten."]},
+{l:22,v:"täuschen",zh:"欺騙；矇騙",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden"],ex:["Man darf die Konsumenten nicht [täuschen]."]},
+{l:22,v:"mitarbeiten",zh:"參與（工作）；合作",val:["Subjekt: jemand","Präp-Objekt: an etwas (Dat)"],ex:["Viele Forscher haben an der Entwicklung [mitgearbeitet]."]},
+{l:23,v:"antreten",zh:"踏上（旅程）；開始",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Die Wagners [treten] die Reise in Bremerhaven [an]."]},
+{l:23,v:"verlassen",zh:"離開",val:["Subjekt: jemand","Akk-Objekt: jemanden/etwas"],ex:["Die Wagners [verlassen] ihre Heimat."]},
+{l:23,v:"führen",zh:"帶領；引導（到某處）",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden","Direktiv-Ergänzung: irgendwohin"],ex:["Die Hoffnung [führt] die Familie nach Amerika."]},
+{l:23,v:"passieren",p:1,zh:"發生",val:["Subjekt: etwas"],ex:["Auf dem Schiff ist ein Unglück [passiert]."]},
+{l:23,v:"retten",zh:"拯救",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Die Seeleute haben 80 Menschen [gerettet]."],o:"→ auch L22"},
+{l:23,v:"erwarten",n:1,zh:"期待；預期",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Die Familie [erwartet] ein besseres Leben."]},
+{l:23,v:"erwarten",n:2,zh:"（某事）等待著（某人）",val:["Subjekt: etwas","Akk-Objekt: jemanden"],ex:["Ein neues Leben [erwartet] die Familie in Amerika."]},
+{l:23,v:"sich überraschen lassen",zh:"等著瞧；順其自然",val:["Subjekt: jemand","Akk-Objekt: sich"],ex:["Die Wagners [lassen] sich [überraschen]."]},
+{l:23,v:"sich bestätigen",zh:"得到證實",val:["Subjekt: etwas","Akk-Objekt: sich"],ex:["Ihre Hoffnungen [bestätigen] sich."]},
+{l:23,v:"zurückzahlen",zh:"償還；歸還（錢）",val:["Subjekt: jemand","Dat-Objekt: jemandem","Akk-Objekt: etwas"],ex:["Er [zahlt] dem Eigentümer das Geld [zurück]."]},
+{l:23,v:"leihen",n:1,zh:"借給（某人）",val:["Subjekt: jemand","Dat-Objekt: jemandem","Akk-Objekt: etwas"],ex:["Der Eigentümer [leiht] Dietrich Geld."]},
+{l:23,v:"sich leihen",n:2,zh:"向（某人）借",val:["Subjekt: jemand","Dat-Objekt: sich","Akk-Objekt: etwas","Präp-Objekt: von jemandem (Dat)"],ex:["Dietrich [leiht] sich Geld von der Bank."]},
+{l:23,v:"auswandern",p:1,zh:"移民（到國外）",val:["Subjekt: jemand","Direktiv-Ergänzung: irgendwohin"],ex:["Viele Deutsche sind nach Amerika [ausgewandert]."]},
+{l:23,v:"annehmen",zh:"接受",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Sie [nehmen] die Herausforderung [an]."]},
+{l:23,v:"sich bemühen (um)",zh:"努力；設法",val:["Subjekt: jemand","Akk-Objekt: sich","Präp-Objekt: um etwas (Akk) / zu + Inf."],ex:["Dietrich [bemüht] sich um Arbeit.","Sie [bemühen] sich, erfolgreich zu sein."]},
+{l:23,v:"sich etwas aufbauen",zh:"建立（新生活等）",val:["Subjekt: jemand","Dat-Objekt: (sich)","Akk-Objekt: etwas"],ex:["Clemens [baut] sich ein neues Leben [auf]."]},
+{l:23,v:"bauen",zh:"建造；蓋",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Clemens [baut] Wohnhäuser in Chile."]},
+{l:23,v:"sich etwas vorstellen",zh:"想像",val:["Subjekt: jemand","Dat-Objekt: sich","Akk-Objekt: etwas"],ex:["Ich kann mir ein Leben in Chile gut [vorstellen]."],o:"≠ sich (Akk) vorstellen：自我介紹"},
+{l:23,v:"beantragen",zh:"申請",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Clemens [beantragt] ein Visum."]},
+{l:23,v:"ausfüllen",zh:"填寫",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Er [füllt] viele Formulare [aus]."]},
+{l:23,v:"erledigen",zh:"辦理；處理（完畢）",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Clemens [erledigt] alle Amtswege."]},
+{l:23,v:"sich vorbereiten (auf)",zh:"準備",val:["Subjekt: jemand","Akk-Objekt: sich","Präp-Objekt: auf etwas (Akk)"],ex:["Er [bereitet] sich auf die Reise [vor]."]},
+{l:23,v:"sich freuen (auf)",zh:"期待；盼望（未來的事）",val:["Subjekt: jemand","Akk-Objekt: sich","Präp-Objekt: auf etwas (Akk)"],ex:["Clemens [freut] sich auf sein neues Leben."],o:"↔ sich freuen über：為（已發生的事）高興"},
+{l:23,v:"klappen",zh:"（口語）順利；成功",val:["Subjekt: etwas"],ex:["Hoffentlich [klappt] alles."]},
+{l:23,v:"sich verlieben (in)",zh:"愛上",val:["Subjekt: jemand","Akk-Objekt: sich","Präp-Objekt: in jemanden (Akk)"],ex:["Sie hat sich in einen Chilenen [verliebt]."]},
+{l:23,v:"zurückkehren",p:1,zh:"返回；回來",val:["Subjekt: jemand","Direktiv-Ergänzung: irgendwohin"],ex:["Viele Auswanderer [kehren] nach Hause [zurück]."]},
+{l:24,v:"begrüßen",zh:"問候；迎接；致歡迎詞",val:["Subjekt: jemand","Akk-Objekt: jemanden"],ex:["Sonja [begrüßt] die Besucher."]},
+{l:24,v:"halten",n:1,zh:"發表演講；做報告（einen Vortrag halten）",val:["Subjekt: jemand","Akk-Objekt: einen Vortrag / eine Rede"],ex:["Sonja [hält] einen kurzen Vortrag über den Künstler."],o:"≠ halten (2)：留住某人"},
+{l:24,v:"auffallen",p:1,zh:"引起（某人）注意；被（某人）注意到",val:["Subjekt: jemand/etwas","Dat-Objekt: jemandem"],ex:["Dirk [fällt] Sonja sofort [auf].","Er war ihr bereits [aufgefallen]."],o:"注意：注意到的人用 Dat"},
+{l:24,v:"beobachten",zh:"觀察；注視",val:["Subjekt: jemand","Akk-Objekt: jemanden/etwas"],ex:["Dirk [beobachtet] Sonja."]},
+{l:24,v:"ansprechen",zh:"（主動）跟（某人）搭話；攀談",val:["Subjekt: jemand","Akk-Objekt: jemanden"],ex:["Beim Büfett [spricht] Dirk Sonja [an]."]},
+{l:24,v:"beenden",zh:"結束；完成",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Dirk hat vor Kurzem sein Studium [beendet]."]},
+{l:24,v:"amüsieren",zh:"使（某人）覺得有趣、好笑",val:["Subjekt: etwas","Akk-Objekt: jemanden"],ex:["Sein Dialekt [amüsiert] Sonja."],o:"≠ sich amüsieren：玩得開心"},
+{l:24,v:"ablehnen",zh:"拒絕",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Sonja [lehnt] die Einladung nicht [ab]."]},
+{l:24,v:"akzeptieren",zh:"接受；認可",val:["Subjekt: jemand","Akk-Objekt: jemanden/etwas"],ex:["Dirk [akzeptiert] den Lebensplan seiner Freundin."]},
+{l:24,v:"unterstützen",zh:"支持；支援",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Dirk [unterstützt] seine Freundin."],o:"untrennbar：er unterstützt, hat unterstützt"},
+{l:24,v:"sich anpassen (an)",zh:"適應；配合（某人／某事）",val:["Subjekt: jemand","Akk-Objekt: sich","Präp-Objekt: an jemanden/etwas (Akk)"],ex:["Dirk [passt] sich an seine Freundin [an]."]},
+{l:24,v:"gelingen",p:1,zh:"（某事）成功；（某人）成功做到",val:["Subjekt: etwas / es … zu + Inf.","Dat-Objekt: jemandem"],ex:["Der Plan [gelingt] ihnen.","Es [gelingt] ihnen, sich treu zu bleiben."],o:"注意：做到的人用 Dat・→ auch L22"},
+{l:24,v:"verzeihen",zh:"原諒",val:["Subjekt: jemand","Dat-Objekt: jemandem","Akk-Objekt: (etwas)"],ex:["Sonja [verzeiht] Dirk den Fehler.","Würden sie sich [verzeihen]?"],o:"注意：人用 Dat・sich verzeihen：互相原諒"},
+{l:24,v:"sich anstrengen",zh:"努力；費力",val:["Subjekt: jemand","Akk-Objekt: sich"],ex:["Sonja [strengt] sich nicht besonders [an]."],o:"→ vgl. sich bemühen (L23)"},
+{l:24,v:"halten",n:2,zh:"留住（某人）；挽留（jemanden halten）",val:["Subjekt: jemand","Akk-Objekt: jemanden"],ex:["Sonja will Dirk nicht um jeden Preis [halten]."],o:"≠ halten (1)：發表演講"},
+{l:24,v:"ausrechnen",zh:"算出；計算出",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Jeder kann den Altersunterschied [ausrechnen]."]}
+];
+const BOX=["新","學習中","熟悉","掌握"];
+const BC=["var(--mute)","var(--red)","var(--mod)","var(--ok)"];
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=e=>e.l+"-"+e.v.replace(/[^A-Za-z]+/g,"_")+(e.n||"");
+const key=e=>e.v.replace(/\s*\(.*?\)/g,"").replace(/\b(sich|etwas)\s+/g,"").trim();
+const plain=s=>s.replace(/[\[\]]/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cls=t=>/^Subj/.test(t)?"sub":/^Akk/.test(t)?"akk":/^Dat/.test(t)?"dat":/^Präp/.test(t)?"prp":/^Dir/.test(t)?"dir":"mod";
+const T={
+"kosten1@22":{z:"那位女專家試吃了那個漢堡。",a:["Die Expertin kostete den Hamburger."],s:[
+ ["你（du）想嚐嚐這碗湯嗎？","Möchtest du die Suppe kosten?",["Willst du die Suppe kosten?","Möchtest du die Suppe mal kosten?","Willst du die Suppe mal kosten?"]],
+ ["廚師先嚐了一下醬汁。","Der Koch hat zuerst die Soße gekostet.",["Der Koch hat die Soße zuerst gekostet.","Zuerst hat der Koch die Soße gekostet.","Der Koch hat zuerst die Sauce gekostet."]]]},
+"kosten2@22":{z:"那個漢堡花了二十五萬歐元。",a:["Der Hamburger kostete 250 000 Euro."],s:[
+ ["這本書多少錢？","Wie viel kostet das Buch?",["Was kostet das Buch?","Wieviel kostet das Buch?","Wie viel kostet dieses Buch?","Was kostet dieses Buch?"]],
+ ["去德國的機票要九百歐元。","Der Flug nach Deutschland kostet 900 Euro.",["Das Flugticket nach Deutschland kostet 900 Euro.","Der Flug nach Deutschland kostet neunhundert Euro.","Das Ticket nach Deutschland kostet 900 Euro."]]]},
+"forschen@22":{z:"科學家們研究人造肉研究了很久。",a:["Die Wissenschaftler haben lange an künstlichem Fleisch geforscht."],s:[
+ ["我的（女）教授正在研究一種新藥。","Meine Professorin forscht an einem neuen Medikament.",["Meine Professorin forscht gerade an einem neuen Medikament."]],
+ ["這所大學研究電動車已經五年了。","Die Universität forscht seit fünf Jahren an Elektroautos.",["Die Uni forscht seit fünf Jahren an Elektroautos.","Seit fünf Jahren forscht die Universität an Elektroautos."]]]},
+"herstellen@22":{z:"科學家們製造人造肉。",a:["Die Wissenschaftler stellen Kunstfleisch her."],s:[
+ ["這家公司生產腳踏車。","Die Firma stellt Fahrräder her.",["Diese Firma stellt Fahrräder her.","Das Unternehmen stellt Fahrräder her.","Die Firma stellt Räder her."]],
+ ["人們在瑞士製造這種巧克力。","Man stellt diese Schokolade in der Schweiz her.",["In der Schweiz stellt man diese Schokolade her.","Diese Schokolade stellt man in der Schweiz her."]]]},
+"gelingen@22":{z:"科學家們的實驗成功了。",a:["Das Experiment ist den Wissenschaftlern gelungen."],s:[
+ ["我今天的蛋糕做得很成功。","Mir ist der Kuchen heute gut gelungen.",["Der Kuchen ist mir heute gut gelungen.","Heute ist mir der Kuchen gut gelungen."]],
+ ["我們的派對辦得很成功。","Uns ist die Party gut gelungen.",["Die Party ist uns gut gelungen.","Die Party ist uns sehr gut gelungen."]]]},
+"füttern@22":{z:"在實驗室裡不必餵牛。",a:["Man muss im Labor keine Kühe füttern."],s:[
+ ["我每天早上餵我的貓。","Ich füttere jeden Morgen meine Katze.",["Jeden Morgen füttere ich meine Katze.","Ich füttere meine Katze jeden Morgen."]],
+ ["請（您）不要餵鴿子！","Bitte füttern Sie die Tauben nicht!",["Füttern Sie bitte die Tauben nicht!","Bitte die Tauben nicht füttern!","Bitte nicht die Tauben füttern!"]]]},
+"töten@22":{z:"為了人造肉，不必殺死任何動物。",a:["Man muss für Kunstfleisch kein Tier töten."],s:[
+ ["高溫可以殺死細菌。","Hohe Temperaturen können Bakterien töten.",["Hitze kann Bakterien töten.","Hohe Temperaturen können die Bakterien töten."]],
+ ["那隻貓殺死了一隻老鼠。","Die Katze hat eine Maus getötet.",["Die Katze tötete eine Maus."]]]},
+"sich teilen@22":{z:"細胞在液體中分裂。",a:["In der Flüssigkeit teilen sich die Zellen."],s:[
+ ["細菌分裂得很快。","Bakterien teilen sich sehr schnell.",["Die Bakterien teilen sich sehr schnell.","Bakterien teilen sich schnell.","Die Bakterien teilen sich schnell."]],
+ ["這個細胞每二十四小時分裂一次。","Die Zelle teilt sich alle 24 Stunden.",["Die Zelle teilt sich alle vierundzwanzig Stunden.","Diese Zelle teilt sich alle 24 Stunden.","Die Zelle teilt sich einmal alle 24 Stunden."]]]},
+"verbinden@22":{z:"人們把細胞團互相連接起來。",a:["Man verbindet die Zellhaufen."],s:[
+ ["這座橋把島和陸地連接起來。","Die Brücke verbindet die Insel mit dem Festland.",["Diese Brücke verbindet die Insel mit dem Festland."]],
+ ["請（您）把印表機連上電腦。","Bitte verbinden Sie den Drucker mit dem Computer.",["Verbinden Sie bitte den Drucker mit dem Computer.","Bitte verbinden Sie den Drucker mit dem PC."]]]},
+"aussehen@22":{z:"人造肉看起來像絞肉。",a:["Das Kunstfleisch sieht aus wie Hackfleisch."],s:[
+ ["你（du）今天看起來很累。","Du siehst heute sehr müde aus.",["Du siehst heute müde aus.","Heute siehst du sehr müde aus.","Heute siehst du müde aus."]],
+ ["這個蛋糕看起來像一座城堡。","Der Kuchen sieht wie ein Schloss aus.",["Dieser Kuchen sieht wie ein Schloss aus.","Der Kuchen sieht aus wie ein Schloss.","Dieser Kuchen sieht aus wie ein Schloss.","Der Kuchen sieht wie eine Burg aus.","Der Kuchen sieht aus wie eine Burg."]]]},
+"riechen@22":{z:"實驗室裡做出來的肉聞起來像真的肉。",a:["Das Fleisch aus dem Labor riecht nach echtem Fleisch."],s:[
+ ["這塊起司聞起來像舊襪子。","Der Käse riecht wie alte Socken.",["Dieser Käse riecht wie alte Socken.","Der Käse riecht nach alten Socken.","Dieser Käse riecht nach alten Socken."]],
+ ["這朵花很香。","Die Blume riecht sehr gut.",["Die Blume riecht gut.","Diese Blume riecht gut.","Diese Blume riecht sehr gut."]]]},
+"retten@22":{z:"人造肉可以拯救世界。",a:[],s:[
+ ["消防隊救了那個孩子。","Die Feuerwehr hat das Kind gerettet.",["Die Feuerwehr rettete das Kind.","Die Feuerwehrleute haben das Kind gerettet."]],
+ ["你（du）救了我的一天！","Du hast meinen Tag gerettet!",[]]]},
+"sich ändern@22":{z:"氣候在改變。",a:[],s:[
+ ["我的計畫改變了。","Mein Plan hat sich geändert.",["Meine Pläne haben sich geändert."]],
+ ["這座城市在過去十年改變了很多。","Die Stadt hat sich in den letzten zehn Jahren sehr geändert.",["Die Stadt hat sich in den letzten zehn Jahren stark geändert.","Die Stadt hat sich in den letzten zehn Jahren viel geändert.","In den letzten zehn Jahren hat sich die Stadt sehr geändert.","In den letzten zehn Jahren hat sich die Stadt stark geändert."]]]},
+"etwas gegen etwas tun@22":{z:"我們必須採取行動對抗氣候變遷。",a:[],s:[
+ ["政府應該對空氣污染採取行動。","Die Regierung sollte etwas gegen die Luftverschmutzung tun.",["Die Regierung soll etwas gegen die Luftverschmutzung tun.","Die Regierung muss etwas gegen die Luftverschmutzung tun."]],
+ ["你（du）應該想辦法對付你的頭痛。","Du solltest etwas gegen deine Kopfschmerzen tun.",["Du sollst etwas gegen deine Kopfschmerzen tun.","Du musst etwas gegen deine Kopfschmerzen tun."]]]},
+"produzieren@22":{z:"全世界生產太多肉。",a:["Weltweit produziert man zu viel Fleisch."],s:[
+ ["這家工廠每天生產一千輛車。","Die Fabrik produziert jeden Tag 1000 Autos.",["Die Fabrik produziert täglich 1000 Autos.","Diese Fabrik produziert jeden Tag 1000 Autos.","Die Fabrik produziert jeden Tag tausend Autos.","Diese Fabrik produziert täglich tausend Autos.","Die Fabrik produziert täglich tausend Autos."]],
+ ["台灣生產很多晶片。","Taiwan produziert viele Chips.",["Taiwan produziert sehr viele Chips."]]]},
+"diskutieren@22":{z:"很多國家在討論「人造起司」這個議題。",a:["Viele Länder diskutieren über das Thema „Kunstkäse“."],s:[
+ ["我們在課堂上討論了這部電影。","Wir haben im Unterricht den Film diskutiert.",["Wir haben den Film im Unterricht diskutiert.","Im Unterricht haben wir den Film diskutiert.","Wir haben im Unterricht über den Film diskutiert.","Im Unterricht haben wir über den Film diskutiert."]],
+ ["學生們在討論新的課表。","Die Studenten diskutieren den neuen Stundenplan.",["Die Studierenden diskutieren den neuen Stundenplan.","Die Studenten diskutieren über den neuen Stundenplan.","Die Studierenden diskutieren über den neuen Stundenplan."]]]},
+"enthalten@22":{z:"冷凍披薩常常含有人造起司。",a:[],s:[
+ ["這瓶飲料含有很多糖。","Das Getränk enthält viel Zucker.",["Dieses Getränk enthält viel Zucker.","Das Getränk enthält sehr viel Zucker.","Dieses Getränk enthält sehr viel Zucker."]],
+ ["柳橙含有維他命C。","Orangen enthalten Vitamin C.",["Orangen enthalten viel Vitamin C.","Apfelsinen enthalten Vitamin C."]]]},
+"beruhigen@22":{z:"科學家們安撫消費者。",a:[],s:[
+ ["媽媽在安撫寶寶。","Die Mutter beruhigt das Baby.",["Die Mama beruhigt das Baby."]],
+ ["這個消息讓我安心了。","Die Nachricht hat mich beruhigt.",["Diese Nachricht hat mich beruhigt.","Die Nachricht beruhigt mich."]]]},
+"täuschen@22":{z:"不可以欺騙消費者。",a:["Die Konsumenten darf man nicht täuschen."],s:[
+ ["這則廣告欺騙了顧客。","Die Werbung hat die Kunden getäuscht.",["Diese Werbung hat die Kunden getäuscht.","Die Werbung täuscht die Kunden."]],
+ ["他的笑容騙不了我。","Sein Lächeln kann mich nicht täuschen.",["Sein Lächeln täuscht mich nicht."]]]},
+"mitarbeiten@22":{z:"很多研究人員參與了這項開發。",a:["An der Entwicklung haben viele Forscher mitgearbeitet."],s:[
+ ["我參與一個新的專案。","Ich arbeite an einem neuen Projekt mit.",["Ich arbeite bei einem neuen Projekt mit."]],
+ ["她參與了這本字典的編寫。","Sie hat an dem Wörterbuch mitgearbeitet.",["Sie hat am Wörterbuch mitgearbeitet.","Sie hat an diesem Wörterbuch mitgearbeitet."]]]},
+"antreten@23":{z:"華格納一家在不來梅港踏上旅程。",a:["In Bremerhaven treten die Wagners die Reise an."],s:[
+ ["我們明天踏上我們的長途旅行。","Wir treten morgen unsere lange Reise an.",["Morgen treten wir unsere lange Reise an."]],
+ ["她下個月開始她的新工作。","Sie tritt nächsten Monat ihre neue Stelle an.",["Nächsten Monat tritt sie ihre neue Stelle an.","Sie tritt im nächsten Monat ihre neue Stelle an.","Sie tritt nächsten Monat ihren neuen Job an.","Nächsten Monat tritt sie ihren neuen Job an."]]]},
+"verlassen@23":{z:"華格納一家離開他們的家鄉。",a:[],s:[
+ ["我七點離開家。","Ich verlasse um sieben Uhr das Haus.",["Ich verlasse das Haus um sieben Uhr.","Um sieben Uhr verlasse ich das Haus.","Ich verlasse um 7 Uhr das Haus.","Ich verlasse das Haus um 7 Uhr.","Um 7 Uhr verlasse ich das Haus."]],
+ ["火車準時離開了車站。","Der Zug hat pünktlich den Bahnhof verlassen.",["Der Zug hat den Bahnhof pünktlich verlassen.","Der Zug verließ pünktlich den Bahnhof."]]]},
+"führen@23":{z:"希望引領這家人前往美國。",a:[],s:[
+ ["導遊帶我們去博物館。","Der Reiseführer führt uns ins Museum.",["Die Reiseführerin führt uns ins Museum.","Der Reiseleiter führt uns ins Museum.","Die Reiseleiterin führt uns ins Museum.","Der Reiseführer führt uns zum Museum."]],
+ ["這條路通往火車站。","Der Weg führt zum Bahnhof.",["Diese Straße führt zum Bahnhof.","Die Straße führt zum Bahnhof.","Dieser Weg führt zum Bahnhof."]]]},
+"passieren@23":{z:"船上發生了一起不幸事故。",a:["Ein Unglück ist auf dem Schiff passiert."],s:[
+ ["發生了什麼事？","Was ist passiert?",[]],
+ ["昨天在路口發生了一起車禍。","Gestern ist an der Kreuzung ein Unfall passiert.",["An der Kreuzung ist gestern ein Unfall passiert.","Gestern ist ein Unfall an der Kreuzung passiert.","Ein Unfall ist gestern an der Kreuzung passiert."]]]},
+"retten@23":{z:"水手們救了八十個人。",a:["Die Seeleute haben achtzig Menschen gerettet.","Die Seeleute retteten 80 Menschen."],s:[
+ ["醫生救了她的命。","Der Arzt hat ihr das Leben gerettet.",["Die Ärztin hat ihr das Leben gerettet.","Der Arzt hat ihr Leben gerettet.","Die Ärztin hat ihr Leben gerettet."]],
+ ["我們可以一起拯救地球。","Wir können zusammen die Erde retten.",["Wir können die Erde zusammen retten.","Zusammen können wir die Erde retten.","Wir können gemeinsam die Erde retten.","Gemeinsam können wir die Erde retten.","Wir können die Erde gemeinsam retten."]]]},
+"erwarten1@23":{z:"這家人期待更好的生活。",a:[],s:[
+ ["我在等一封重要的電子郵件。","Ich erwarte eine wichtige E-Mail.",["Ich erwarte eine wichtige Mail."]],
+ ["老師（女）期待我們準時到。","Die Lehrerin erwartet, dass wir pünktlich kommen.",["Die Lehrerin erwartet, dass wir pünktlich sind.","Die Lehrerin erwartet von uns, dass wir pünktlich kommen.","Die Lehrerin erwartet von uns, dass wir pünktlich sind."]]]},
+"erwarten2@23":{z:"在美國，新的生活等待著這家人。",a:["In Amerika erwartet die Familie ein neues Leben."],s:[
+ ["飯店裡有一個驚喜在等著我們。","Im Hotel erwartet uns eine Überraschung.",["Eine Überraschung erwartet uns im Hotel."]],
+ ["明天有很多工作在等著你（du）。","Morgen erwartet dich viel Arbeit.",["Viel Arbeit erwartet dich morgen.","Morgen erwartet dich sehr viel Arbeit."]]]},
+"sich überraschen lassen@23":{z:"華格納一家就等著瞧吧（順其自然）。",a:[],s:[
+ ["你（du）的生日禮物？等著瞧吧！","Dein Geburtstagsgeschenk? Lass dich überraschen!",["Dein Geschenk zum Geburtstag? Lass dich überraschen!"]],
+ ["我們就等著瞧吧。","Wir lassen uns überraschen.",[]]]},
+"sich bestätigen@23":{z:"他們的希望得到證實。",a:[],s:[
+ ["醫生的懷疑得到了證實。","Der Verdacht des Arztes hat sich bestätigt.",["Der Verdacht der Ärztin hat sich bestätigt.","Der Verdacht des Arztes bestätigte sich."]],
+ ["我的擔心沒有成真（沒有得到證實）。","Meine Befürchtungen haben sich nicht bestätigt.",["Meine Befürchtung hat sich nicht bestätigt.","Meine Sorgen haben sich nicht bestätigt.","Meine Angst hat sich nicht bestätigt."]]]},
+"zurückzahlen@23":{z:"他把錢還給那位所有人（Eigentümer）。",a:["Er zahlt das Geld dem Eigentümer zurück."],s:[
+ ["我下個月把錢還你（du）。","Ich zahle dir das Geld nächsten Monat zurück.",["Nächsten Monat zahle ich dir das Geld zurück.","Ich zahle dir nächsten Monat das Geld zurück.","Ich zahle dir das Geld im nächsten Monat zurück."]],
+ ["她已經把貸款還給銀行了。","Sie hat der Bank den Kredit schon zurückgezahlt.",["Sie hat den Kredit schon an die Bank zurückgezahlt.","Sie hat der Bank den Kredit bereits zurückgezahlt.","Sie hat den Kredit der Bank schon zurückgezahlt."]]]},
+"leihen1@23":{z:"那位所有人借錢給迪特里希。",a:[],s:[
+ ["你（du）可以借我你的筆嗎？","Kannst du mir deinen Stift leihen?",["Kannst du mir bitte deinen Stift leihen?","Könntest du mir deinen Stift leihen?","Kannst du mir deinen Kuli leihen?"]],
+ ["我把我的腳踏車借給了我妹妹。","Ich habe meiner Schwester mein Fahrrad geliehen.",["Ich habe mein Fahrrad meiner Schwester geliehen.","Ich habe meiner kleinen Schwester mein Fahrrad geliehen.","Ich habe meiner Schwester mein Rad geliehen."]]]},
+"sich leihen2@23":{z:"迪特里希向銀行借錢。",a:["Dietrich leiht sich von der Bank Geld."],s:[
+ ["我向一位朋友借了一本書。","Ich habe mir von einem Freund ein Buch geliehen.",["Ich habe mir ein Buch von einem Freund geliehen.","Ich habe mir von einer Freundin ein Buch geliehen.","Ich habe mir ein Buch von einer Freundin geliehen."]],
+ ["他們向父母借了車。","Sie haben sich das Auto von ihren Eltern geliehen.",["Sie haben sich von ihren Eltern das Auto geliehen.","Sie haben sich das Auto von den Eltern geliehen.","Sie haben sich von den Eltern das Auto geliehen."]]]},
+"auswandern@23":{z:"很多德國人移民到了美國。",a:["Viele Deutsche wanderten nach Amerika aus."],s:[
+ ["我的叔叔在1990年移民到加拿大。","Mein Onkel ist 1990 nach Kanada ausgewandert.",["1990 ist mein Onkel nach Kanada ausgewandert.","Mein Onkel ist im Jahr 1990 nach Kanada ausgewandert.","Mein Onkel wanderte 1990 nach Kanada aus."]],
+ ["你（du）想移民到德國嗎？","Möchtest du nach Deutschland auswandern?",["Willst du nach Deutschland auswandern?"]]]},
+"annehmen@23":{z:"他們接受這個挑戰。",a:[],s:[
+ ["她接受了那份工作。","Sie hat die Stelle angenommen.",["Sie hat den Job angenommen.","Sie hat die Arbeit angenommen.","Sie nahm die Stelle an."]],
+ ["我不能接受這份禮物。","Ich kann das Geschenk nicht annehmen.",["Ich kann dieses Geschenk nicht annehmen."]]]},
+"sich bemühen (um)@23":{z:"迪特里希努力找工作。",a:["Dietrich bemüht sich um eine Arbeit.","Dietrich bemüht sich um eine Stelle."],s:[
+ ["他們努力要成功。","Sie bemühen sich, erfolgreich zu sein.",[]],
+ ["我努力每天說德語。","Ich bemühe mich, jeden Tag Deutsch zu sprechen.",["Ich bemühe mich, täglich Deutsch zu sprechen."]]]},
+"sich etwas aufbauen@23":{z:"克萊門斯在建立自己的新生活。",a:[],s:[
+ ["她在台北建立了一家自己的小公司。","Sie hat sich in Taipeh eine kleine Firma aufgebaut.",["Sie hat sich eine kleine Firma in Taipeh aufgebaut.","Sie hat sich in Taipei eine kleine Firma aufgebaut.","Sie hat sich eine kleine Firma in Taipei aufgebaut."]],
+ ["我想在國外建立新的生活。","Ich möchte mir im Ausland ein neues Leben aufbauen.",["Ich will mir im Ausland ein neues Leben aufbauen.","Ich möchte mir ein neues Leben im Ausland aufbauen.","Ich will mir ein neues Leben im Ausland aufbauen."]]]},
+"bauen@23":{z:"克萊門斯在智利蓋住宅。",a:["Clemens baut in Chile Wohnhäuser."],s:[
+ ["我的父母在蓋一棟新房子。","Meine Eltern bauen ein neues Haus.",[]],
+ ["孩子們在沙灘上堆了一座城堡。","Die Kinder haben am Strand eine Sandburg gebaut.",["Die Kinder haben eine Sandburg am Strand gebaut.","Die Kinder haben am Strand eine Burg gebaut.","Die Kinder haben eine Burg am Strand gebaut.","Die Kinder haben am Strand ein Schloss gebaut."]]]},
+"sich etwas vorstellen@23":{z:"我很能想像在智利的生活。",a:["Ich kann mir gut ein Leben in Chile vorstellen."],s:[
+ ["你（du）能想像沒有手機的生活嗎？","Kannst du dir ein Leben ohne Handy vorstellen?",["Kannst du dir ein Leben ohne Smartphone vorstellen?"]],
+ ["這個我無法想像。","Das kann ich mir nicht vorstellen.",["Ich kann mir das nicht vorstellen."]]]},
+"beantragen@23":{z:"克萊門斯申請簽證。",a:[],s:[
+ ["我得申請一本新護照。","Ich muss einen neuen Pass beantragen.",["Ich muss einen neuen Reisepass beantragen."]],
+ ["她申請了獎學金。","Sie hat ein Stipendium beantragt.",[]]]},
+"ausfüllen@23":{z:"他填寫很多表格。",a:[],s:[
+ ["請（您）填寫這張表格。","Bitte füllen Sie dieses Formular aus.",["Füllen Sie bitte dieses Formular aus.","Bitte füllen Sie das Formular aus.","Füllen Sie bitte das Formular aus."]],
+ ["我已經把申請表填好了。","Ich habe den Antrag schon ausgefüllt.",["Ich habe das Antragsformular schon ausgefüllt.","Ich habe den Antrag bereits ausgefüllt.","Ich habe das Formular schon ausgefüllt."]]]},
+"erledigen@23":{z:"克萊門斯辦完所有的行政手續。",a:[],s:[
+ ["我今天還得處理很多事。","Ich muss heute noch viel erledigen.",["Heute muss ich noch viel erledigen.","Ich muss heute noch vieles erledigen.","Ich muss heute noch viele Sachen erledigen."]],
+ ["你（du）已經把作業寫完了嗎？","Hast du deine Hausaufgaben schon erledigt?",["Hast du die Hausaufgaben schon erledigt?"]]]},
+"sich vorbereiten (auf)@23":{z:"他為旅行做準備。",a:[],s:[
+ ["我在準備考試。","Ich bereite mich auf die Prüfung vor.",[]],
+ ["學生們為報告做了很好的準備。","Die Studenten haben sich gut auf das Referat vorbereitet.",["Die Studierenden haben sich gut auf das Referat vorbereitet.","Die Studenten haben sich gut auf die Präsentation vorbereitet.","Die Studierenden haben sich gut auf die Präsentation vorbereitet."]]]},
+"sich freuen (auf)@23":{z:"克萊門斯期待他的新生活。",a:[],s:[
+ ["我很期待寒假。","Ich freue mich sehr auf die Winterferien.",["Ich freue mich auf die Winterferien.","Ich freue mich sehr auf die Ferien."]],
+ ["孩子們很期待聖誕節。","Die Kinder freuen sich auf Weihnachten.",["Die Kinder freuen sich sehr auf Weihnachten."]]]},
+"klappen@23":{z:"希望一切順利。",a:["Hoffentlich klappt alles gut."],s:[
+ ["簽證的事順利解決了。","Mit dem Visum hat es geklappt.",["Das mit dem Visum hat geklappt.","Es hat mit dem Visum geklappt."]],
+ ["我們的計畫沒有成功。","Unser Plan hat nicht geklappt.",[]]]},
+"sich verlieben (in)@23":{z:"她愛上了一個智利人。",a:[],s:[
+ ["他愛上了他的（女）同學。","Er hat sich in seine Mitschülerin verliebt.",["Er hat sich in seine Kommilitonin verliebt.","Er hat sich in seine Klassenkameradin verliebt."]],
+ ["他們在度假時愛上了彼此。","Sie haben sich im Urlaub ineinander verliebt.",["Im Urlaub haben sie sich ineinander verliebt.","Sie haben sich in den Ferien ineinander verliebt."]]]},
+"zurückkehren@23":{z:"很多移民又回到了家鄉。",a:["Viele Auswanderer kehren in ihre Heimat zurück."],s:[
+ ["他三年後回到了台灣。","Er ist nach drei Jahren nach Taiwan zurückgekehrt.",["Nach drei Jahren ist er nach Taiwan zurückgekehrt."]],
+ ["我們晚上十點回到飯店。","Wir kehren um zehn Uhr abends ins Hotel zurück.",["Wir kehren um 22 Uhr ins Hotel zurück.","Um zehn Uhr abends kehren wir ins Hotel zurück.","Wir kehren abends um zehn Uhr ins Hotel zurück.","Wir kehren um 10 Uhr abends ins Hotel zurück.","Um 22 Uhr kehren wir ins Hotel zurück."]]]},
+"begrüßen@24":{z:"索妮雅（Sonja）迎接參觀者。",a:[],s:[
+ ["主人（男）在門口迎接客人。","Der Gastgeber begrüßt die Gäste an der Tür.",["An der Tür begrüßt der Gastgeber die Gäste.","Der Gastgeber begrüßt an der Tür die Gäste."]],
+ ["老師（女）親切地問候學生們。","Die Lehrerin begrüßt die Studenten freundlich.",["Die Lehrerin begrüßt die Studierenden freundlich.","Die Lehrerin begrüßt die Schüler freundlich.","Freundlich begrüßt die Lehrerin die Studenten."]]]},
+"halten1@24":{z:"索妮雅（Sonja）發表一場關於那位藝術家的簡短演講。",a:["Sonja hält über den Künstler einen kurzen Vortrag."],s:[
+ ["我明天要在課堂上做報告。","Ich halte morgen im Unterricht ein Referat.",["Morgen halte ich im Unterricht ein Referat.","Ich halte morgen ein Referat im Unterricht.","Ich halte morgen im Unterricht einen Vortrag.","Morgen halte ich im Unterricht einen Vortrag."]],
+ ["總統（男）發表了一篇演說。","Der Präsident hat eine Rede gehalten.",["Der Präsident hielt eine Rede."]]]},
+"auffallen@24":{z:"德克（Dirk）立刻引起索妮雅（Sonja）的注意。",a:["Dirk fällt Sonja gleich auf."],s:[
+ ["你（du）有注意到什麼嗎？","Ist dir etwas aufgefallen?",["Ist dir was aufgefallen?","Ist dir irgendetwas aufgefallen?","Fällt dir etwas auf?"]],
+ ["老師（男）注意到了這個錯誤。","Dem Lehrer ist der Fehler aufgefallen.",["Der Fehler ist dem Lehrer aufgefallen.","Dem Lehrer fiel der Fehler auf.","Der Fehler fiel dem Lehrer auf."]]]},
+"beobachten@24":{z:"德克（Dirk）注視著索妮雅（Sonja）。",a:[],s:[
+ ["我喜歡在公園裡觀察鳥。","Ich beobachte gern Vögel im Park.",["Ich beobachte im Park gern Vögel.","Im Park beobachte ich gern Vögel.","Ich beobachte gerne Vögel im Park.","Ich beobachte im Park gerne Vögel.","Im Park beobachte ich gerne Vögel."]],
+ ["警察觀察那個男人已經好幾天了。","Die Polizei beobachtet den Mann schon seit Tagen.",["Die Polizei beobachtet den Mann seit Tagen.","Seit Tagen beobachtet die Polizei den Mann.","Die Polizei beobachtet den Mann schon seit einigen Tagen.","Die Polizei beobachtet den Mann schon seit ein paar Tagen."]]]},
+"ansprechen@24":{z:"在自助餐檯旁，德克（Dirk）上前跟索妮雅（Sonja）搭話。",a:["Dirk spricht Sonja beim Büfett an.","Dirk spricht Sonja am Büfett an.","Am Büfett spricht Dirk Sonja an.","Beim Buffet spricht Dirk Sonja an.","Am Buffet spricht Dirk Sonja an."],s:[
+ ["一個陌生人（男）在路上跟我搭話。","Ein Fremder hat mich auf der Straße angesprochen.",["Auf der Straße hat mich ein Fremder angesprochen.","Ein Fremder sprach mich auf der Straße an."]],
+ ["你（du）就直接去跟他搭話啊！","Sprich ihn doch einfach an!",["Sprich ihn einfach an!","Sprich ihn doch an!"]]]},
+"beenden@24":{z:"德克（Dirk）不久前完成了他的學業。",a:["Dirk hat sein Studium vor Kurzem beendet.","Vor Kurzem hat Dirk sein Studium beendet.","Dirk beendete vor Kurzem sein Studium."],s:[
+ ["老師（女）準時結束了上課。","Die Lehrerin hat den Unterricht pünktlich beendet.",["Die Lehrerin beendete den Unterricht pünktlich.","Die Lehrerin hat pünktlich den Unterricht beendet."]],
+ ["我們用一首歌結束這個派對。","Wir beenden die Party mit einem Lied.",["Mit einem Lied beenden wir die Party.","Wir beenden das Fest mit einem Lied."]]]},
+"amüsieren@24":{z:"他的方言讓索妮雅（Sonja）覺得很有趣。",a:[],s:[
+ ["這部電影讓孩子們覺得很好笑。","Der Film amüsiert die Kinder.",["Der Film amüsiert die Kinder sehr.","Dieser Film amüsiert die Kinder.","Dieser Film amüsiert die Kinder sehr."]],
+ ["他的笑話讓我覺得很好笑。","Seine Witze amüsieren mich.",["Sein Witz amüsiert mich.","Seine Witze amüsieren mich sehr.","Sein Witz amüsiert mich sehr."]]]},
+"ablehnen@24":{z:"索妮雅（Sonja）沒有拒絕這個邀請。",a:["Sonja hat die Einladung nicht abgelehnt."],s:[
+ ["他拒絕了那份工作。","Er hat die Stelle abgelehnt.",["Er hat den Job abgelehnt.","Er lehnte die Stelle ab.","Er hat das Stellenangebot abgelehnt.","Er hat das Jobangebot abgelehnt."]],
+ ["銀行拒絕了我的申請。","Die Bank hat meinen Antrag abgelehnt.",["Die Bank lehnte meinen Antrag ab."]]]},
+"akzeptieren@24":{z:"德克（Dirk）接受他女朋友的人生規劃。",a:["Dirk akzeptiert die Lebensplanung seiner Freundin."],s:[
+ ["我們接受你（du）的決定。","Wir akzeptieren deine Entscheidung.",[]],
+ ["這家店也收信用卡。","Das Geschäft akzeptiert auch Kreditkarten.",["Der Laden akzeptiert auch Kreditkarten.","Dieses Geschäft akzeptiert auch Kreditkarten.","Dieser Laden akzeptiert auch Kreditkarten."]]]},
+"unterstützen@24":{z:"德克（Dirk）支持他的女朋友。",a:[],s:[
+ ["我的父母在經濟上支持我。","Meine Eltern unterstützen mich finanziell.",[]],
+ ["政府支持這個計畫。","Die Regierung unterstützt das Projekt.",["Die Regierung unterstützt dieses Projekt.","Die Regierung unterstützt den Plan.","Die Regierung unterstützt diesen Plan."]]]},
+"sich anpassen (an)@24":{z:"德克（Dirk）配合他的女朋友。",a:[],s:[
+ ["我很快就適應了德國的天氣。","Ich habe mich schnell an das Wetter in Deutschland angepasst.",["Ich habe mich schnell an das deutsche Wetter angepasst.","Ich passte mich schnell an das Wetter in Deutschland an."]],
+ ["孩子們必須適應新學校。","Die Kinder müssen sich an die neue Schule anpassen.",[]]]},
+"gelingen@24":{z:"他們的計畫成功了。",a:["Ihnen gelingt der Plan.","Der Plan ist ihnen gelungen."],s:[
+ ["我終於成功通過了考試。","Es ist mir endlich gelungen, die Prüfung zu bestehen.",["Mir ist es endlich gelungen, die Prüfung zu bestehen.","Endlich ist es mir gelungen, die Prüfung zu bestehen."]],
+ ["這張照片拍得很成功。","Das Foto ist gut gelungen.",["Das Foto ist sehr gut gelungen.","Das Bild ist gut gelungen.","Das Bild ist sehr gut gelungen."]]]},
+"verzeihen@24":{z:"索妮雅（Sonja）原諒德克（Dirk）的錯。",a:["Sonja verzeiht Dirk seinen Fehler."],s:[
+ ["請（您）原諒我！","Verzeihen Sie mir bitte!",["Bitte verzeihen Sie mir!","Verzeihen Sie mir!"]],
+ ["她永遠不會原諒他。","Sie wird ihm nie verzeihen.",["Sie wird ihm niemals verzeihen.","Sie verzeiht ihm nie.","Sie verzeiht ihm niemals."]]]},
+"sich anstrengen@24":{z:"索妮雅（Sonja）並沒有特別努力。",a:["Sonja strengt sich nicht sehr an."],s:[
+ ["你（du）得再努力一點！","Du musst dich mehr anstrengen!",["Du musst dich noch mehr anstrengen!","Du musst dich etwas mehr anstrengen!","Du solltest dich mehr anstrengen!"]],
+ ["他為了考試非常努力。","Er hat sich für die Prüfung sehr angestrengt.",["Er hat sich sehr für die Prüfung angestrengt.","Für die Prüfung hat er sich sehr angestrengt."]]]},
+"halten2@24":{z:"索妮雅（Sonja）不想不惜一切代價留住德克（Dirk）。",a:["Sonja möchte Dirk nicht um jeden Preis halten."],s:[
+ ["公司想留住這位好員工（男）。","Die Firma will den guten Mitarbeiter halten.",["Die Firma möchte den guten Mitarbeiter halten.","Das Unternehmen will den guten Mitarbeiter halten.","Das Unternehmen möchte den guten Mitarbeiter halten."]],
+ ["如果他想走，你（du）留不住他。","Wenn er gehen will, kannst du ihn nicht halten.",["Du kannst ihn nicht halten, wenn er gehen will.","Wenn er gehen möchte, kannst du ihn nicht halten."]]]},
+"ausrechnen@24":{z:"每個人都算得出年齡差距。",a:[],s:[
+ ["請（您）算出總價。","Bitte rechnen Sie den Gesamtpreis aus.",["Rechnen Sie bitte den Gesamtpreis aus.","Rechnen Sie den Gesamtpreis aus."]],
+ ["我已經算好我們需要多少錢了。","Ich habe schon ausgerechnet, wie viel Geld wir brauchen.",["Ich habe bereits ausgerechnet, wie viel Geld wir brauchen.","Ich habe ausgerechnet, wie viel Geld wir brauchen."]]]}
+};
+D.forEach(e=>{const t=T[e.v+(e.n||"")+"@"+e.l];e.tr=t?[[t.z,plain(e.ex[0]),t.a||[]],...t.s.map(x=>[x[0],x[1],x[2]||[]])]:[]});
+/* progress reset: old keys kept untouched — localStorage "verben-kartei-v1", db doc "data/users/<uid>/kartei" */
+const LS="verben-kartei-k7q2mz",OLD_LS=["verben-kartei-v1"];
+let saved={};try{const r=localStorage.getItem(LS);if(r)saved=JSON.parse(r)||{};else for(const k of OLD_LS){const o=localStorage.getItem(k);if(o){const p=JSON.parse(o)||{};saved={lesson:p.lesson,mode:p.mode,dir:p.dir,qtype:p.qtype};break}}}catch(e){}
+const S={lesson:saved.lesson||"22",mode:saved.mode||"cards",dir:saved.dir||"de",boxes:saved.boxes||{},q:[],flipped:false,seen:0,quiz:null,qtype:saved.qtype||"mix",score:{r:0,n:0},armed:false,sync:"進度存在這台裝置"};
+const B=e=>S.boxes[id(e)]||0;
+const pool=()=>D.filter(e=>S.lesson==="all"||String(e.l)===S.lesson);
+let dbRef=null,saveT=0,saving=false,dirty=false;
+function persist(){try{localStorage.setItem(LS,JSON.stringify({lesson:S.lesson,mode:S.mode,dir:S.dir,qtype:S.qtype,boxes:S.boxes}))}catch(e){}
+  if(dbRef){dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}}
+async function flush(){if(!dbRef||saving||!dirty)return;saving=true;dirty=false;
+  try{await dbRef.set({boxes:Object.assign({},S.boxes),t:Date.now()})}
+  catch(e){if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")){dbRef=null;S.sync="進度存在這台裝置";if(S.mode==="list")render()}else dirty=true}
+  saving=false;if(dirty&&dbRef)saveT=setTimeout(flush,2000)}
+
+const $=s=>document.querySelector(s);
+const main=$("#main"),acts=$("#acts");
+let TTS=null,deVoice=null;
+function findDe(){try{const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];const de=vs.filter(v=>/^de([-_]|$)/i.test(v.lang));
+  deVoice=de.find(v=>/^de[-_]DE/i.test(v.lang)&&/Google|Anna|Petra|Helena|Katja|Markus|Conrad|Yannick|Vicki/i.test(v.name))||de.find(v=>/^de[-_]DE/i.test(v.lang))||de[0]||null}catch(e){deVoice=null}}
+findDe();try{window.speechSynthesis&&speechSynthesis.addEventListener("voiceschanged",()=>{const had=!!deVoice;findDe();if(!had&&deVoice)render()})}catch(e){}
+const canSpeak=()=>!!(TTS||deVoice);
+function say(t){if(TTS){TTS.speak(t,{language:"de-DE",rate:.9}).catch(e=>{if(e&&(e.code==="not_granted"||e.code==="unavailable")){TTS=null;render()}});return}
+  if(!deVoice)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=deVoice;u.lang=deVoice.lang;u.rate=.9;s.speak(u)}catch(e){}}
+const spk=t=>canSpeak()?`<button class="spk" data-say="${esc(t)}" aria-label="德語發音">${SPK}</button>`:"";
+const vname=e=>`${esc(e.v)}${e.n?`<sup>${e.n}</sup>`:""}`;
+const sent=(s,gap)=>esc(s).replace(/\[([^\]]+)\]/g,(m,w)=>gap?'<span class="gap"></span>':"<b>"+w+"</b>");
+const valList=e=>`<ul class="val">${e.val.map(t=>{const i=t.indexOf(": ");return`<li class="${cls(t)}"><span>${esc(t.slice(0,i))}</span>${esc(t.slice(i+2))}</li>`}).join("")}</ul>`;
+const exs=(e,gap)=>e.ex.map(x=>`<p class="ex"><span>${sent(x,gap)}</span>${gap?"":spk(plain(x))}</p>`).join("");
+const lessonTag=e=>`<span class="tag">L${e.l}</span>`;
+
+function buildQueue(){const p=pool();S.q=shuffle(p).sort((a,b)=>B(a)-B(b)).map(id);S.flipped=false}
+function meter(){const p=pool(),c=[0,0,0,0];p.forEach(e=>c[B(e)]++);const mx=Math.max(1,...c);
+  $("#meter").innerHTML=c.map((n,i)=>`<div class="comp" data-b="${i}"><div class="well"><div class="stack" style="height:${n?Math.max(8,n/mx*100):0}%"></div></div><span>${BOX[i]}<b>${n}</b></span></div>`).join("")}
+function cur(){return D.find(e=>id(e)===S.q[0])}
+
+function renderCards(){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();const e=cur();
+  const left=pool().filter(x=>B(x)<3).length;
+  const head=`<div class="meta">${lessonTag(e)}<span>${left?`還有 ${left} 張未掌握`:"全部掌握了！繼續複習"}</span><button class="dir-t" id="dirT">${S.dir==="de"?"德 → 中":"中 → 德"}</button></div>`;
+  let face;
+  if(!S.flipped){face=S.dir==="de"
+    ?`<h2 class="verb">${vname(e)}${spk(e.v.replace(/[()]/g,""))}</h2>${e.p?'<span class="perf">Perfekt mit sein</span>':""}<p class="hint">想想看：意思？要接哪些補足語？點一下翻面</p>`
+    :`<p class="zh">${esc(e.zh)}</p>${valList(e)}${exs({ex:[e.ex[0]]},true)}<p class="hint">想出動詞了嗎？點一下翻面</p>`}
+  else{face=`<h2 class="verb sm">${vname(e)}${spk(e.v.replace(/[()]/g,""))}</h2>${e.p?'<span class="perf">Perfekt mit sein</span>':""}<p class="zh">${esc(e.zh)}</p>${valList(e)}${exs(e,false)}${e.o?`<p class="note">${esc(e.o)}</p>`:""}`}
+  main.innerHTML=`<div class="deck"><div class="card${S.anim?" flip":""}">${head}<div class="face" id="face">${face}</div></div></div>`;S.anim=false;
+  acts.innerHTML=S.flipped?`<button class="no" id="no">還不會・下一張</button><button class="yes" id="yes">會了・下一張</button><small>也可以把卡片往右滑＝會了，往左滑＝還不會</small>`:`<button class="skip" id="skip">跳過</button><button id="flip">翻面</button><small>點卡片或按「翻面」看答案，往左右滑可跳過</small>`}
+
+const QT=[["mix","混合"],["zh","選意思"],["gap","填空"],["tr","翻譯"]];
+const fold=x=>String(x).normalize("NFC").toLowerCase().replace(/[‘’`´]/g,"'").replace(/(\d)[\s.,'](?=\d{3}(\D|$))/g,"$1");
+const N1=x=>fold(x).replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const N2=x=>N1(x).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+const qdone=z=>z&&(z.t==="tr"?z.status==="done":z.ans>=0);
+function newQuiz(){const p=pool();const ranked=shuffle(p).sort((a,b)=>B(a)-B(b));const prev=S.quiz&&S.quiz.a;
+  let cand=ranked.slice(0,Math.max(4,Math.ceil(p.length/3))).filter(e=>e!==prev);const a=cand[Math.random()*cand.length|0];
+  const qt=S.qtype||"mix";let t=qt==="mix"?["zh","gap","tr"][Math.random()*3|0]:qt;if(t==="tr"&&!a.tr.length)t="gap";
+  if(t==="tr"){const last=S.lastTr&&S.lastTr[id(a)];let si=Math.random()*a.tr.length|0;if(a.tr.length>1&&si===last)si=(si+1)%a.tr.length;
+    S.lastTr=Object.assign(S.lastTr||{},{[id(a)]:si});S.quiz={a,t,si,input:"",status:"open",hint:false,qt};return}
+  const used=new Set([key(a)]),zs=new Set([a.zh]),ds=[];
+  for(const e of shuffle(p)){if(used.has(key(e))||zs.has(e.zh))continue;used.add(key(e));zs.add(e.zh);ds.push(e);if(ds.length===3)break}
+  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt}}
+function qtypes(){return`<div class="qtypes" role="group" aria-label="題型">${QT.map(([k,l])=>`<button data-qt="${k}" aria-pressed="${(S.qtype||"mix")===k}">${l}</button>`).join("")}</div>`}
+function renderQuiz(){if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==(S.qtype||"mix"))newQuiz();if(S.quiz.t==="tr")return renderTr();
+  const{a,t,opts,ans}=S.quiz;const done=ans>=0;
+  const head=`<div class="meta">${lessonTag(a)}<span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
+  const body=t==="zh"?`<p class="qlab">這個動詞是什麼意思？</p><h2 class="verb">${vname(a)}${spk(a.v.replace(/[()]/g,""))}</h2>`
+    :`<p class="qlab">哪個動詞放進空格？（注意變位與可分動詞）</p>${exs({ex:[a.ex[0]]},!done)}`;
+  const ob=opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
+    return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${t==="zh"?esc(o.zh):esc(o.v.replace(/\s*\(.*?\)/g,""))}</button>`}).join("");
+  const fb=done?`<p class="fb"><strong>${opts[ans]===a?"答對了！":"再記一次："}</strong> ${esc(a.v)}${a.n?" ("+a.n+")":""}　${esc(a.zh)}<br>${sent(a.ex[0],false)}</p>`:"";
+  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div><div class="opts">${ob}</div>${fb}</div></div>`;
+  acts.innerHTML=done?`<button id="next">下一題</button>`:""}
+function renderTr(){const z=S.quiz,a=z.a,[zh,de,alts]=a.tr[z.si],st=z.status,open=st==="open";
+  const head=`<div class="meta">${lessonTag(a)}<span>${z.si===0?"課文例句":"新句子"}・翻譯</span><span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
+  const hint=z.hint?`<div class="hintbox"><span><b>${esc(a.v)}</b>${a.n?`<sup>${a.n}</sup>`:""}　${esc(a.zh)}${a.p?"・Perfekt mit sein":""}</span>${valList(a)}</div>`:(open?`<button class="lnk" id="hintB">提示：要用哪個動詞？</button>`:"");
+  const keys=open?`<div class="ukeys" id="ukeys">${["ä","ö","ü","ß","Ä","Ö","Ü","„","“"].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join("")}</div>`:"";
+  let fb="";
+  if(!open){const others=[de,...alts].filter(x=>N1(x)!==N1(z.match||"")).slice(0,3);
+    const ref=z.match?`<span class="ref">${z.match===de?"參考答案":"你的答案符合"}：${esc(z.match)}</span>${others.length?`<span class="ref alt">其他說法：${others.map(esc).join("　/　")}</span>`:""}`
+      :`<span class="ref">參考答案：<b>${esc(de)}</b>${spk(de)}</span>${alts.length?`<span class="ref alt">也可以說：${alts.slice(0,2).map(esc).join("　/　")}</span>`:""}`;
+    const title=st==="done"?(z.ok?"答對了！":"再練一次這句："):"和參考答案不完全一樣";
+    fb=`<div class="fb"><strong>${title}</strong>${z.note?`<span class="ref">${esc(z.note)}</span>`:""}${ref}</div>`;
+  }
+  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody"><p class="qlab">把這句翻成德文</p><p class="zh">${esc(zh)}</p>${hint}<textarea id="trIn" rows="3" lang="de" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="在這裡輸入德文句子…"${open?"":" readonly"}></textarea>${keys}</div>${fb}</div></div>`;
+  const ta=$("#trIn");ta.value=z.input||"";
+  if(open)acts.innerHTML=`<button id="trCheck">檢查</button>`;
+  else if(st==="miss")acts.innerHTML=`<button class="no" id="trBad">算我錯</button><button class="yes" id="trOk">我的也對</button><small>對照參考答案，自己判斷寫得對不對</small>`;
+  else acts.innerHTML=`<button id="next">下一題</button>`}
+function finishTr(ok){const z=S.quiz;if(z.status==="done")return;z.status="done";z.ok=ok;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1)}
+function checkTr(){const z=S.quiz;if(!z||z.t!=="tr"||z.status!=="open")return;const ta=$("#trIn");z.input=(ta?ta.value:z.input||"").trim();
+  if(!z.input){ta&&ta.focus();return}const[,de,alts]=z.a.tr[z.si],all=[de,...alts];
+  const h1=all.find(x=>N1(x)===N1(z.input)),h2=h1||all.find(x=>N2(x)===N2(z.input));
+  if(h2){z.match=h2;if(!h1)z.note="內容正確！記得 ä、ö、ü、ß 要用正確拼法。";finishTr(true)}else z.status="miss";render()}
+
+
+function renderList(){const p=pool();
+  main.innerHTML=`<div class="list"><div class="lh"><span>${p.length} 個動詞・點單字開字卡${canSpeak()?"，點喇叭聽發音":""}</span><button class="reset${S.armed?" arm":""}" id="reset">${S.armed?"確定重設？":"重設進度"}</button></div>${p.map(e=>`<div class="row" role="button" tabindex="0" data-go="${id(e)}" aria-label="${esc(e.v)} 開字卡"><span class="dot" style="--c:${BC[B(e)]}" title="${BOX[B(e)]}"></span><span class="v">${vname(e)}<small>${S.lesson==="all"?"L"+e.l+"・":""}${BOX[B(e)]}${e.p?"・Perfekt mit sein":""}</small></span><span class="z">${esc(e.zh)}</span>${spk(e.v.replace(/[()]/g,""))}</div>`).join("")}</div><p class="foot">${esc(S.sync)}</p>${canSpeak()?"":`<p class="foot">這台裝置找不到德語語音，所以沒有發音按鈕。可在手機設定的「語言／文字轉語音」下載德語（Deutsch）語音後重新開啟。</p>`}`;
+  acts.innerHTML=""}
+
+function render(){const fa=document.activeElement,keep=fa&&fa.id==="trIn"?[fa.selectionStart,fa.selectionEnd]:null;meter();
+  document.querySelectorAll("#lesson button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lesson));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===S.mode));
+  if(S.mode==="cards")renderCards();else if(S.mode==="quiz")renderQuiz();else renderList();
+  if(keep){const t=$("#trIn");if(t&&!t.readOnly){t.focus();try{t.setSelectionRange(keep[0],keep[1])}catch(e){}}}}
+
+function setBox(e,v){S.boxes[id(e)]=Math.max(0,Math.min(3,v));persist()}
+function flip(){S.flipped=!S.flipped;S.anim=true;render()}
+function openCard(k){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();S.q=[k,...S.q.filter(x=>x!==k)];S.mode="cards";S.flipped=false;S.anim=true;S.armed=false;persist();render();window.scrollTo(0,0)}
+function skip(){const e=cur();if(!e)return;S.q.shift();S.q.push(id(e));S.flipped=false;S.anim=true;render()}
+function grade(ok){const e=cur();setBox(e,ok?(B(e)===0?2:B(e)+1):1);S.q.shift();S.q.splice(ok?S.q.length:Math.min(3,S.q.length),0,id(e));S.flipped=false;S.anim=true;render()}
+function answer(i){const z=S.quiz;if(!z||z.ans>=0)return;z.ans=i;const ok=z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
+
+$("#lesson").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.dataset.l===S.lesson)return;S.lesson=b.dataset.l;S.q=[];S.quiz=null;S.score={r:0,n:0};S.armed=false;persist();render()});
+$("#tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.mode=b.dataset.m;S.armed=false;persist();render();main.scrollTop=0});
+document.addEventListener("click",ev=>{const s=ev.target.closest(".spk");if(s){ev.stopPropagation();say(s.dataset.say);return}
+  const t=ev.target.closest("button,#face,.row");if(!t)return;
+  if(t.dataset.go){openCard(t.dataset.go);return}
+  if(t.id==="face"&&S.mode==="cards"){if(swiped){swiped=false;return}flip()}
+  else if(t.id==="skip")skip();
+  else if(t.id==="flip")flip();else if(t.id==="yes")grade(true);else if(t.id==="no")grade(false);
+  else if(t.id==="dirT"){S.dir=S.dir==="de"?"zh":"de";S.flipped=false;persist();render()}
+  else if(t.dataset.o!=null&&S.mode==="quiz")answer(+t.dataset.o);
+  else if(t.id==="next"){newQuiz();render();if(S.quiz.t==="tr"){const x=$("#trIn");x&&x.focus()}}
+  else if(t.dataset.qt){if(S.qtype!==t.dataset.qt){S.qtype=t.dataset.qt;persist();newQuiz();render()}}
+  else if(t.id==="trCheck")checkTr();
+  else if(t.id==="hintB"){S.quiz.hint=true;const x=$("#trIn");if(x)S.quiz.input=x.value;render()}
+  else if(t.id==="trOk"||t.id==="trBad"){finishTr(t.id==="trOk");render()}
+  else if(t.dataset.k){const x=$("#trIn");if(x&&!x.readOnly){const a0=x.selectionStart??x.value.length,b0=x.selectionEnd??a0;x.value=x.value.slice(0,a0)+t.dataset.k+x.value.slice(b0);S.quiz.input=x.value;x.focus();x.setSelectionRange(a0+1,a0+1)}}
+  else if(t.id==="reset"){if(!S.armed){S.armed=true;render()}else{pool().forEach(e=>delete S.boxes[id(e)]);S.armed=false;S.q=[];persist();render()}}});
+main.addEventListener("input",ev=>{if(ev.target.id==="trIn"&&S.quiz)S.quiz.input=ev.target.value});
+main.addEventListener("pointerdown",ev=>{if(ev.target.closest("#ukeys"))ev.preventDefault()});
+document.addEventListener("keydown",ev=>{if(ev.target.id==="trIn"&&ev.key==="Enter"&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();checkTr();return}
+  if(ev.target.closest&&ev.target.closest("input,textarea"))return;
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.go){ev.preventDefault();openCard(ev.target.dataset.go);return}
+  if(S.mode==="cards"){if((ev.key===" "||ev.key==="Enter")&&!S.flipped){ev.preventDefault();flip()}else if(S.flipped&&ev.key==="ArrowRight")grade(true);else if(S.flipped&&ev.key==="ArrowLeft")grade(false)}
+  else if(S.mode==="quiz"){if(/^[1-4]$/.test(ev.key))answer(+ev.key-1);else if(ev.key==="Enter"&&qdone(S.quiz)){newQuiz();render()}}});
+
+let sx=null,sy=0,swiped=false;
+main.addEventListener("pointerdown",ev=>{if(S.mode!=="cards"||!ev.target.closest(".card")||ev.target.closest("button"))return;sx=ev.clientX;sy=ev.clientY});
+main.addEventListener("pointerup",ev=>{if(sx==null)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;setTimeout(()=>{swiped=false},400);if(!S.flipped)skip();else grade(dx>0)}});
+main.addEventListener("pointercancel",()=>{sx=null});
+
+render();
+
+
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const t=await c.use("tts");if(!t)return;
+  let langs;try{langs=t.languages?await t.languages():undefined}catch(e){}
+  if(langs&&!langs.some(l=>/^de\b/i.test(l)))return;TTS=t;render()}catch(e){}})();
+
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const db=await c.use("db"),u=await c.use("user");if(!db||!u)return;
+  const uid=await u.id();if(!uid)return;const ref=db.doc("data/users/"+uid+"/kartei-k7q2mz");const snap=await ref.get();let more=false;
+  if(snap.exists){const b=(snap.data()||{}).boxes||{};for(const k in b){const v=+b[k];if(v>=0&&v<=3&&v>(S.boxes[k]||0))S.boxes[k]=v}
+    for(const k in S.boxes)if((S.boxes[k]||0)>(+b[k]||0))more=true}else more=Object.keys(S.boxes).length>0;
+  dbRef=ref;S.sync="進度已跟你的 Claude 帳號同步";if(more){dirty=true;flush()}
+  if(!S.flipped&&!(S.quiz&&(qdone(S.quiz)||S.quiz.t==="tr")))render();else meter()}catch(e){}})();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "name": "Wortschatz-Kartei",
+ "short_name": "Wortschatz",
+ "description": "德語名詞、形容詞、副詞練習（L22–L24）",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1d5fa8",
+ "theme_color": "#1d5fa8",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
