@@ -7,7 +7,7 @@
 | 路徑 | 內容 |
 |---|---|
 | `lesen/` | 大二德語閱讀 |
-| `lesen/verben/` | Verben-Kartei：動詞與補足語（L22–L24） |
+| `lesen/verben/` | Verben-Kartei：動詞（L22–L24） |
 | `lesen/wortschatz/` | Wortschatz-Kartei：名詞、形容詞、副詞（L22–L24） |
 | `lesen/praepositionen/` | Präpositionen-Kartei：介係詞、格位、詞尾（L22–L24） |
 
