@@ -110,6 +110,7 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 .opts button:disabled{cursor:default}
 .qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
 .qlab{margin:0;font-size:14px;color:var(--mute)}
+.qzh{margin:0;font:15px/1.45 "Noto Sans TC",sans-serif;color:var(--mute)}
 .fb{margin:0 14px 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
 .fb strong{font-size:17px;display:block}
 .fb .ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
@@ -477,7 +478,7 @@ function renderQuiz(){if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==(S.qty
   const{a,t,opts,ans}=S.quiz;const done=ans>=0;
   const head=`<div class="meta">${lessonTag(a)}<span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
   const body=t==="zh"?`<p class="qlab">這個動詞是什麼意思？</p><h2 class="verb">${vname(a)}${spk(a.v.replace(/[()]/g,""))}</h2>`
-    :`<p class="qlab">哪個動詞放進空格？（注意變位與可分動詞）</p>${exs({ex:[a.ex[0]]},!done)}`;
+    :`<p class="qlab">哪個動詞放進空格？（注意變位與可分動詞）</p>${exs({ex:[a.ex[0]]},!done)}${a.tr.length?`<p class="qzh">${esc(a.tr[0][0])}</p>`:""}`;
   const ob=opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
     return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${t==="zh"?esc(o.zh):esc(o.v.replace(/\s*\(.*?\)/g,""))}</button>`}).join("");
   const fb=done?`<p class="fb"><strong>${opts[ans]===a?"答對了！":"再記一次："}</strong> ${esc(a.v)}${a.n?" ("+a.n+")":""}　${esc(a.zh)}<br>${sent(a.ex[0],false)}</p>`:"";
