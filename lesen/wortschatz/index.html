@@ -115,6 +115,10 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opts button{min-height:52px;text-align:left;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:18px;font-weight:600;background:var(--card)}
 .opts.three button{text-align:center;font-size:22px}
+.opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.five button{text-align:center;padding:8px 2px;font-size:19px}
+.qzh{margin:0;font:15px/1.45 "Noto Sans TC",sans-serif;color:var(--mute)}
+.step{margin:0;font-size:14px;font-weight:600}.step.ok{color:var(--ok)}.step.bad{color:var(--bad)}
 .opts button.zhopt{font:600 17px/1.35 "Noto Sans TC",sans-serif}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
@@ -155,131 +159,131 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 {
 const D=[
 // ---------- L22 Wie „natürlich" kann Kunstfleisch sein? ----------
-{l:22,t:"n",g:"das",w:"Kunstfleisch",pl:"",zh:"人造肉",ex:["Wie „natürlich“ kann [Kunstfleisch] sein?"],o:"die Kunst + das Fleisch"},
-{l:22,t:"n",g:"die",w:"Ernährungsexpertin",pl:"Ernährungsexpertinnen",zh:"營養專家（女）",ex:["„Es schmeckt wirklich wie Fleisch“, meint die [Ernährungsexpertin]."],o:"男：der Ernährungsexperte, -n"},
-{l:22,t:"n",g:"das",w:"Hackfleisch",pl:"",zh:"絞肉",ex:["250 000 Euro hat das Stück [Hackfleisch] gekostet."]},
-{l:22,t:"n",g:"der",w:"Bauernhof",pl:"Bauernhöfe",zh:"農場",ex:["Das Fleisch kommt nicht vom [Bauernhof], sondern aus dem Labor."]},
-{l:22,t:"n",g:"das",w:"Labor",pl:"Labors / Labore",zh:"實驗室",ex:["Tiere sieht man in den [Labors] natürlich nicht."]},
-{l:22,t:"n",g:"der",w:"Wissenschaftler",pl:"Wissenschaftler",zh:"科學家",ex:["Jahrzehntelang haben [Wissenschaftler] geforscht."],o:"女：die Wissenschaftlerin, -nen"},
-{l:22,t:"n",g:"das",w:"Rind",pl:"Rinder",zh:"牛",ex:["Aus dem Rücken eines [Rindes] werden einige Zellen genommen."],o:"das Rindfleisch：牛肉"},
-{l:22,t:"n",g:"die",w:"Zelle",pl:"Zellen",zh:"細胞",ex:["Wenn die [Zellen] sich geteilt haben, werden sie verbunden."]},
-{l:22,t:"n",g:"die",w:"Flüssigkeit",pl:"Flüssigkeiten",zh:"液體",ex:["Die Zellen werden in eine besondere [Flüssigkeit] gelegt."],o:"flüssig：液態的"},
-{l:22,t:"n",g:"die",w:"Umweltorganisation",pl:"Umweltorganisationen",zh:"環保組織",ex:["Die Wissenschaftler und [Umweltorganisationen] sind zufrieden."],o:"die Umwelt：環境"},
-{l:22,t:"n",g:"das",w:"Klima",pl:"",zh:"氣候",ex:["Das [Klima] auf der Erde ändert sich."]},
-{l:22,t:"n",g:"die",w:"Hauptursache",pl:"Hauptursachen",zh:"主要原因",ex:["Eine [Hauptursache] für den Klimawandel ist der hohe Fleischkonsum."],o:"die Ursache：原因・die Ursache für etwas (Akk)"},
-{l:22,t:"n",g:"der",w:"Klimawandel",pl:"",zh:"氣候變遷",ex:["Wir müssen etwas gegen den [Klimawandel] tun."]},
-{l:22,t:"n",g:"die",w:"Tatsache",pl:"Tatsachen",zh:"事實",ex:["Eine Ursache ist die [Tatsache], dass weltweit zu viel Fleisch gegessen wird."],o:"die Tatsache, dass …"},
-{l:22,t:"n",g:"die",w:"Möglichkeit",pl:"Möglichkeiten",zh:"可能性；選擇",ex:["Wir haben deshalb drei [Möglichkeiten]."],o:"möglich → die Möglichkeit"},
-{l:22,t:"n",g:"die",w:"Vorstellung",pl:"Vorstellungen",zh:"想法；觀念",ex:["Viele Menschen haben ein Problem mit der [Vorstellung], dass ihre Lebensmittel aus dem Labor kommen."],o:"sich etwas vorstellen (L23) → die Vorstellung"},
-{l:22,t:"n",g:"die",w:"Fertigpizza",pl:"Fertigpizzen",zh:"即食披薩",ex:["[Fertigpizzen] enthalten oft Kunstkäse."]},
-{l:22,t:"n",g:"der",w:"Konsument",pl:"Konsumenten",zh:"消費者",ex:["Natürlich dürfen die [Konsumenten] nicht getäuscht werden."],o:"n-Deklination：den / dem / des Konsumenten"},
-{l:22,t:"n",g:"das",w:"Nahrungsmittel",pl:"Nahrungsmittel",zh:"食物；食品",ex:["Sie müssen wissen, ob sie natürliche oder künstliche [Nahrungsmittel] essen."],o:"≈ das Lebensmittel"},
-{l:22,t:"n",g:"das",w:"Bio-Produkt",pl:"Bio-Produkte",zh:"有機產品",alt:["Bioprodukt"],ex:["Künstliche Nahrungsmittel müssen genauso gesund sein wie natürliche [Bio-Produkte]."]},
-{l:22,t:"n",g:"die",w:"Entwicklung",pl:"Entwicklungen",zh:"發展；研發",ex:["Viele Wissenschaftler haben an der [Entwicklung] von Kunstfleisch mitgearbeitet."],o:"entwickeln → die Entwicklung"},
-{l:22,t:"a",w:"künstlich",zh:"人工的；人造的",ex:["Wissenschaftler haben geforscht, um [künstliches] Fleisch herzustellen."],o:"↔ natürlich"},
-{l:22,t:"a",w:"natürlich",n:1,zh:"天然的；自然的",ex:["Sie müssen wissen, ob sie [natürliche] oder künstliche Nahrungsmittel essen."],o:"≠ natürlich (2)：當然"},
-{l:22,t:"a",w:"wissenschaftlich",zh:"科學的",ex:["Tiere sieht man in den [wissenschaftlichen] Labors nicht."]},
-{l:22,t:"a",w:"besonder-",zh:"特別的；特殊的",ex:["Die Zellen werden in eine [besondere] Flüssigkeit gelegt."],o:"只放在名詞前，一定有詞尾・副詞：besonders"},
-{l:22,t:"a",w:"einzeln",zh:"個別的；單一的",ex:["Dann werden die [einzelnen] Zellhaufen verbunden."]},
-{l:22,t:"a",w:"roh",zh:"生的；未煮過的",ex:["Das fertige Fleisch sieht wie [rohes] Hackfleisch aus."]},
-{l:22,t:"a",w:"überzeugt",zh:"確信的；深信的",ex:["Sie sind sogar [überzeugt], dass Kunstfleisch die Welt retten kann."],o:"überzeugt sein, dass … / von etwas (Dat)"},
-{l:22,t:"a",w:"vegetarisch",zh:"素食的",ex:["Wir essen viel weniger Fleisch oder wir essen [vegetarisch]."],o:"der Vegetarier / die Vegetarierin：素食者"},
-{l:22,t:"a",w:"echt",zh:"真的；真正的",ex:["Kunstkäse ist nicht so gesund wie [echter] Käse."]},
-{l:22,t:"a",w:"intensiv",zh:"熱烈地；深入地",ex:["In vielen Ländern wird das Thema „Kunstkäse“ [intensiv] diskutiert."]},
-{l:22,t:"d",w:"natürlich",n:2,zh:"當然",ex:["[Natürlich] dürfen die Konsumenten nicht getäuscht werden."],o:"≠ natürlich (1)：天然的"},
-{l:22,t:"d",w:"jahrzehntelang",zh:"數十年之久",ex:["[Jahrzehntelang] haben Wissenschaftler geforscht."],o:"das Jahrzehnt：十年"},
-{l:22,t:"d",w:"trotzdem",zh:"儘管如此；還是",ex:["Kein Tier muss getötet werden. [Trotzdem] wird Rindfleisch produziert."]},
-{l:22,t:"d",w:"sogar",zh:"甚至",ex:["Sie sind [sogar] überzeugt, dass Kunstfleisch die Welt retten kann."]},
-{l:22,t:"d",w:"weltweit",zh:"全世界",ex:["[Weltweit] wird zu viel Fleisch produziert und gegessen."]},
-{l:22,t:"d",w:"allerdings",zh:"不過；然而",ex:["Viele Menschen haben [allerdings] ein Problem mit dieser Vorstellung."]},
-{l:22,t:"d",w:"jedenfalls",zh:"無論如何",ex:["Die Wissenschaftler sind [jedenfalls] überzeugt, dass man ihr Produkt bald kaufen kann."]},
-{l:22,t:"d",w:"genauso",zh:"同樣地",ex:["Künstliche Nahrungsmittel müssen [genauso] gesund sein wie natürliche."],o:"genauso … wie …"},
+{l:22,t:"n",g:"das",w:"Kunstfleisch",pl:"",zh:"人造肉",ex:["Wie „natürlich“ kann [Kunstfleisch] sein?"],st:"人造肉能有多「天然」？",o:"die Kunst + das Fleisch"},
+{l:22,t:"n",g:"die",w:"Ernährungsexpertin",pl:"Ernährungsexpertinnen",zh:"營養專家（女）",ex:["„Es schmeckt wirklich wie Fleisch“, meint die [Ernährungsexpertin]."],st:"「吃起來真的像肉。」那位營養專家說。",o:"男：der Ernährungsexperte, -n"},
+{l:22,t:"n",g:"das",w:"Hackfleisch",pl:"",zh:"絞肉",ex:["250 000 Euro hat das Stück [Hackfleisch] gekostet."],st:"這塊絞肉花了二十五萬歐元。"},
+{l:22,t:"n",g:"der",w:"Bauernhof",pl:"Bauernhöfe",zh:"農場",ex:["Das Fleisch kommt nicht vom [Bauernhof], sondern aus dem Labor."],st:"這肉不是來自農場，而是來自實驗室。"},
+{l:22,t:"n",g:"das",w:"Labor",pl:"Labors / Labore",zh:"實驗室",ex:["Tiere sieht man in den [Labors] natürlich nicht."],st:"在實驗室裡當然看不到動物。"},
+{l:22,t:"n",g:"der",w:"Wissenschaftler",pl:"Wissenschaftler",zh:"科學家",ex:["Jahrzehntelang haben [Wissenschaftler] geforscht."],st:"科學家們研究了幾十年。",o:"女：die Wissenschaftlerin, -nen"},
+{l:22,t:"n",g:"das",w:"Rind",pl:"Rinder",zh:"牛",ex:["Aus dem Rücken eines [Rindes] werden einige Zellen genommen."],st:"從一頭牛的背部取出一些細胞。",o:"das Rindfleisch：牛肉"},
+{l:22,t:"n",g:"die",w:"Zelle",pl:"Zellen",zh:"細胞",ex:["Wenn die [Zellen] sich geteilt haben, werden sie verbunden."],st:"細胞分裂之後，就把它們連接起來。"},
+{l:22,t:"n",g:"die",w:"Flüssigkeit",pl:"Flüssigkeiten",zh:"液體",ex:["Die Zellen werden in eine besondere [Flüssigkeit] gelegt."],st:"細胞被放進一種特別的液體裡。",o:"flüssig：液態的"},
+{l:22,t:"n",g:"die",w:"Umweltorganisation",pl:"Umweltorganisationen",zh:"環保組織",ex:["Die Wissenschaftler und [Umweltorganisationen] sind zufrieden."],st:"科學家和環保組織都很滿意。",o:"die Umwelt：環境"},
+{l:22,t:"n",g:"das",w:"Klima",pl:"",zh:"氣候",ex:["Das [Klima] auf der Erde ändert sich."],st:"地球上的氣候在改變。"},
+{l:22,t:"n",g:"die",w:"Hauptursache",pl:"Hauptursachen",zh:"主要原因",ex:["Eine [Hauptursache] für den Klimawandel ist der hohe Fleischkonsum."],st:"氣候變遷的一個主要原因是大量的肉類消費。",o:"die Ursache：原因・die Ursache für etwas (Akk)"},
+{l:22,t:"n",g:"der",w:"Klimawandel",pl:"",zh:"氣候變遷",ex:["Wir müssen etwas gegen den [Klimawandel] tun."],st:"我們必須採取行動對抗氣候變遷。"},
+{l:22,t:"n",g:"die",w:"Tatsache",pl:"Tatsachen",zh:"事實",ex:["Eine Ursache ist die [Tatsache], dass weltweit zu viel Fleisch gegessen wird."],st:"一個原因是全世界吃掉的肉太多了這個事實。",o:"die Tatsache, dass …"},
+{l:22,t:"n",g:"die",w:"Möglichkeit",pl:"Möglichkeiten",zh:"可能性；選擇",ex:["Wir haben deshalb drei [Möglichkeiten]."],st:"因此我們有三個選擇。",o:"möglich → die Möglichkeit"},
+{l:22,t:"n",g:"die",w:"Vorstellung",pl:"Vorstellungen",zh:"想法；觀念",ex:["Viele Menschen haben ein Problem mit der [Vorstellung], dass ihre Lebensmittel aus dem Labor kommen."],st:"很多人無法接受自己的食物來自實驗室這個想法。",o:"sich etwas vorstellen (L23) → die Vorstellung"},
+{l:22,t:"n",g:"die",w:"Fertigpizza",pl:"Fertigpizzen",zh:"即食披薩",ex:["[Fertigpizzen] enthalten oft Kunstkäse."],st:"即食披薩常含有人造起司。"},
+{l:22,t:"n",g:"der",w:"Konsument",pl:"Konsumenten",zh:"消費者",ex:["Natürlich dürfen die [Konsumenten] nicht getäuscht werden."],st:"當然不可以欺騙消費者。",o:"n-Deklination：den / dem / des Konsumenten"},
+{l:22,t:"n",g:"das",w:"Nahrungsmittel",pl:"Nahrungsmittel",zh:"食物；食品",ex:["Sie müssen wissen, ob sie natürliche oder künstliche [Nahrungsmittel] essen."],st:"他們必須知道自己吃的是天然還是人工的食物。",o:"≈ das Lebensmittel"},
+{l:22,t:"n",g:"das",w:"Bio-Produkt",pl:"Bio-Produkte",zh:"有機產品",alt:["Bioprodukt"],ex:["Künstliche Nahrungsmittel müssen genauso gesund sein wie natürliche [Bio-Produkte]."],st:"人工食品必須和天然的有機產品一樣健康。"},
+{l:22,t:"n",g:"die",w:"Entwicklung",pl:"Entwicklungen",zh:"發展；研發",ex:["Viele Wissenschaftler haben an der [Entwicklung] von Kunstfleisch mitgearbeitet."],st:"很多科學家參與了人造肉的研發。",o:"entwickeln → die Entwicklung"},
+{l:22,t:"a",w:"künstlich",zh:"人工的；人造的",ex:["Wissenschaftler haben geforscht, um [künstliches] Fleisch herzustellen."],st:"科學家們做研究，是為了製造人造的肉。",o:"↔ natürlich"},
+{l:22,t:"a",w:"natürlich",n:1,zh:"天然的；自然的",ex:["Sie müssen wissen, ob sie [natürliche] oder künstliche Nahrungsmittel essen."],st:"他們必須知道自己吃的是天然還是人工的食物。",o:"≠ natürlich (2)：當然"},
+{l:22,t:"a",w:"wissenschaftlich",zh:"科學的",ex:["Tiere sieht man in den [wissenschaftlichen] Labors nicht."],st:"在科學實驗室裡看不到動物。"},
+{l:22,t:"a",w:"besonder-",zh:"特別的；特殊的",ex:["Die Zellen werden in eine [besondere] Flüssigkeit gelegt."],st:"細胞被放進一種特別的液體裡。",o:"只放在名詞前，一定有詞尾・副詞：besonders"},
+{l:22,t:"a",w:"einzeln",zh:"個別的；單一的",ex:["Dann werden die [einzelnen] Zellhaufen verbunden."],st:"接著把一個個細胞團連接起來。"},
+{l:22,t:"a",w:"roh",zh:"生的；未煮過的",ex:["Das fertige Fleisch sieht wie [rohes] Hackfleisch aus."],st:"做好的肉看起來像生的絞肉。"},
+{l:22,t:"a",w:"überzeugt",zh:"確信的；深信的",ex:["Sie sind sogar [überzeugt], dass Kunstfleisch die Welt retten kann."],st:"他們甚至深信人造肉能拯救世界。",o:"überzeugt sein, dass … / von etwas (Dat)"},
+{l:22,t:"a",w:"vegetarisch",zh:"素食的",ex:["Wir essen viel weniger Fleisch oder wir essen [vegetarisch]."],st:"我們少吃很多肉，或是吃素。",o:"der Vegetarier / die Vegetarierin：素食者"},
+{l:22,t:"a",w:"echt",zh:"真的；真正的",ex:["Kunstkäse ist nicht so gesund wie [echter] Käse."],st:"人造起司不像真正的起司那麼健康。"},
+{l:22,t:"a",w:"intensiv",zh:"熱烈地；深入地",ex:["In vielen Ländern wird das Thema „Kunstkäse“ [intensiv] diskutiert."],st:"在許多國家，「人造起司」這個議題被熱烈討論。"},
+{l:22,t:"d",w:"natürlich",n:2,zh:"當然",ex:["[Natürlich] dürfen die Konsumenten nicht getäuscht werden."],st:"當然不可以欺騙消費者。",o:"≠ natürlich (1)：天然的"},
+{l:22,t:"d",w:"jahrzehntelang",zh:"數十年之久",ex:["[Jahrzehntelang] haben Wissenschaftler geforscht."],st:"科學家們研究了幾十年。",o:"das Jahrzehnt：十年"},
+{l:22,t:"d",w:"trotzdem",zh:"儘管如此；還是",ex:["Kein Tier muss getötet werden. [Trotzdem] wird Rindfleisch produziert."],st:"不必殺任何動物，但還是能生產牛肉。"},
+{l:22,t:"d",w:"sogar",zh:"甚至",ex:["Sie sind [sogar] überzeugt, dass Kunstfleisch die Welt retten kann."],st:"他們甚至深信人造肉能拯救世界。"},
+{l:22,t:"d",w:"weltweit",zh:"全世界",ex:["[Weltweit] wird zu viel Fleisch produziert und gegessen."],st:"全世界生產和吃掉的肉太多了。"},
+{l:22,t:"d",w:"allerdings",zh:"不過；然而",ex:["Viele Menschen haben [allerdings] ein Problem mit dieser Vorstellung."],st:"不過，很多人無法接受這個想法。"},
+{l:22,t:"d",w:"jedenfalls",zh:"無論如何",ex:["Die Wissenschaftler sind [jedenfalls] überzeugt, dass man ihr Produkt bald kaufen kann."],st:"無論如何，科學家們深信很快就買得到他們的產品。"},
+{l:22,t:"d",w:"genauso",zh:"同樣地",ex:["Künstliche Nahrungsmittel müssen [genauso] gesund sein wie natürliche."],st:"人工食品必須和天然食品一樣健康。",o:"genauso … wie …"},
 // ---------- L23 Neubeginn in der Fremde ----------
-{l:23,t:"n",g:"der",w:"Neustart",pl:"Neustarts",zh:"重新開始",ex:["Wenn der [Neustart] im Ausland nicht klappt, kann man zurück."],o:"≈ der Neubeginn（課名）"},
-{l:23,t:"n",g:"die",w:"Fremde",pl:"",zh:"異鄉；外地",ex:["Die Aussicht auf ein besseres Leben führt sie in die [Fremde]."],o:"in der Fremde：在異鄉"},
-{l:23,t:"n",g:"das",w:"Segelschiff",pl:"Segelschiffe",zh:"帆船",ex:["Die Leipzig ist ein [Segelschiff], das sie nach Amerika bringen soll."]},
-{l:23,t:"n",g:"der",w:"Auswanderer",pl:"Auswanderer",zh:"移民（移出者）",ex:["Gemeinsam mit 500 anderen [Auswanderern] haben die Wagners ihr Heim verlassen."],o:"auswandern → der Auswanderer・女：die Auswanderin"},
-{l:23,t:"n",g:"das",w:"Heim",pl:"Heime",zh:"家",ex:["Die Wagners haben ihr [Heim] verlassen."]},
-{l:23,t:"n",g:"die",w:"Ferne",pl:"",zh:"遠方",ex:["Sie wollen in der [Ferne] ihr Glück suchen."],o:"fern：遙遠的"},
-{l:23,t:"n",g:"die",w:"Aussicht",pl:"Aussichten",zh:"前景；指望",ex:["Es ist die [Aussicht] auf ein besseres Leben, die sie in die Fremde führt."],o:"die Aussicht auf etwas (Akk)"},
-{l:23,t:"n",g:"die",w:"Heimat",pl:"",zh:"家鄉；故鄉",ex:["Sie verlassen ihre deutsche [Heimat]."]},
-{l:23,t:"n",g:"die",w:"Überfahrt",pl:"Überfahrten",zh:"（渡海的）航程",ex:["Die [Überfahrt] ist kein Vergnügen."]},
-{l:23,t:"n",g:"das",w:"Vergnügen",pl:"",zh:"樂趣；享受",ex:["Die Überfahrt ist kein [Vergnügen]."],o:"Viel Vergnügen!：玩得愉快！"},
-{l:23,t:"n",g:"das",w:"Unglück",pl:"Unglücke",zh:"不幸；事故；災難",ex:["Immer wieder passiert ein [Unglück]."],o:"↔ das Glück"},
-{l:23,t:"n",g:"der",w:"Brand",pl:"Brände",zh:"火災",ex:["Vor einigen Wochen gab es einen [Brand] auf der Austria."]},
-{l:23,t:"n",g:"die",w:"Hoffnung",pl:"Hoffnungen",zh:"希望",ex:["Nur wenn sich diese [Hoffnungen] bestätigen, kann er das Geld zurückzahlen."],o:"hoffen → die Hoffnung"},
-{l:23,t:"n",g:"der",w:"Lohn",pl:"Löhne",zh:"工資",ex:["In Amerika soll es viermal höhere [Löhne] geben."]},
-{l:23,t:"n",g:"der",w:"Eigentümer",pl:"Eigentümer",zh:"所有人；物主",ex:["Er hat das Geld vom [Eigentümer] des Schiffes geliehen."],o:"der Schiffseigentümer：船東"},
-{l:23,t:"n",g:"das",w:"Jahrhundert",pl:"Jahrhunderte",zh:"世紀",ex:["Im 19. [Jahrhundert] sind mehr als fünf Millionen Deutsche ausgewandert."]},
-{l:23,t:"n",g:"der",w:"Mangel",pl:"Mängel",zh:"缺乏；不足",ex:["Ein Grund war der [Mangel] an Lebensmitteln."],o:"der Mangel an etwas (Dat)"},
-{l:23,t:"n",g:"pl",w:"Arbeitsbedingungen",pl:"",zh:"工作條件",ex:["Ein Grund waren die schlechteren [Arbeitsbedingungen]."],o:"die Bedingung, -en：條件"},
-{l:23,t:"n",g:"die",w:"Armut",pl:"",zh:"貧窮",ex:["Ein Grund war die größere [Armut] in Deutschland."],o:"arm → die Armut"},
-{l:23,t:"n",g:"die",w:"Herausforderung",pl:"Herausforderungen",zh:"挑戰",ex:["Sie mussten die [Herausforderungen] in ihrer neuen Heimat annehmen."],o:"eine Herausforderung annehmen：接受挑戰"},
-{l:23,t:"n",g:"die",w:"Absicht",pl:"Absichten",zh:"意圖；打算",ex:["Seine [Absicht] ist es, sich in Chile ein neues Leben aufzubauen."]},
-{l:23,t:"n",g:"der",w:"Architekt",pl:"Architekten",zh:"建築師",ex:["Als selbstständiger [Architekt] möchte er in Chile arbeiten."],o:"n-Deklination：den / dem / des Architekten・女：die Architektin"},
-{l:23,t:"n",g:"der",w:"Wohnungsbau",pl:"",zh:"住宅建設",ex:["Er möchte im sozialen [Wohnungsbau] tätig sein."]},
-{l:23,t:"n",g:"die",w:"Überzeugung",pl:"Überzeugungen",zh:"信念；確信",ex:["Das war und ist seine [Überzeugung]."],o:"überzeugt (L22) → die Überzeugung"},
-{l:23,t:"n",g:"die",w:"Ausreise",pl:"Ausreisen",zh:"出境",ex:["Die [Ausreise] hatte er sich einfacher vorgestellt."],o:"↔ die Einreise：入境"},
-{l:23,t:"n",g:"die",w:"Einreisegenehmigung",pl:"Einreisegenehmigungen",zh:"入境許可",ex:["Die [Einreisegenehmigung] muss beantragt werden."],o:"die Einreise + die Genehmigung（許可）"},
-{l:23,t:"n",g:"der",w:"Amtsweg",pl:"Amtswege",zh:"行政手續",ex:["Etliche [Amtswege] müssen erledigt werden."],o:"多用於奧地利；德國常說 der Behördengang"},
-{l:23,t:"n",g:"der",w:"Auftrag",pl:"Aufträge",zh:"委託案；訂單",ex:["Er braucht [Aufträge], um genug Geld zu verdienen."]},
-{l:23,t:"n",g:"das",w:"Motiv",pl:"Motive",zh:"動機",ex:["Die [Motive] sind sehr verschieden."]},
-{l:23,t:"a",w:"gemeinsam",zh:"共同的；一起",ex:["[Gemeinsam] mit 500 anderen Auswanderern haben sie ihr Heim verlassen."],o:"gemeinsam mit jemandem (Dat)"},
-{l:23,t:"a",w:"politisch",zh:"政治的",ex:["Ein Grund war die gefährlichere [politische] Situation in Deutschland."],o:"die Politik → politisch"},
-{l:23,t:"a",w:"erfolgreich",zh:"成功的",ex:["Sie mussten sich bemühen, [erfolgreich] zu sein."],o:"der Erfolg → erfolgreich"},
-{l:23,t:"a",w:"selbstständig",zh:"自營的；獨立的",ex:["Als [selbstständiger] Architekt möchte er in Chile arbeiten."],o:"也寫作 selbständig"},
-{l:23,t:"a",w:"sozial",zh:"社會的",ex:["Er möchte im [sozialen] Wohnungsbau tätig sein."]},
-{l:23,t:"a",w:"tätig",zh:"從事（工作）的",ex:["Er möchte im sozialen Wohnungsbau [tätig] sein."],o:"tätig sein：工作；從事"},
-{l:23,t:"a",w:"gültig",zh:"有效的",ex:["Jetzt hat er eine [gültige] Einreisegenehmigung."],o:"↔ ungültig"},
-{l:23,t:"a",w:"finanziell",zh:"財務上的；經濟上的",ex:["Er kann zurückkommen, wenn es [finanziell] nicht so gut klappt."]},
-{l:23,t:"a",w:"deutschsprachig",zh:"說德語的",ex:["Fast 200 000 Menschen verlassen jährlich die [deutschsprachigen] Länder."]},
-{l:23,t:"a",w:"verschieden",zh:"不同的；各式各樣的",ex:["Die Motive sind sehr [verschieden]."]},
-{l:23,t:"a",w:"neugierig",zh:"好奇的",ex:["Manche sind einfach [neugierig] auf ein Leben im Ausland."],o:"neugierig auf etwas (Akk)"},
-{l:23,t:"d",w:"unterwegs",zh:"在途中；在路上",ex:["Acht Wochen lang sind sie [unterwegs]."]},
-{l:23,t:"d",w:"meist",zh:"大多；通常",ex:["[Meist] gab es für die Auswanderer kein Zurück mehr."],o:"≈ meistens"},
-{l:23,t:"d",w:"anfangs",zh:"起初；一開始",ex:["Ohne Kontakte wird das [anfangs] sicher schwierig."],o:"der Anfang → anfangs"},
-{l:23,t:"d",w:"jederzeit",zh:"隨時",ex:["Er kann [jederzeit] zurückkommen."]},
-{l:23,t:"d",w:"jährlich",zh:"每年",ex:["Fast 200 000 Menschen verlassen [jährlich] die deutschsprachigen Länder."],o:"das Jahr → jährlich"},
-{l:23,t:"d",w:"irgendwo",zh:"某處；隨便哪裡",ex:["Sie wollen [irgendwo] im Ausland ein neues Leben beginnen."]},
+{l:23,t:"n",g:"der",w:"Neustart",pl:"Neustarts",zh:"重新開始",ex:["Wenn der [Neustart] im Ausland nicht klappt, kann man zurück."],st:"如果在國外重新開始不順利，還可以回去。",o:"≈ der Neubeginn（課名）"},
+{l:23,t:"n",g:"die",w:"Fremde",pl:"",zh:"異鄉；外地",ex:["Die Aussicht auf ein besseres Leben führt sie in die [Fremde]."],st:"對更好生活的期盼帶著他們前往異鄉。",o:"in der Fremde：在異鄉"},
+{l:23,t:"n",g:"das",w:"Segelschiff",pl:"Segelschiffe",zh:"帆船",ex:["Die Leipzig ist ein [Segelschiff], das sie nach Amerika bringen soll."],st:"萊比錫號是一艘要載他們去美國的帆船。"},
+{l:23,t:"n",g:"der",w:"Auswanderer",pl:"Auswanderer",zh:"移民（移出者）",ex:["Gemeinsam mit 500 anderen [Auswanderern] haben die Wagners ihr Heim verlassen."],st:"華格納一家和另外五百名移民一起離開了家園。",o:"auswandern → der Auswanderer・女：die Auswanderin"},
+{l:23,t:"n",g:"das",w:"Heim",pl:"Heime",zh:"家",ex:["Die Wagners haben ihr [Heim] verlassen."],st:"華格納一家離開了他們的家。"},
+{l:23,t:"n",g:"die",w:"Ferne",pl:"",zh:"遠方",ex:["Sie wollen in der [Ferne] ihr Glück suchen."],st:"他們想到遠方尋找幸福。",o:"fern：遙遠的"},
+{l:23,t:"n",g:"die",w:"Aussicht",pl:"Aussichten",zh:"前景；指望",ex:["Es ist die [Aussicht] auf ein besseres Leben, die sie in die Fremde führt."],st:"是對更好生活的期盼，帶著他們前往異鄉。",o:"die Aussicht auf etwas (Akk)"},
+{l:23,t:"n",g:"die",w:"Heimat",pl:"",zh:"家鄉；故鄉",ex:["Sie verlassen ihre deutsche [Heimat]."],st:"他們離開德國的家鄉。"},
+{l:23,t:"n",g:"die",w:"Überfahrt",pl:"Überfahrten",zh:"（渡海的）航程",ex:["Die [Überfahrt] ist kein Vergnügen."],st:"渡海的航程一點也不愉快。"},
+{l:23,t:"n",g:"das",w:"Vergnügen",pl:"",zh:"樂趣；享受",ex:["Die Überfahrt ist kein [Vergnügen]."],st:"渡海的航程一點也不愉快。",o:"Viel Vergnügen!：玩得愉快！"},
+{l:23,t:"n",g:"das",w:"Unglück",pl:"Unglücke",zh:"不幸；事故；災難",ex:["Immer wieder passiert ein [Unglück]."],st:"災難一再發生。",o:"↔ das Glück"},
+{l:23,t:"n",g:"der",w:"Brand",pl:"Brände",zh:"火災",ex:["Vor einigen Wochen gab es einen [Brand] auf der Austria."],st:"幾週前奧地利號上發生了火災。"},
+{l:23,t:"n",g:"die",w:"Hoffnung",pl:"Hoffnungen",zh:"希望",ex:["Nur wenn sich diese [Hoffnungen] bestätigen, kann er das Geld zurückzahlen."],st:"只有這些希望成真，他才能還錢。",o:"hoffen → die Hoffnung"},
+{l:23,t:"n",g:"der",w:"Lohn",pl:"Löhne",zh:"工資",ex:["In Amerika soll es viermal höhere [Löhne] geben."],st:"據說在美國工資高四倍。"},
+{l:23,t:"n",g:"der",w:"Eigentümer",pl:"Eigentümer",zh:"所有人；物主",ex:["Er hat das Geld vom [Eigentümer] des Schiffes geliehen."],st:"他向船的主人借了錢。",o:"der Schiffseigentümer：船東"},
+{l:23,t:"n",g:"das",w:"Jahrhundert",pl:"Jahrhunderte",zh:"世紀",ex:["Im 19. [Jahrhundert] sind mehr als fünf Millionen Deutsche ausgewandert."],st:"十九世紀有超過五百萬德國人移民。"},
+{l:23,t:"n",g:"der",w:"Mangel",pl:"Mängel",zh:"缺乏；不足",ex:["Ein Grund war der [Mangel] an Lebensmitteln."],st:"原因之一是糧食不足。",o:"der Mangel an etwas (Dat)"},
+{l:23,t:"n",g:"pl",w:"Arbeitsbedingungen",pl:"",zh:"工作條件",ex:["Ein Grund waren die schlechteren [Arbeitsbedingungen]."],st:"原因之一是較差的工作條件。",o:"die Bedingung, -en：條件"},
+{l:23,t:"n",g:"die",w:"Armut",pl:"",zh:"貧窮",ex:["Ein Grund war die größere [Armut] in Deutschland."],st:"原因之一是德國更嚴重的貧窮。",o:"arm → die Armut"},
+{l:23,t:"n",g:"die",w:"Herausforderung",pl:"Herausforderungen",zh:"挑戰",ex:["Sie mussten die [Herausforderungen] in ihrer neuen Heimat annehmen."],st:"他們必須接受新家鄉的種種挑戰。",o:"eine Herausforderung annehmen：接受挑戰"},
+{l:23,t:"n",g:"die",w:"Absicht",pl:"Absichten",zh:"意圖；打算",ex:["Seine [Absicht] ist es, sich in Chile ein neues Leben aufzubauen."],st:"他的打算是在智利建立新生活。"},
+{l:23,t:"n",g:"der",w:"Architekt",pl:"Architekten",zh:"建築師",ex:["Als selbstständiger [Architekt] möchte er in Chile arbeiten."],st:"他想以自營建築師的身分在智利工作。",o:"n-Deklination：den / dem / des Architekten・女：die Architektin"},
+{l:23,t:"n",g:"der",w:"Wohnungsbau",pl:"",zh:"住宅建設",ex:["Er möchte im sozialen [Wohnungsbau] tätig sein."],st:"他想從事社會住宅建設。"},
+{l:23,t:"n",g:"die",w:"Überzeugung",pl:"Überzeugungen",zh:"信念；確信",ex:["Das war und ist seine [Überzeugung]."],st:"這一直是他的信念。",o:"überzeugt (L22) → die Überzeugung"},
+{l:23,t:"n",g:"die",w:"Ausreise",pl:"Ausreisen",zh:"出境",ex:["Die [Ausreise] hatte er sich einfacher vorgestellt."],st:"他原本以為出境會比較簡單。",o:"↔ die Einreise：入境"},
+{l:23,t:"n",g:"die",w:"Einreisegenehmigung",pl:"Einreisegenehmigungen",zh:"入境許可",ex:["Die [Einreisegenehmigung] muss beantragt werden."],st:"必須申請入境許可。",o:"die Einreise + die Genehmigung（許可）"},
+{l:23,t:"n",g:"der",w:"Amtsweg",pl:"Amtswege",zh:"行政手續",ex:["Etliche [Amtswege] müssen erledigt werden."],st:"好些行政手續必須辦完。",o:"多用於奧地利；德國常說 der Behördengang"},
+{l:23,t:"n",g:"der",w:"Auftrag",pl:"Aufträge",zh:"委託案；訂單",ex:["Er braucht [Aufträge], um genug Geld zu verdienen."],st:"他需要委託案，才能賺夠錢。"},
+{l:23,t:"n",g:"das",w:"Motiv",pl:"Motive",zh:"動機",ex:["Die [Motive] sind sehr verschieden."],st:"動機各不相同。"},
+{l:23,t:"a",w:"gemeinsam",zh:"共同的；一起",ex:["[Gemeinsam] mit 500 anderen Auswanderern haben sie ihr Heim verlassen."],st:"他們和另外五百名移民一起離開了家園。",o:"gemeinsam mit jemandem (Dat)"},
+{l:23,t:"a",w:"politisch",zh:"政治的",ex:["Ein Grund war die gefährlichere [politische] Situation in Deutschland."],st:"原因之一是德國更危險的政治情勢。",o:"die Politik → politisch"},
+{l:23,t:"a",w:"erfolgreich",zh:"成功的",ex:["Sie mussten sich bemühen, [erfolgreich] zu sein."],st:"他們必須努力獲得成功。",o:"der Erfolg → erfolgreich"},
+{l:23,t:"a",w:"selbstständig",zh:"自營的；獨立的",ex:["Als [selbstständiger] Architekt möchte er in Chile arbeiten."],st:"他想以自營建築師的身分在智利工作。",o:"也寫作 selbständig"},
+{l:23,t:"a",w:"sozial",zh:"社會的",ex:["Er möchte im [sozialen] Wohnungsbau tätig sein."],st:"他想從事社會住宅建設。"},
+{l:23,t:"a",w:"tätig",zh:"從事（工作）的",ex:["Er möchte im sozialen Wohnungsbau [tätig] sein."],st:"他想從事社會住宅建設。",o:"tätig sein：工作；從事"},
+{l:23,t:"a",w:"gültig",zh:"有效的",ex:["Jetzt hat er eine [gültige] Einreisegenehmigung."],st:"現在他有了有效的入境許可。",o:"↔ ungültig"},
+{l:23,t:"a",w:"finanziell",zh:"財務上的；經濟上的",ex:["Er kann zurückkommen, wenn es [finanziell] nicht so gut klappt."],st:"如果經濟上不太順利，他可以回來。"},
+{l:23,t:"a",w:"deutschsprachig",zh:"說德語的",ex:["Fast 200 000 Menschen verlassen jährlich die [deutschsprachigen] Länder."],st:"每年有將近二十萬人離開德語國家。"},
+{l:23,t:"a",w:"verschieden",zh:"不同的；各式各樣的",ex:["Die Motive sind sehr [verschieden]."],st:"動機各不相同。"},
+{l:23,t:"a",w:"neugierig",zh:"好奇的",ex:["Manche sind einfach [neugierig] auf ein Leben im Ausland."],st:"有些人只是對國外的生活感到好奇。",o:"neugierig auf etwas (Akk)"},
+{l:23,t:"d",w:"unterwegs",zh:"在途中；在路上",ex:["Acht Wochen lang sind sie [unterwegs]."],st:"他們在路上要走八個星期。"},
+{l:23,t:"d",w:"meist",zh:"大多；通常",ex:["[Meist] gab es für die Auswanderer kein Zurück mehr."],st:"對移民來說，大多已經沒有回頭路了。",o:"≈ meistens"},
+{l:23,t:"d",w:"anfangs",zh:"起初；一開始",ex:["Ohne Kontakte wird das [anfangs] sicher schwierig."],st:"沒有人脈，一開始一定很困難。",o:"der Anfang → anfangs"},
+{l:23,t:"d",w:"jederzeit",zh:"隨時",ex:["Er kann [jederzeit] zurückkommen."],st:"他隨時都可以回來。"},
+{l:23,t:"d",w:"jährlich",zh:"每年",ex:["Fast 200 000 Menschen verlassen [jährlich] die deutschsprachigen Länder."],st:"每年有將近二十萬人離開德語國家。",o:"das Jahr → jährlich"},
+{l:23,t:"d",w:"irgendwo",zh:"某處；隨便哪裡",ex:["Sie wollen [irgendwo] im Ausland ein neues Leben beginnen."],st:"他們想在國外某個地方開始新生活。"},
 // ---------- L24 Dirk und Sonja ----------
-{l:24,t:"n",g:"die",w:"Eröffnung",pl:"Eröffnungen",zh:"開幕",ex:["Sie hat Dirk bei der [Eröffnung] einer Ausstellung kennengelernt."],o:"eröffnen → die Eröffnung"},
-{l:24,t:"n",g:"die",w:"Ausstellung",pl:"Ausstellungen",zh:"展覽",ex:["Sie hat Dirk bei der Eröffnung einer [Ausstellung] kennengelernt."],o:"ausstellen → die Ausstellung"},
-{l:24,t:"n",g:"die",w:"Museumsleiterin",pl:"Museumsleiterinnen",zh:"博物館館長（女）",ex:["Sie hatte als [Museumsleiterin] die Besucher begrüßt."],o:"der Leiter / die Leiterin：負責人"},
-{l:24,t:"n",g:"der",w:"Vortrag",pl:"Vorträge",zh:"演講；報告",ex:["Sie hatte einen kurzen [Vortrag] über den Künstler gehalten."],o:"einen Vortrag halten"},
-{l:24,t:"n",g:"der",w:"Künstler",pl:"Künstler",zh:"藝術家",ex:["Sie hatte einen kurzen Vortrag über den [Künstler] gehalten."],o:"女：die Künstlerin, -nen"},
-{l:24,t:"n",g:"der",w:"Typ",pl:"Typen",zh:"（口語）傢伙；類型",ex:["Ein großer, schlanker [Typ] mit dunklen Augen."]},
-{l:24,t:"n",g:"das",w:"Büfett",pl:"Büfetts",zh:"自助餐檯",alt:["Buffet"],ex:["Beim [Büfett] war er plötzlich hinter ihr."],o:"也寫作 das Buffet"},
-{l:24,t:"n",g:"der",w:"Heimweg",pl:"",zh:"回家的路",ex:["Er war einem Freund auf dem [Heimweg] begegnet."]},
-{l:24,t:"n",g:"die",w:"Ahnung",pl:"Ahnungen",zh:"概念；預感",ex:["Er hatte keine [Ahnung] von Kunst."],o:"keine Ahnung von etwas (Dat) haben"},
-{l:24,t:"n",g:"die",w:"Versicherung",pl:"Versicherungen",zh:"保險；保險公司",ex:["Er arbeitete für eine [Versicherung]."]},
-{l:24,t:"n",g:"der",w:"Dialekt",pl:"Dialekte",zh:"方言",ex:["Irgendwie fand sie seinen [Dialekt] süß."]},
-{l:24,t:"n",g:"die",w:"Beziehung",pl:"Beziehungen",zh:"關係；感情",ex:["Allmählich wurde eine ernste [Beziehung] daraus."]},
-{l:24,t:"n",g:"die",w:"Scheidung",pl:"Scheidungen",zh:"離婚",ex:["Seit ihrer [Scheidung] vor acht Jahren hat ihr kein Mann so viel bedeutet."],o:"sich scheiden lassen：離婚"},
-{l:24,t:"n",g:"die",w:"Unabhängigkeit",pl:"",zh:"獨立；自主",ex:["Die [Unabhängigkeit] in ihrer Beziehung gefällt ihr besonders gut."],o:"unabhängig → die Unabhängigkeit"},
-{l:24,t:"n",g:"das",w:"Ehepaar",pl:"Ehepaare",zh:"夫妻",ex:["Sie wollen auch kein [Ehepaar] werden."]},
-{l:24,t:"n",g:"der",w:"Lebensplan",pl:"Lebenspläne",zh:"人生規劃",ex:["Seine bisherigen Freundinnen hatten immer einen [Lebensplan]."]},
-{l:24,t:"n",g:"der",w:"Druck",pl:"",zh:"壓力",ex:["Sie können spontan, frei und ohne [Druck] zusammen sein."]},
-{l:24,t:"n",g:"der",w:"Altersunterschied",pl:"Altersunterschiede",zh:"年齡差距",ex:["Der [Altersunterschied] ist groß."],o:"das Alter + der Unterschied"},
-{l:24,t:"a",w:"schlank",zh:"苗條的；修長的",ex:["Ein großer, [schlanker] Typ mit dunklen Augen."]},
-{l:24,t:"a",w:"zufällig",zh:"偶然的；碰巧",ex:["Er war nur [zufällig] da."],o:"der Zufall → zufällig"},
-{l:24,t:"a",w:"ernst",zh:"認真的；嚴肅的",ex:["Allmählich wurde eine [ernste] Beziehung daraus."]},
-{l:24,t:"a",w:"verliebt",zh:"戀愛中的",ex:["Ja, sie ist [verliebt]."],o:"verliebt sein in jemanden (Akk)"},
-{l:24,t:"a",w:"rücksichtsvoll",zh:"體貼的",ex:["Dirk ist [rücksichtsvoll], zärtlich und sensibel."],o:"die Rücksicht → rücksichtsvoll"},
-{l:24,t:"a",w:"zärtlich",zh:"溫柔的；親暱的",ex:["Dirk ist rücksichtsvoll, [zärtlich] und sensibel."]},
-{l:24,t:"a",w:"sensibel",zh:"敏感的；細膩的",ex:["Dirk ist rücksichtsvoll, zärtlich und [sensibel]."],o:"注意：sensible（-el 去 e）"},
-{l:24,t:"a",w:"bisherig",zh:"至今的；以前的",ex:["Seine [bisherigen] Freundinnen hatten immer einen Lebensplan."],o:"bisher → bisherig"},
-{l:24,t:"a",w:"spontan",zh:"隨興的；自發的",ex:["Sie können [spontan], frei und ohne Druck zusammen sein."]},
-{l:24,t:"a",w:"ehrlich",zh:"誠實的；真心的",ex:["Sonja ist sicher, dass Dirk es [ehrlich] meint."],o:"es ehrlich meinen：是真心的"},
-{l:24,t:"a",w:"treu",zh:"忠誠的；忠實的",ex:["Gelingt es ihnen, sich [treu] zu bleiben?"],o:"jemandem treu bleiben"},
-{l:24,t:"a",w:"ärgerlich",zh:"令人生氣的",ex:["Es ist [ärgerlich], dass seine Eltern gegen die Beziehung sind."],o:"sich ärgern → ärgerlich"},
-{l:24,t:"a",w:"ungewöhnlich",zh:"不尋常的",ex:["Es stimmt, dass ihre Beziehung [ungewöhnlich] ist."],o:"↔ gewöhnlich"},
-{l:24,t:"d",w:"bereits",zh:"已經",ex:["Da war er ihr [bereits] aufgefallen."],o:"≈ schon"},
-{l:24,t:"d",w:"plötzlich",zh:"突然",ex:["Beim Büfett war er [plötzlich] hinter ihr."]},
-{l:24,t:"d",w:"wenigstens",zh:"至少",ex:["Jetzt wollte er mehr wissen, … so sagte er [wenigstens]."],o:"≈ zumindest"},
-{l:24,t:"d",w:"irgendwie",zh:"不知怎麼地；總覺得",ex:["[Irgendwie] fand sie seinen Dialekt süß."]},
-{l:24,t:"d",w:"regelmäßig",zh:"定期地；規律地",ex:["Sie trafen sich [regelmäßig]."],o:"die Regel → regelmäßig"},
-{l:24,t:"d",w:"allmählich",zh:"逐漸地",ex:["[Allmählich] wurde eine ernste Beziehung daraus."]},
-{l:24,t:"d",w:"andererseits",zh:"另一方面",ex:["[Andererseits] stimmt es, dass ihre Beziehung ungewöhnlich ist."],o:"einerseits … andererseits …"}
+{l:24,t:"n",g:"die",w:"Eröffnung",pl:"Eröffnungen",zh:"開幕",ex:["Sie hat Dirk bei der [Eröffnung] einer Ausstellung kennengelernt."],st:"她在一場展覽的開幕式上認識了德克。",o:"eröffnen → die Eröffnung"},
+{l:24,t:"n",g:"die",w:"Ausstellung",pl:"Ausstellungen",zh:"展覽",ex:["Sie hat Dirk bei der Eröffnung einer [Ausstellung] kennengelernt."],st:"她在一場展覽的開幕式上認識了德克。",o:"ausstellen → die Ausstellung"},
+{l:24,t:"n",g:"die",w:"Museumsleiterin",pl:"Museumsleiterinnen",zh:"博物館館長（女）",ex:["Sie hatte als [Museumsleiterin] die Besucher begrüßt."],st:"她以博物館館長的身分迎接來賓。",o:"der Leiter / die Leiterin：負責人"},
+{l:24,t:"n",g:"der",w:"Vortrag",pl:"Vorträge",zh:"演講；報告",ex:["Sie hatte einen kurzen [Vortrag] über den Künstler gehalten."],st:"她發表了一場關於那位藝術家的簡短演講。",o:"einen Vortrag halten"},
+{l:24,t:"n",g:"der",w:"Künstler",pl:"Künstler",zh:"藝術家",ex:["Sie hatte einen kurzen Vortrag über den [Künstler] gehalten."],st:"她發表了一場關於那位藝術家的簡短演講。",o:"女：die Künstlerin, -nen"},
+{l:24,t:"n",g:"der",w:"Typ",pl:"Typen",zh:"（口語）傢伙；類型",ex:["Ein großer, schlanker [Typ] mit dunklen Augen."],st:"一個高大苗條、有著深色眼睛的傢伙。"},
+{l:24,t:"n",g:"das",w:"Büfett",pl:"Büfetts",zh:"自助餐檯",alt:["Buffet"],ex:["Beim [Büfett] war er plötzlich hinter ihr."],st:"在自助餐檯旁，他突然出現在她身後。",o:"也寫作 das Buffet"},
+{l:24,t:"n",g:"der",w:"Heimweg",pl:"",zh:"回家的路",ex:["Er war einem Freund auf dem [Heimweg] begegnet."],st:"他在回家的路上遇到了一個朋友。"},
+{l:24,t:"n",g:"die",w:"Ahnung",pl:"Ahnungen",zh:"概念；預感",ex:["Er hatte keine [Ahnung] von Kunst."],st:"他對藝術一竅不通。",o:"keine Ahnung von etwas (Dat) haben"},
+{l:24,t:"n",g:"die",w:"Versicherung",pl:"Versicherungen",zh:"保險；保險公司",ex:["Er arbeitete für eine [Versicherung]."],st:"他在一家保險公司工作。"},
+{l:24,t:"n",g:"der",w:"Dialekt",pl:"Dialekte",zh:"方言",ex:["Irgendwie fand sie seinen [Dialekt] süß."],st:"不知怎麼地，她覺得他的方言很可愛。"},
+{l:24,t:"n",g:"die",w:"Beziehung",pl:"Beziehungen",zh:"關係；感情",ex:["Allmählich wurde eine ernste [Beziehung] daraus."],st:"漸漸地，兩人發展成一段認真的感情。"},
+{l:24,t:"n",g:"die",w:"Scheidung",pl:"Scheidungen",zh:"離婚",ex:["Seit ihrer [Scheidung] vor acht Jahren hat ihr kein Mann so viel bedeutet."],st:"自從八年前離婚後，沒有一個男人對她這麼重要。",o:"sich scheiden lassen：離婚"},
+{l:24,t:"n",g:"die",w:"Unabhängigkeit",pl:"",zh:"獨立；自主",ex:["Die [Unabhängigkeit] in ihrer Beziehung gefällt ihr besonders gut."],st:"她特別喜歡這段感情中的獨立自主。",o:"unabhängig → die Unabhängigkeit"},
+{l:24,t:"n",g:"das",w:"Ehepaar",pl:"Ehepaare",zh:"夫妻",ex:["Sie wollen auch kein [Ehepaar] werden."],st:"他們也不想成為夫妻。"},
+{l:24,t:"n",g:"der",w:"Lebensplan",pl:"Lebenspläne",zh:"人生規劃",ex:["Seine bisherigen Freundinnen hatten immer einen [Lebensplan]."],st:"他以前的女朋友總是有一套人生規劃。"},
+{l:24,t:"n",g:"der",w:"Druck",pl:"",zh:"壓力",ex:["Sie können spontan, frei und ohne [Druck] zusammen sein."],st:"他們可以隨興、自由、沒有壓力地在一起。"},
+{l:24,t:"n",g:"der",w:"Altersunterschied",pl:"Altersunterschiede",zh:"年齡差距",ex:["Der [Altersunterschied] ist groß."],st:"年齡差距很大。",o:"das Alter + der Unterschied"},
+{l:24,t:"a",w:"schlank",zh:"苗條的；修長的",ex:["Ein großer, [schlanker] Typ mit dunklen Augen."],st:"一個高大苗條、有著深色眼睛的傢伙。"},
+{l:24,t:"a",w:"zufällig",zh:"偶然的；碰巧",ex:["Er war nur [zufällig] da."],st:"他只是碰巧在那裡。",o:"der Zufall → zufällig"},
+{l:24,t:"a",w:"ernst",zh:"認真的；嚴肅的",ex:["Allmählich wurde eine [ernste] Beziehung daraus."],st:"漸漸地，兩人發展成一段認真的感情。"},
+{l:24,t:"a",w:"verliebt",zh:"戀愛中的",ex:["Ja, sie ist [verliebt]."],st:"是的，她戀愛了。",o:"verliebt sein in jemanden (Akk)"},
+{l:24,t:"a",w:"rücksichtsvoll",zh:"體貼的",ex:["Dirk ist [rücksichtsvoll], zärtlich und sensibel."],st:"德克體貼、溫柔又細膩。",o:"die Rücksicht → rücksichtsvoll"},
+{l:24,t:"a",w:"zärtlich",zh:"溫柔的；親暱的",ex:["Dirk ist rücksichtsvoll, [zärtlich] und sensibel."],st:"德克體貼、溫柔又細膩。"},
+{l:24,t:"a",w:"sensibel",zh:"敏感的；細膩的",ex:["Dirk ist rücksichtsvoll, zärtlich und [sensibel]."],st:"德克體貼、溫柔又細膩。",o:"注意：sensible（-el 去 e）"},
+{l:24,t:"a",w:"bisherig",zh:"至今的；以前的",ex:["Seine [bisherigen] Freundinnen hatten immer einen Lebensplan."],st:"他以前的女朋友總是有一套人生規劃。",o:"bisher → bisherig"},
+{l:24,t:"a",w:"spontan",zh:"隨興的；自發的",ex:["Sie können [spontan], frei und ohne Druck zusammen sein."],st:"他們可以隨興、自由、沒有壓力地在一起。"},
+{l:24,t:"a",w:"ehrlich",zh:"誠實的；真心的",ex:["Sonja ist sicher, dass Dirk es [ehrlich] meint."],st:"索妮雅確信德克是真心的。",o:"es ehrlich meinen：是真心的"},
+{l:24,t:"a",w:"treu",zh:"忠誠的；忠實的",ex:["Gelingt es ihnen, sich [treu] zu bleiben?"],st:"他們能一直對彼此忠誠嗎？",o:"jemandem treu bleiben"},
+{l:24,t:"a",w:"ärgerlich",zh:"令人生氣的",ex:["Es ist [ärgerlich], dass seine Eltern gegen die Beziehung sind."],st:"令人生氣的是，他的父母反對這段感情。",o:"sich ärgern → ärgerlich"},
+{l:24,t:"a",w:"ungewöhnlich",zh:"不尋常的",ex:["Es stimmt, dass ihre Beziehung [ungewöhnlich] ist."],st:"他們的感情確實不尋常。",o:"↔ gewöhnlich"},
+{l:24,t:"d",w:"bereits",zh:"已經",ex:["Da war er ihr [bereits] aufgefallen."],st:"那時她就已經注意到他了。",o:"≈ schon"},
+{l:24,t:"d",w:"plötzlich",zh:"突然",ex:["Beim Büfett war er [plötzlich] hinter ihr."],st:"在自助餐檯旁，他突然出現在她身後。"},
+{l:24,t:"d",w:"wenigstens",zh:"至少",ex:["Jetzt wollte er mehr wissen, … so sagte er [wenigstens]."],st:"現在他想多了解一些……至少他是這麼說的。",o:"≈ zumindest"},
+{l:24,t:"d",w:"irgendwie",zh:"不知怎麼地；總覺得",ex:["[Irgendwie] fand sie seinen Dialekt süß."],st:"不知怎麼地，她覺得他的方言很可愛。"},
+{l:24,t:"d",w:"regelmäßig",zh:"定期地；規律地",ex:["Sie trafen sich [regelmäßig]."],st:"他們定期見面。",o:"die Regel → regelmäßig"},
+{l:24,t:"d",w:"allmählich",zh:"逐漸地",ex:["[Allmählich] wurde eine ernste Beziehung daraus."],st:"漸漸地，兩人發展成一段認真的感情。"},
+{l:24,t:"d",w:"andererseits",zh:"另一方面",ex:["[Andererseits] stimmt es, dass ihre Beziehung ungewöhnlich ist."],st:"另一方面，他們的感情確實不尋常。",o:"einerseits … andererseits …"}
 ];
 
 const BOX=["新","學習中","熟悉","掌握"];
@@ -360,21 +364,33 @@ function newQuiz(){let p=pool();if(!p.length){S.quiz=null;return}
   const usedW=new Set([a.w.toLowerCase()]),usedZ=new Set([a.zh]),ds=[];
   const same=shuffle(D.filter(e=>e.t===a.t&&(S.lesson==="all"||String(e.l)===S.lesson))),rest=shuffle(D.filter(e=>e.t===a.t));
   for(const e of [...same,...rest]){if(usedW.has(e.w.toLowerCase())||usedZ.has(e.zh))continue;usedW.add(e.w.toLowerCase());usedZ.add(e.zh);ds.push(e);if(ds.length===3)break}
-  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt:S.qtype}}
+  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt:S.qtype,two:t==="gap"&&!!endOf(a),step:1,p1:-1,p2:-1}}
+const stemOf=a=>a.w.replace(/-$/,"");
+function endOf(a){if(a.t!=="a")return"";const g=gapOf(a),s=stemOf(a);return g.toLowerCase().startsWith(s.toLowerCase())&&g.length>s.length?g.slice(s.length):""}
+const ENDS=["e","en","em","er","es"];
 function qtypes(){const na=!hasArt();return`<div class="qtypes" role="group" aria-label="題型">${QT.map(([k,l])=>`<button data-qt="${k}" aria-pressed="${S.qtype===k}"${k==="art"&&na?" disabled":""}>${l}</button>`).join("")}</div>`}
 function renderQuiz(){if(S.qtype==="art"&&!hasArt())S.qtype="mix";
   if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==S.qtype)newQuiz();
   if(!S.quiz){main.innerHTML=`<p class="empty">這個範圍沒有單字</p>`;acts.innerHTML="";return}
   if(S.quiz.t==="sp")return renderSp();
-  const{a,t,opts,ans}=S.quiz,done=ans>=0;
+  const{a,t,opts,ans}=S.quiz,done=S.quiz.two?S.quiz.p2>=0:ans>=0;
   const head=`<div class="meta">${tags(a)}<span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
   let body,ob,ok;
   if(t==="art"){ok=done&&opts[ans]===a.g;
     body=`<p class="qlab">這個名詞的冠詞是？</p><h2 class="word">${done?`<span class="art ${a.g}">${a.g}</span> `:"___ "}${esc(a.w)}</h2>`;
     ob=`<div class="opts three">${opts.map((o,i)=>{let c="";if(done){if(o===a.g)c="right";else if(i===ans)c="wrong"}return`<button class="${c}" data-o="${i}"${done?" disabled":""}><span class="art ${o}">${o}</span></button>`}).join("")}</div>`}
+  else if(S.quiz.two){const z=S.quiz,st=stemOf(a),end=endOf(a);
+    if(z.step===1){ok=false;
+      body=`<p class="qlab">第 1 步：選出適合的形容詞（先不用管詞尾）</p>${exs({ex:[a.ex[0]]},true)}<p class="qzh">${esc(a.st)}</p>`;
+      ob=`<div class="opts">${opts.map((o,i)=>`<button data-o="${i}">${esc(o.w)}</button>`).join("")}</div>`}
+    else{ok=z.ok1&&done&&ENDS[z.p2]===end;
+      const s1=z.ok1?`<p class="step ok">第 1 步 ✓ ${esc(st)}</p>`:`<p class="step bad">第 1 步 ✗ 你選了 ${esc(opts[z.p1].w)}，正確是 ${esc(st)}</p>`;
+      const sh=esc(a.ex[0]).replace(/\[([^\]]+)\]/,(m,w)=>done?`<b>${w}</b>`:`<b>${esc(st)}</b><span class="gap" style="min-width:1.6em"></span>`);
+      body=`${s1}<p class="qlab">第 2 步：選出正確的形容詞詞尾</p><p class="ex"><span>${sh}</span></p><p class="qzh">${esc(a.st)}</p>`;
+      ob=`<div class="opts five">${ENDS.map((o,i)=>{let c="";if(done){if(o===end)c="right";else if(i===z.p2)c="wrong"}return`<button class="${c}" data-o="${i}"${done?" disabled":""}>-${o}</button>`}).join("")}</div>`}}
   else{ok=done&&opts[ans]===a;
     body=t==="zh"?`<p class="qlab">這個字是什麼意思？</p><h2 class="word">${wname(a)}${spk(spoken(a))}</h2>`
-      :`<p class="qlab">哪個字放進空格？${a.t==="a"?"（形容詞要自己加上正確詞尾）":a.t==="n"?"（注意單複數）":""}</p>${exs({ex:[a.ex[0]]},!done)}`;
+      :`<p class="qlab">哪個字放進空格？${a.t==="n"?"（注意單複數）":""}</p>${exs({ex:[a.ex[0]]},!done)}<p class="qzh">${esc(a.st)}</p>`;
     ob=`<div class="opts">${opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
       return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${t==="zh"?esc(o.zh):esc(o.w)}</button>`}).join("")}</div>`}
   const fb=done?`<div class="fb"><strong>${ok?"答對了！":"再記一次："}</strong><span class="ref">${artH(a)}<b>${esc(a.w)}</b>${a.t==="n"&&a.g!=="pl"?`（Pl. ${a.pl?"die "+esc(a.pl):"—"}）`:""}　${esc(a.zh)}</span><span class="ref">${sent(a.ex[0],false)}</span></div>`:"";
@@ -415,7 +431,10 @@ function flip(){S.flipped=!S.flipped;S.anim=true;render()}
 function openCard(k){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();S.q=[k,...S.q.filter(x=>x!==k)];S.mode="cards";S.flipped=false;S.anim=true;S.armed=false;persist();render();window.scrollTo(0,0)}
 function skip(){const e=cur();if(!e)return;S.q.shift();S.q.push(id(e));S.flipped=false;S.anim=true;render()}
 function grade(ok){const e=cur();setBox(e,ok?(B(e)===0?2:B(e)+1):1);S.q.shift();S.q.splice(ok?S.q.length:Math.min(3,S.q.length),0,id(e));S.flipped=false;S.anim=true;render()}
-function answer(i){const z=S.quiz;if(!z||z.t==="sp"||z.ans>=0)return;z.ans=i;const ok=z.t==="art"?z.opts[i]===z.a.g:z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
+function answer(i){const z=S.quiz;if(!z||z.t==="sp"||z.ans>=0)return;
+  if(z.two){if(z.step===1){if(i>=z.opts.length)return;z.p1=i;z.ok1=z.opts[i]===z.a;z.step=2;render();return}
+    if(i>=ENDS.length)return;z.p2=i;z.ans=i;const ok=z.ok1&&ENDS[i]===endOf(z.a);S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render();return}
+  if(i>=z.opts.length)return;z.ans=i;const ok=z.t==="art"?z.opts[i]===z.a.g:z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
 function scope(){S.q=[];S.quiz=null;S.score={r:0,n:0};S.armed=false;persist();render()}
 
 $("#lesson").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.dataset.l===S.lesson)return;S.lesson=b.dataset.l;scope()});
@@ -439,7 +458,7 @@ document.addEventListener("keydown",ev=>{if(ev.target.id==="spIn"&&ev.key==="Ent
   if(ev.target.closest&&ev.target.closest("input,textarea"))return;
   if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.go){ev.preventDefault();openCard(ev.target.dataset.go);return}
   if(S.mode==="cards"){if((ev.key===" "||ev.key==="Enter")&&!S.flipped){ev.preventDefault();flip()}else if(S.flipped&&ev.key==="ArrowRight")grade(true);else if(S.flipped&&ev.key==="ArrowLeft")grade(false)}
-  else if(S.mode==="quiz"){if(/^[1-4]$/.test(ev.key))answer(+ev.key-1);else if(ev.key==="Enter"&&qdone(S.quiz)){newQuiz();render()}}});
+  else if(S.mode==="quiz"){if(/^[1-5]$/.test(ev.key))answer(+ev.key-1);else if(ev.key==="Enter"&&qdone(S.quiz)){newQuiz();render()}}});
 
 let sx=null,sy=0,swiped=false;
 main.addEventListener("pointerdown",ev=>{if(S.mode!=="cards"||!ev.target.closest(".card")||ev.target.closest("button"))return;sx=ev.clientX;sy=ev.clientY});
