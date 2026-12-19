@@ -380,20 +380,22 @@ function renderQuiz(){if(S.qtype==="art"&&!hasArt())S.qtype="mix";
   const fb=done?`<div class="fb"><strong>${ok?"答對了！":"再記一次："}</strong><span class="ref">${artH(a)}<b>${esc(a.w)}</b>${a.t==="n"&&a.g!=="pl"?`（Pl. ${a.pl?"die "+esc(a.pl):"—"}）`:""}　${esc(a.zh)}</span><span class="ref">${sent(a.ex[0],false)}</span></div>`:"";
   main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div>${ob}${fb}</div></div>`;
   acts.innerHTML=done?`<button id="next">下一題</button>`:""}
-function answers(a){const base=[a.w,...(a.alt||[])];return a.t==="n"?base.map(w=>artOf(a)+" "+w):base}
-function renderSp(){const z=S.quiz,a=z.a,open=z.status==="open";
+const gapOf=a=>a.ex[0].match(/\[([^\]]+)\]/)[1];
+function answers(a){const g=gapOf(a);return[g,...(a.alt||[]).map(x=>g.replace(a.w,x))]}
+function renderSp(){const z=S.quiz,a=z.a,open=z.status==="open",g=gapOf(a);
   const head=`<div class="meta">${tags(a)}<span>拼字</span><span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
   const keys=open?`<div class="ukeys" id="ukeys">${["ä","ö","ü","ß","Ä","Ö","Ü"].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join("")}</div>`:"";
-  const fb=open?"":`<div class="fb"><strong>${z.ok?"答對了！":"正確答案："}</strong>${z.note?`<span class="ref">${esc(z.note)}</span>`:""}<span class="ref f">${artH(a)}<b>${esc(a.w)}</b>${spk(spoken(a))}</span><span class="ref">${sent(a.ex[0],false)}</span></div>`;
-  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody"><p class="qlab">寫出德文${a.t==="n"?"（名詞要加冠詞，例如 die Zelle）":a.t==="a"?"（寫原形，不加詞尾）":""}</p><p class="zh">${esc(a.zh)}</p>${exs({ex:[a.ex[0]]},true)}<input id="spIn" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${a.t==="n"?"der / die / das + 名詞":"在這裡輸入德文"}"${open?"":" readonly"}>${keys}</div>${fb}</div></div>`;
+  const base=N1(g)!==N1(a.w.replace(/-$/,""))||a.t==="n"?`<span class="ref">原形：${artH(a)}${esc(a.w)}</span>`:"";
+  const fb=open?"":`<div class="fb"><strong>${z.ok?"答對了！":"正確答案："}</strong>${z.note?`<span class="ref">${esc(z.note)}</span>`:""}<span class="ref f"><b>${esc(g)}</b>${spk(plain(a.ex[0]))}</span>${base}<span class="ref">${sent(a.ex[0],false)}</span></div>`;
+  main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody"><p class="qlab">把空格裡的字寫出來${a.t==="n"?"（注意單複數和詞尾）":a.t==="a"?"（注意詞尾）":""}</p><p class="zh">${esc(a.zh)}</p>${exs({ex:[a.ex[0]]},true)}<input id="spIn" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入德文"${open?"":" readonly"}>${keys}</div>${fb}</div></div>`;
   const inp=$("#spIn");inp.value=z.input||"";
   acts.innerHTML=open?`<button id="spCheck">檢查</button>`:`<button id="next">下一題</button>`}
 function checkSp(){const z=S.quiz;if(!z||z.t!=="sp"||z.status!=="open")return;const inp=$("#spIn");z.input=(inp?inp.value:z.input||"").trim();
-  if(!z.input){inp&&inp.focus();return}const a=z.a,all=answers(a);let ok=false;
+  if(!z.input){inp&&inp.focus();return}const a=z.a,all=answers(a),g=gapOf(a),lem=[a.w,...(a.alt||[])].map(w=>w.replace(/-$/,""));let ok=false;
   if(all.some(x=>N1(x)===N1(z.input)))ok=true;
   else if(all.some(x=>N2(x)===N2(z.input))){ok=true;z.note="拼對了！記得 ä、ö、ü、ß 要用正確拼法。"}
-  else if(a.t==="n"&&[a.w,...(a.alt||[])].some(w=>N2(w)===N2(z.input)))z.note="單字對了，但少了冠詞："+artOf(a)+"。";
-  else if(a.t==="n"&&[a.w,...(a.alt||[])].some(w=>N2(z.input).endsWith(" "+N2(w))))z.note="單字對了，但冠詞不對。";
+  else if(a.t==="n"&&all.some(x=>/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines) /.test(N2(z.input))&&N2(z.input).replace(/^\S+ /,"")===N2(x)))z.note="單字對了，但空格裡只要填名詞本身，冠詞不用寫。";
+  else if(lem.some(w=>N2(w)===N2(z.input)))z.note=a.t==="n"?"單字對了，但這句要用 "+g+"（注意單複數或變格）。":"單字對了，但這句要加上詞尾："+g+"。";
   z.status="done";z.ok=ok;S.score.n++;if(ok)S.score.r++;setBox(a,ok?B(a)+1:B(a)-1);render()}
 
 function renderList(){const p=pool();
