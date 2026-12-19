@@ -111,6 +111,7 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 .qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
 .qlab{margin:0;font-size:14px;color:var(--mute)}
 .qzh{margin:0;font:15px/1.45 "Noto Sans TC",sans-serif;color:var(--mute)}
+.step{margin:0;font-size:14px;font-weight:600}.step.ok{color:var(--ok)}.step.bad{color:var(--bad)}
 .cfn{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font:14px/1.55 "Noto Sans TC",sans-serif;color:var(--ink)}
 .fb{margin:0 14px 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
 .fb strong{font-size:17px;display:block}
@@ -414,6 +415,9 @@ const T={
  ["請（您）算出總價。","Bitte rechnen Sie den Gesamtpreis aus.",["Rechnen Sie bitte den Gesamtpreis aus.","Rechnen Sie den Gesamtpreis aus."]],
  ["我已經算好我們需要多少錢了。","Ich habe schon ausgerechnet, wie viel Geld wir brauchen.",["Ich habe bereits ausgerechnet, wie viel Geld wir brauchen.","Ich habe ausgerechnet, wie viel Geld wir brauchen."]]]}
 };
+const FORMS={"kosten1@22": ["kostet", "kosten", "kostete"], "kosten2@22": ["kostet", "kosten", "kostete"], "forschen@22": ["forschen", "forscht", "forschten"], "herstellen@22": ["stellt … her", "stelle … her", "stellst … her"], "gelingen@22": ["gelingt", "gelangen", "gelingen"], "füttern@22": ["füttert", "gefüttert", "fütterst"], "töten@22": ["tötet", "getötet", "tötest"], "sich teilen@22": ["teilt", "teile", "geteilt"], "verbinden@22": ["verbinden", "verbinde", "verbunden"], "aussehen@22": ["sehen … aus", "siehst … aus", "seht … aus"], "riechen@22": ["riechen", "rieche", "gerochen"], "retten@22": ["rettet", "gerettet", "rettest"], "sich ändern@22": ["ändern", "änderst", "geändert"], "etwas gegen etwas tun@22": ["tut", "getan", "tust"], "produzieren@22": ["produzieren", "produzierst", "produziere"], "diskutieren@22": ["diskutiert", "diskutierst", "diskutiere"], "enthalten@22": ["enthält", "enthaltet", "enthielt"], "beruhigen@22": ["beruhigt", "beruhige", "beruhigst"], "täuschen@22": ["täuscht", "getäuscht", "täuschst"], "mitarbeiten@22": ["mitarbeiten", "mitarbeitet", "arbeitet mit"], "antreten@23": ["tritt … an", "trittst … an", "tretet … an"], "verlassen@23": ["verlässt", "verlasse", "verlasst"], "führen@23": ["führen", "führe", "führst"], "passieren@23": ["passieren", "passierte", "passierst"], "retten@23": ["retten", "rettet", "rettete"], "erwarten1@23": ["erwarten", "erwarte", "erwartest"], "erwarten2@23": ["erwarten", "erwarte", "erwartest"], "sich überraschen lassen@23": ["lässt … überraschen", "lassen … überrascht", "lasst … überraschen"], "sich bestätigen@23": ["bestätigt", "bestätige", "bestätigst"], "zurückzahlen@23": ["zahlen … zurück", "zahle … zurück", "zahlst … zurück"], "leihen1@23": ["leihen", "leihst", "geliehen"], "sich leihen2@23": ["leihen", "leihst", "geliehen"], "auswandern@23": ["auswandern", "auswandert", "wandern aus"], "annehmen@23": ["nimmst … an", "nehmt … an", "nehme … an"], "sich bemühen (um)@23": ["bemühen", "bemühe", "bemühst"], "sich etwas aufbauen@23": ["bauen … auf", "baue … auf", "baust … auf"], "bauen@23": ["bauen", "baue", "baust"], "sich etwas vorstellen@23": ["vorgestellt", "vorzustellen", "vorstellt"], "beantragen@23": ["beantragen", "beantrage", "beantragst"], "ausfüllen@23": ["füllen … aus", "fülle … aus", "füllst … aus"], "erledigen@23": ["erledigen", "erledige", "erledigst"], "sich vorbereiten (auf)@23": ["bereiten … vor", "bereite … vor", "bereitest … vor"], "sich freuen (auf)@23": ["freuen", "freue", "freust"], "klappen@23": ["klappen", "klappe", "klappst"], "sich verlieben (in)@23": ["verlieben", "verliebte", "verliebst"], "zurückkehren@23": ["kehrt … zurück", "kehre … zurück", "kehrst … zurück"], "begrüßen@24": ["begrüßen", "begrüße", "begrüßtest"], "halten1@24": ["halten", "hältst", "haltet"], "auffallen@24": ["fallen … auf", "fällst … auf", "fallt … auf"], "beobachten@24": ["beobachten", "beobachte", "beobachtest"], "ansprechen@24": ["sprechen … an", "sprichst … an", "sprecht … an"], "beenden@24": ["beenden", "beendete", "beendest"], "amüsieren@24": ["amüsieren", "amüsiere", "amüsierst"], "ablehnen@24": ["lehnen … ab", "lehne … ab", "lehnst … ab"], "akzeptieren@24": ["akzeptieren", "akzeptiere", "akzeptierst"], "unterstützen@24": ["unterstützen", "unterstütze", "unterstützend"], "sich anpassen (an)@24": ["passen … an", "passe … an", "passtest … an"], "gelingen@24": ["gelingen", "gelungen", "gelinge"], "verzeihen@24": ["verzeihen", "verzeihe", "verziehen"], "sich anstrengen@24": ["strengen … an", "strenge … an", "strengst … an"], "halten2@24": ["hält", "gehalten", "hältst"], "ausrechnen@24": ["ausgerechnet", "ausrechnet", "auszurechnen"]};
+const gapForm=e=>e.ex[0].match(/\[([^\]]+)\]/g).map(x=>x.slice(1,-1)).join(" … ");
+D.forEach(e=>{const f=FORMS[e.v+(e.n||"")+"@"+e.l];if(f)e.f=[gapForm(e),...f]});
 D.forEach(e=>{const t=T[e.v+(e.n||"")+"@"+e.l];e.tr=t?[[t.z,plain(e.ex[0]),t.a||[]],...t.s.map(x=>[x[0],x[1],x[2]||[]])]:[]});
 /* progress reset: old keys kept untouched — localStorage "verben-kartei-v1", db doc "data/users/<uid>/kartei" */
 const LS="verben-kartei-k7q2mz",OLD_LS=["verben-kartei-v1"];
@@ -473,11 +477,21 @@ function newQuiz(){const p=pool();const ranked=shuffle(p).sort((a,b)=>B(a)-B(b))
     S.lastTr=Object.assign(S.lastTr||{},{[id(a)]:si});S.quiz={a,t,si,input:"",status:"open",hint:false,qt};return}
   const used=new Set([key(a)]),zs=new Set([a.zh]),ds=[];
   for(const e of shuffle(p)){if(used.has(key(e))||zs.has(e.zh))continue;used.add(key(e));zs.add(e.zh);ds.push(e);if(ds.length===3)break}
-  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt}}
+  S.quiz={a,t,opts:shuffle([a,...ds]),ans:-1,qt,two:t==="gap"&&!!a.f,step:1,p1:-1,p2:-1,fopts:a.f?shuffle(a.f):[]}}
 function qtypes(){return`<div class="qtypes" role="group" aria-label="題型">${QT.map(([k,l])=>`<button data-qt="${k}" aria-pressed="${(S.qtype||"mix")===k}">${l}</button>`).join("")}</div>`}
 function renderQuiz(){if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==(S.qtype||"mix"))newQuiz();if(S.quiz.t==="tr")return renderTr();
-  const{a,t,opts,ans}=S.quiz;const done=ans>=0;
+  const{a,t,opts,ans}=S.quiz;const z=S.quiz,done=z.two?z.p2>=0:ans>=0;
   const head=`<div class="meta">${lessonTag(a)}<span>答對 ${S.score.r} / ${S.score.n}</span></div>`;
+  if(z.two){const right=a.f[0];let body,ob;
+    if(z.step===1){body=`<p class="qlab">第 1 步：選出適合的動詞</p>${exs({ex:[a.ex[0]]},true)}${a.tr.length?`<p class="qzh">${esc(a.tr[0][0])}</p>`:""}`;
+      ob=opts.map((o,i)=>`<button data-o="${i}">${esc(o.v.replace(/\s*\(.*?\)/g,""))}</button>`).join("")}
+    else{const s1=z.ok1?`<p class="step ok">第 1 步 ✓ ${esc(a.v)}</p>`:`<p class="step bad">第 1 步 ✗ 你選了 ${esc(opts[z.p1].v.replace(/\s*\(.*?\)/g,""))}，正確是 ${esc(a.v)}</p>`;
+      body=`${s1}<p class="qlab">第 2 步：選出正確的形式（人稱、單複數、時態）</p>${exs({ex:[a.ex[0]]},!done)}${a.tr.length?`<p class="qzh">${esc(a.tr[0][0])}</p>`:""}`;
+      ob=z.fopts.map((o,i)=>{let c="";if(done){if(o===right)c="right";else if(i===z.p2)c="wrong"}return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${esc(o)}</button>`}).join("")}
+    const ok=done&&z.ok1&&z.fopts[z.p2]===right;
+    const fb=done?`<p class="fb"><strong>${ok?"答對了！":"再記一次："}</strong> ${esc(a.v)}${a.n?" ("+a.n+")":""}　${esc(a.zh)}<br>${sent(a.ex[0],false)}${a.cf?opts.filter(o=>a.cf[key(o)]).map(o=>`<br><span class="cfn">${esc(a.cf[key(o)])}</span>`).join(""):""}</p>`:"";
+    main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div><div class="opts">${ob}</div>${fb}</div></div>`;
+    acts.innerHTML=done?`<button id="next">下一題</button>`:"";return}
   const body=t==="zh"?`<p class="qlab">這個動詞是什麼意思？</p><h2 class="verb">${vname(a)}${spk(a.v.replace(/[()]/g,""))}</h2>`
     :`<p class="qlab">哪個動詞放進空格？（注意變位與可分動詞）</p>${exs({ex:[a.ex[0]]},!done)}${a.tr.length?`<p class="qzh">${esc(a.tr[0][0])}</p>`:""}`;
   const ob=opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
@@ -523,7 +537,10 @@ function flip(){S.flipped=!S.flipped;S.anim=true;render()}
 function openCard(k){if(!S.q.length||!pool().some(e=>id(e)===S.q[0]))buildQueue();S.q=[k,...S.q.filter(x=>x!==k)];S.mode="cards";S.flipped=false;S.anim=true;S.armed=false;persist();render();window.scrollTo(0,0)}
 function skip(){const e=cur();if(!e)return;S.q.shift();S.q.push(id(e));S.flipped=false;S.anim=true;render()}
 function grade(ok){const e=cur();setBox(e,ok?(B(e)===0?2:B(e)+1):1);S.q.shift();S.q.splice(ok?S.q.length:Math.min(3,S.q.length),0,id(e));S.flipped=false;S.anim=true;render()}
-function answer(i){const z=S.quiz;if(!z||z.ans>=0)return;z.ans=i;const ok=z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
+function answer(i){const z=S.quiz;if(!z||z.ans>=0)return;
+  if(z.two){if(z.step===1){if(i>=z.opts.length)return;z.p1=i;z.ok1=z.opts[i]===z.a;z.step=2;render();return}
+    if(i>=z.fopts.length)return;z.p2=i;z.ans=i;const ok=z.ok1&&z.fopts[i]===z.a.f[0];S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render();return}
+  if(i>=z.opts.length)return;z.ans=i;const ok=z.opts[i]===z.a;S.score.n++;if(ok)S.score.r++;setBox(z.a,ok?B(z.a)+1:B(z.a)-1);render()}
 
 $("#lesson").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.dataset.l===S.lesson)return;S.lesson=b.dataset.l;S.q=[];S.quiz=null;S.score={r:0,n:0};S.armed=false;persist();render()});
 $("#tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.mode=b.dataset.m;S.armed=false;persist();render();main.scrollTop=0});
