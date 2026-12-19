@@ -111,6 +111,7 @@ main{flex:1;padding:0 16px 8px;display:flex;flex-direction:column}
 .qbody{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
 .qlab{margin:0;font-size:14px;color:var(--mute)}
 .qzh{margin:0;font:15px/1.45 "Noto Sans TC",sans-serif;color:var(--mute)}
+.cfn{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font:14px/1.55 "Noto Sans TC",sans-serif;color:var(--ink)}
 .fb{margin:0 14px 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
 .fb strong{font-size:17px;display:block}
 .fb .ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
@@ -156,7 +157,7 @@ const D=[
 {l:22,v:"kosten",n:1,zh:"品嚐；試吃",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Die Expertin hat den Hamburger [gekostet]."]},
 {l:22,v:"kosten",n:2,zh:"價值；花費（多少錢）",val:["Subjekt: etwas","Akk-Objekt: Preis/Betrag"],ex:["Der Hamburger hat 250 000 Euro [gekostet]."]},
 {l:22,v:"forschen",zh:"研究",val:["Subjekt: jemand","Präp-Objekt: an etwas (Dat)"],ex:["Die Wissenschaftler haben lange an Kunstfleisch [geforscht]."]},
-{l:22,v:"herstellen",zh:"製造；生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Die Wissenschaftler [stellen] künstliches Fleisch [her]."]},
+{l:22,v:"herstellen",zh:"製造；生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Die Wissenschaftler [stellen] künstliches Fleisch [her]."],cf:{produzieren:"為什麼不用 produzieren？produzieren 著重大量「產出」，常用來說工廠、農業或一個國家的產量。這句說的是科學家在實驗室用細胞「做出」人造肉這個新產品，重點在製造的過程，所以用 herstellen。換成 produzieren 文法上不算錯，但不是最自然的說法。"}},
 {l:22,v:"gelingen",p:1,zh:"（某事）成功",val:["Subjekt: etwas","Dat-Objekt: jemandem"],ex:["Den Wissenschaftlern ist das Experiment [gelungen]."]},
 {l:22,v:"füttern",zh:"餵食；餵養",val:["Subjekt: jemand","Akk-Objekt: jemanden/etwas"],ex:["Im Labor muss man keine Kühe [füttern]."]},
 {l:22,v:"töten",zh:"殺死；宰殺",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Für Kunstfleisch muss man kein Tier [töten]."]},
@@ -167,7 +168,7 @@ const D=[
 {l:22,v:"retten",zh:"拯救",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden/etwas"],ex:["Kunstfleisch kann die Welt [retten]."]},
 {l:22,v:"sich ändern",zh:"改變；變化",val:["Subjekt: etwas","Akk-Objekt: sich"],ex:["Das Klima [ändert] sich."]},
 {l:22,v:"etwas gegen etwas tun",zh:"採取行動對付…",val:["Subjekt: jemand","Akk-Objekt: etwas","Präp-Objekt: gegen etwas (Akk)"],ex:["Wir müssen etwas gegen den Klimawandel [tun]."],o:"auch: etwas dagegen tun"},
-{l:22,v:"produzieren",zh:"生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Man [produziert] weltweit zu viel Fleisch."]},
+{l:22,v:"produzieren",zh:"生產",val:["Subjekt: jemand/etwas","Akk-Objekt: etwas"],ex:["Man [produziert] weltweit zu viel Fleisch."],cf:{herstellen:"為什麼不用 herstellen？herstellen 是用材料或技術「製造」出一個產品，課文就用它來說在實驗室做出人造肉（künstliches Fleisch herstellen）。produzieren 著重「產出」的數量，常用來說農業、工廠或一個國家、全世界的產量，例如 Fleisch / Milch / Autos produzieren。這句說的是全世界生產的肉太多，所以用 produzieren。換成 herstellen 文法上不算錯，但不是最自然的說法。"}},
 {l:22,v:"diskutieren",zh:"討論",val:["Subjekt: jemand","Akk-Objekt: etwas"],ex:["Viele Länder [diskutieren] das Thema „Kunstkäse“."]},
 {l:22,v:"enthalten",zh:"含有；包含",val:["Subjekt: etwas","Akk-Objekt: etwas"],ex:["Fertigpizzen [enthalten] oft Kunstkäse."]},
 {l:22,v:"beruhigen",zh:"安撫；使安心",val:["Subjekt: jemand/etwas","Akk-Objekt: jemanden"],ex:["Die Wissenschaftler [beruhigen] die Konsumenten."]},
@@ -481,7 +482,7 @@ function renderQuiz(){if(!S.quiz||!pool().includes(S.quiz.a)||S.quiz.qt!==(S.qty
     :`<p class="qlab">哪個動詞放進空格？（注意變位與可分動詞）</p>${exs({ex:[a.ex[0]]},!done)}${a.tr.length?`<p class="qzh">${esc(a.tr[0][0])}</p>`:""}`;
   const ob=opts.map((o,i)=>{let c=t==="zh"?"zhopt":"";if(done){if(o===a)c+=" right";else if(i===ans)c+=" wrong"}
     return`<button class="${c}" data-o="${i}"${done?" disabled":""}>${t==="zh"?esc(o.zh):esc(o.v.replace(/\s*\(.*?\)/g,""))}</button>`}).join("");
-  const fb=done?`<p class="fb"><strong>${opts[ans]===a?"答對了！":"再記一次："}</strong> ${esc(a.v)}${a.n?" ("+a.n+")":""}　${esc(a.zh)}<br>${sent(a.ex[0],false)}</p>`:"";
+  const fb=done?`<p class="fb"><strong>${opts[ans]===a?"答對了！":"再記一次："}</strong> ${esc(a.v)}${a.n?" ("+a.n+")":""}　${esc(a.zh)}<br>${sent(a.ex[0],false)}${a.cf&&t!=="zh"?opts.filter(o=>a.cf[key(o)]).map(o=>`<br><span class="cfn">${esc(a.cf[key(o)])}</span>`).join(""):""}</p>`:"";
   main.innerHTML=`${qtypes()}<div class="deck"><div class="card">${head}<div class="qbody">${body}</div><div class="opts">${ob}</div>${fb}</div></div>`;
   acts.innerHTML=done?`<button id="next">下一題</button>`:""}
 function renderTr(){const z=S.quiz,a=z.a,[zh,de,alts]=a.tr[z.si],st=z.status,open=st==="open";
