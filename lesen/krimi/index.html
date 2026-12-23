@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein Krimi</title>
+<meta name="theme-color" content="#ffc917">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mein Krimi">
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc917,#241526);--ink:light-dark(#1d1320,#fbeedd);--sheet:light-dark(#fff,#352238);--soft:light-dark(#fff3c4,#463049);--line:light-dark(#d9b64a,#6b4f6e);--red:light-dark(#b80f2c,#ff8a9b);--btn:light-dark(#1d1320,#ffc917);--btnt:light-dark(#fff,#241526);--ok:light-dark(#0b6b3a,#7fe0a8);--okb:light-dark(#dcf5e6,#1d4a33);--warn:light-dark(#7a4300,#ffd08a);--warnb:light-dark(#ffe6bf,#5a3b14);--badb:light-dark(#ffdfe3,#5e1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rokkitt,Rockwell,"PingFang TC","Microsoft JhengHei",serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+main,header{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:2px solid var(--btn);background:none;padding:6px 16px;font-weight:600}
+button.go{background:var(--btn);color:var(--btnt)}button:disabled{opacity:.45;cursor:default}
+button.link{border:0;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea{width:100%;border:2px solid var(--ink);border-radius:6px;background:var(--sheet);padding:10px 12px}
+p{margin:0}.zh{opacity:.85;font-size:16px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}header b{font:800 24px Rokkitt,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Start */
+.intro{display:grid;gap:14px;padding-block:10px 22px}.intro h1{font-size:clamp(34px,6vw,52px)}.intro p{max-width:44em}
+label{font-weight:600;font-size:15px}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:36px}
+.cover{padding:0;border:0;border-radius:4px 8px 8px 4px;overflow:hidden;text-align:start;background:var(--sheet);box-shadow:5px 6px 0 #0003;display:flex;flex-direction:column;transition:transform .15s}
+.cover:hover{transform:translateY(-5px)}.cover svg{width:100%;display:block}.cover span{padding:12px 16px 16px;display:block;font-weight:400}.cover h2{font-size:27px;margin-bottom:4px}
+@media(max-width:640px){.covers{grid-template-columns:1fr}.cover{flex-direction:row}.cover svg{width:38%;flex:none;object-fit:cover}.cover span{align-self:center}}
+form.sheet{display:grid;gap:8px;max-width:440px}form.sheet>*+*{margin-top:0}.err{color:var(--red);font-weight:600;min-height:1.6em}
+.prog{max-width:44em}.prog .n b{font:800 34px/1 Rokkitt,serif;color:var(--red)}.meter{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+.opts small{display:block;font-weight:400;font-size:15px;opacity:.85}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.grid span{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:4px 8px;display:flex;justify-content:space-between}.grid .y{background:var(--okb);color:var(--ok)}
+footer{max-width:1160px;margin:auto;padding:0 max(16px,3vw) 24px;font-size:15px}
+/* Spiel */
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;padding-block:4px 40px;align-items:start}
+.sheet{background:var(--sheet);border-radius:8px;padding:clamp(16px,2.6vw,28px)}.sheet>*+*{margin-top:14px}
+.story{font-size:18px}.story h2{font-size:32px}.story p+p,.story div+p{margin-top:12px}.story mark{background:var(--soft);color:inherit;padding:2px 4px;border-radius:3px;font-weight:600}
+.bar{display:flex;gap:5px}.bar i{flex:1;height:9px;border-radius:5px;background:var(--soft);border:1px solid var(--line)}.bar i.d{background:var(--red);border-color:var(--red)}
+.opts{display:grid;gap:10px}.opts button{text-align:start;border-color:var(--line);background:var(--soft);font-size:18px;padding:12px 16px}.opts button:hover{border-color:var(--ink)}
+.task{font-size:22px;font-weight:700;line-height:1.45}
+textarea{font-size:20px;min-height:92px;resize:vertical}.uml button{min-width:44px;padding:4px}.uml button.go{padding:4px 22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:19px}.chips span{padding:2px 9px;border-radius:5px;background:var(--okb);color:var(--ok)}.chips .form,.chips .order{background:var(--warnb);color:var(--warn);border-bottom:3px solid}.chips .extra{background:var(--badb);color:var(--red);text-decoration:line-through}
+.say{background:var(--soft);border-radius:8px;padding:14px 16px}.say b{color:var(--red)}
+.box{border:2px dashed var(--line);border-radius:8px;padding:12px 16px}.box dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:8px 0 0}.sub{display:block;margin-top:12px}.box dt{font-weight:600}.box dd{margin:0}
+.nxt{width:100%;min-height:58px;font-size:22px;background:var(--red);border-color:var(--red)}#new{scroll-margin-top:14px}#work{scroll-margin-top:10px}
+.sk{font:600 20px/1.9 ui-monospace,Consolas,monospace;letter-spacing:1px;overflow-wrap:anywhere}.big{font-size:23px;font-weight:700;line-height:1.4}
+@media(min-width:761px){#work{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
+@media(max-width:760px){.play{grid-template-columns:1fr}}
+/* Bericht */
+table{border-collapse:collapse;width:100%}td,th{padding:9px 8px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+.end{display:grid;gap:20px;padding-block:4px 40px}.score{font:800 56px/1 Rokkitt,serif;color:var(--red)}details{border-bottom:1px solid var(--line);padding:9px 0}summary{cursor:pointer}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) "：";font-weight:600}}
+</style></head><body>
+<header><b lang="de">Mein Krimi</b><div class="row"><button class="link" id="home">首頁</button><button class="link" id="rep">學習報告</button></div></header>
+<main id="app" tabindex="-1" style="outline:0"></main>
+<footer id="net" role="status"></footer>
+<script>
+{
+// Option: [Chinesisch, "Satz|Variante|…", Verb, Bedeutung, "Baustein=Bedeutung;…", {Wort: Tipp}, Ende, Ende-zh, [[Wort, zh, Lektion, Wortart], …], [[vorab gegebenes Wort, zh], …], {auch richtiger Satz: Hinweis}]
+const STORIES=[
+{id:"handy",t:"23.07 Uhr",sub:"一支會預言的二手手機",
+ open:["Auf dem Flohmarkt kaufe ich ein altes Handy für zehn Euro. Um 23.07 Uhr kommt eine Nachricht von einer unbekannten Nummer: „Nimm morgen nicht den Aufzug!“ Am nächsten Morgen nehme ich lieber die Treppe. Da höre ich einen lauten Knall. Der Aufzug ist in den Keller gefallen!", "我在跳蚤市場用十歐元買了一支舊手機。23:07，一個陌生號碼傳來訊息：「明天不要搭電梯！」隔天早上，我還是走了樓梯。這時我聽到一聲巨響。電梯墜落到地下室了！"],
+ steps:[
+ {o:[
+  ["我從來不信任技術設備。", "Ich verlasse mich niemals auf technische Geräte.|Auf technische Geräte verlasse ich mich niemals.|Ich verlasse mich nie auf technische Geräte.", "L20 sich verlassen auf + Akk.", "信任、依靠", "sich verlassen auf + Akk.=信任", {"verlasse": "「信任、依靠」用 sich verlassen，主詞是 ich，動詞字尾要變。", "mich": "sich verlassen 是反身動詞，sich 要跟著主詞 ich 變。", "auf": "sich verlassen 搭配固定的介系詞，不是 an，也不是 in。", "niemals": "「從來不」是 L20 的副詞。", "technische": "「技術的」是 L20 的形容詞。複數、沒有冠詞、Akkusativ：字尾是 -e。", "Geräte": "「設備」是 L20 的名詞。這裡用複數。"}, null, null, [["niemals", "從來不", "L20", "副詞"], ["technisch", "技術的", "L20", "形容詞"], ["das Gerät", "設備", "L20", "名詞"]]],
+  ["我需要幾個小時，才能從這場不幸中恢復過來。", "Ich brauche ein paar Stunden, um mich von dem Unglück zu erholen.|Ich brauche ein paar Stunden, um mich vom Unglück zu erholen.|Ich brauche einige Stunden, um mich von dem Unglück zu erholen.|Um mich von dem Unglück zu erholen, brauche ich ein paar Stunden.", "L21 sich erholen von + Dat.", "恢復、休養", "sich erholen von + Dat.=從……恢復;brauchen=需要;die Stunde, -n=小時;um … zu + Inf.=為了、才能", {"mich": "反身代名詞要跟主詞 ich 一致。", "von": "sich erholen 搭配固定的介系詞。", "dem": "von 接 Dativ，Unglück 是中性。", "erholen": "um … zu 的不定式放在句子最後。", "Stunden": "「幾個小時」用複數。", "einige": "「幾個、一些」是 L22 的形容詞。", "Unglück": "「不幸」是 L23 的名詞。", "brauche": "「需要」多少時間，用 brauchen，主詞是 ich。", "paar": "「幾個」：ein paar，兩個詞，paar 小寫。", "um": "「才能……」表示目的：um … zu + 不定式。", "zu": "um … zu + 不定式：zu 放在不定式前面。"}, null, null, [["ein paar", "幾個、一些", "L21", "固定說法"], ["das Unglück", "不幸", "L23", "名詞"]]],
+  ["我主要專注在這則不尋常的訊息上。", "Ich konzentriere mich vor allem auf die ungewöhnliche Nachricht.|Ich konzentriere mich vor allem auf diese ungewöhnliche Nachricht.|Vor allem konzentriere ich mich auf die ungewöhnliche Nachricht.", "L20 sich konzentrieren auf + Akk.", "專注於", "sich konzentrieren auf + Akk.=專注於;die Nachricht=訊息", {"konzentriere": "「專注」用 sich konzentrieren，主詞是 ich。", "mich": "反身代名詞要跟主詞 ich 一致。", "auf": "sich konzentrieren 搭配固定的介系詞。", "die": "auf 在這裡接 Akkusativ，Nachricht 是陰性。", "vor": "「特別、尤其」是 L20 的固定說法，兩個詞：… allem。", "allem": "「特別、尤其」是 L20 的固定說法。", "ungewöhnliche": "「不尋常的」是 L24 的形容詞。die 後面、陰性、Akkusativ：字尾是 -e。"}, null, null, [["vor allem", "特別、尤其", "L20", "固定說法"], ["ungewöhnlich", "不尋常的", "L24", "形容詞"]]],
+  ["我的朋友 Emil 對老舊的電子設備感興趣。", "Mein Freund Emil interessiert sich für alte elektronische Geräte.|Für alte elektronische Geräte interessiert sich mein Freund Emil.", "L19 sich interessieren für + Akk.", "對……感興趣", "sich interessieren für + Akk.=對……感興趣;mein Freund=我的朋友;alt=舊的", {"interessiert": "「感興趣」用 sich interessieren，主詞是 Emil（第三人稱單數）。", "sich": "第三人稱的反身代名詞。", "für": "sich interessieren 搭配固定的介系詞。", "alte": "複數、沒有冠詞、Akkusativ：形容詞字尾是什麼？", "elektronische": "「電子的」是 L19 的形容詞。複數、沒有冠詞、Akkusativ：字尾是 -e。", "Geräte": "「設備」是 L19 的名詞。這裡用複數。"}, null, null, [["elektronisch", "電子的", "L19", "形容詞"], ["das Gerät", "設備", "L19", "名詞"]]]]},
+ {s:["Auf der Straße zeige ich meinem Freund Emil das Handy. Er studiert Informatik. Da vibriert es wieder: „Gut gemacht. Und jetzt dreh dich nicht um!“", "在街上，我把手機拿給朋友 Emil 看，他是讀資訊的。這時手機又震動了：「做得好。現在，不要回頭！」"],o:[
+  ["一個身材修長、有深色眼睛的男人引起我的注意。", "Mir fällt ein schlanker Mann mit dunklen Augen auf.|Ein schlanker Mann mit dunklen Augen fällt mir auf.", "L24 jemandem auffallen", "引起某人注意", "jemandem auffallen (fällt … auf)=引起某人注意;der Mann=男人", {"Mir": "auffallen 的主詞是「被注意到的人」，「我」要用 Dativ。", "mir": "auffallen 的主詞是「被注意到的人」，「我」要用 Dativ。", "fällt": "auffallen 是可分動詞，第三人稱單數母音會變：a → ä。", "auf": "可分動詞的前綴放在句子最後。", "mit": "「有……眼睛的」：用哪個介系詞連接？", "schlanker": "「身材修長的」是 L24 的形容詞。ein 後面、陽性、Nominativ：字尾是 -er。", "dunklen": "「深色的」是 L24 的形容詞。加字尾時 -e- 會消失：dunkl-；mit 後面的複數用 -en。", "Augen": "「眼睛」是 L24 的名詞。mit 接 Dativ，用複數。"}, null, null, [["schlank", "身材修長的", "L24", "形容詞"], ["dunkel", "深色的", "L24", "形容詞"], ["das Auge", "眼睛", "L24", "名詞"]]],
+  ["這個把戲讓 Emil 覺得特別好笑。", "Dieser Trick amüsiert Emil besonders.|Der Trick amüsiert Emil besonders.", "L24 jemanden amüsieren", "使某人覺得好笑", "jemanden amüsieren=使某人覺得好笑", {"amüsiert": "「使某人覺得好笑」是 amüsieren，主詞是「訊息」（第三人稱單數）。", "Dieser": "主詞是「這個把戲」，不是 Emil；Trick 是陽性。", "Trick": "「把戲」是 L20 的名詞。它是主詞。", "besonders": "「特別」是 L24 的副詞。"}, null, null, [["der Trick", "把戲", "L20", "名詞"], ["besonders", "特別", "L24", "副詞"]]],
+  ["一個優雅的女人突然向我搭話。", "Eine elegante Frau spricht mich plötzlich an.|Plötzlich spricht mich eine elegante Frau an.|Plötzlich spricht eine elegante Frau mich an.", "L24 jemanden ansprechen", "向某人搭話", "jemanden ansprechen (spricht … an)=向某人搭話;die Frau=女人", {"spricht": "ansprechen 是可分動詞，第三人稱單數母音會變：e → i。", "mich": "ansprechen 接 Akkusativ 受詞。", "an": "可分動詞的前綴放在句子最後。", "elegante": "「優雅的」是 L21 的形容詞。eine 後面、陰性、Nominativ：字尾是 -e。", "plötzlich": "「突然」是 L24 的副詞。", "Plötzlich": "「突然」是 L24 的副詞。"}, null, null, [["elegant", "優雅的", "L21", "形容詞"], ["plötzlich", "突然", "L24", "副詞"]]],
+  ["我們必須採取行動，對付這個危險的情況。", "Wir müssen etwas gegen die gefährliche Situation tun.|Wir müssen etwas gegen diese gefährliche Situation tun.|Gegen diese gefährliche Situation müssen wir etwas tun.|Gegen die gefährliche Situation müssen wir etwas tun.", "L22 etwas gegen + Akk. tun", "採取行動對付", "etwas gegen + Akk. tun=採取行動對付;müssen=必須", {"müssen": "「必須」用情態動詞，主詞是 wir。", "etwas": "「做點什麼」：etwas … tun。", "gegen": "「對付、反對」用哪個介系詞？", "diese": "gegen 接 Akkusativ，Angst 是陰性。", "tun": "「做」不用 machen；有情態動詞時，不定式放句尾。", "die": "gegen 接 Akkusativ，Situation 是陰性。", "Gegen": "「對付、反對」是 L24 的介系詞。", "gefährliche": "「危險的」是 L23 的形容詞。陰性、Akkusativ：字尾是 -e。", "Situation": "「情況」是 L23 的名詞。"}, null, null, [["gegen", "對付、反對", "L24", "介系詞"], ["gefährlich", "危險的", "L23", "形容詞"], ["die Situation", "情況", "L23", "名詞"]]]]},
+ {s:["Wir laufen schnell nach Hause und schließen die Tür ab. Emil findet im Handy den Namen der alten Besitzerin: Julia. Sie hat früher in meinem Zimmer gewohnt. Und seit März ist sie verschwunden!", "我們趕快跑回家，把門鎖上。Emil 在手機裡找到前主人的名字：Julia。她以前就住在我的房間。而且從三月起就失蹤了！"],o:[
+  ["這件事我幾乎無法想像。", "Das kann ich mir kaum vorstellen.|Ich kann mir das kaum vorstellen.", "L23 sich (Dat.) etwas vorstellen", "想像", "sich (Dat.) etwas vorstellen=想像某事;können=能夠;das=這件事", {"kann": "「沒辦法」用情態動詞 können。", "mir": "這裡的反身代名詞是 Dativ，因為 Akkusativ 是「想像的內容」。", "das": "「這件事」是 vorstellen 的 Akkusativ 受詞。", "Das": "「這件事」是 vorstellen 的 Akkusativ 受詞。", "vorstellen": "有情態動詞時，可分動詞不拆開，放句尾。", "kaum": "「幾乎不」是 L21 的副詞。不需要再加 nicht。"}, null, null, [["kaum", "幾乎不", "L21", "副詞"]]],
+  ["Emil 深入研究這台舊設備。", "Emil beschäftigt sich intensiv mit dem alten Gerät.|Emil beschäftigt sich mit dem alten Gerät intensiv.", "L19 sich beschäftigen mit + Dat.", "從事、鑽研", "sich beschäftigen mit + Dat.=鑽研;alt=舊的", {"beschäftigt": "「鑽研」用 sich beschäftigen，主詞是 Emil。", "sich": "beschäftigen 在這裡是反身動詞。", "mit": "sich beschäftigen 搭配固定的介系詞。", "dem": "mit 接 Dativ，Gerät 是中性。", "alten": "dem 後面、Dativ：形容詞字尾是 -en。", "intensiv": "「深入地」是 L19 的副詞。當副詞用，不加字尾。", "Gerät": "「設備」是 L19 的名詞。"}, null, null, [["intensiv", "深入地", "L19", "副詞"], ["das Gerät", "設備", "L19", "名詞"]]],
+  ["Emil 和我分享他昂貴的巧克力。", "Emil teilt seine teure Schokolade mit mir.|Emil teilt mit mir seine teure Schokolade.", "L21 etwas mit jemandem teilen", "和某人分享", "etwas teilen mit + Dat.=和某人分享;die Schokolade=巧克力", {"teilt": "「分享」是 teilen，主詞是 Emil。", "seine": "「他的」：Schokolade 是陰性、Akkusativ。", "mit": "「和某人」分享，用哪個介系詞？", "mir": "mit 接 Dativ；ich 的 Dativ 是？", "teure": "「昂貴的」是 L22 的形容詞。加字尾時 -e- 會消失：teur-；seine 後面字尾是 -e。"}, null, null, [["teuer", "昂貴的", "L22", "形容詞"]]],
+  ["Emil 一直在動手做一個複雜的警報器。", "Emil bastelt dauernd an einer komplizierten Alarmanlage.|Dauernd bastelt Emil an einer komplizierten Alarmanlage.", "L19 basteln an + Dat.", "動手做", "basteln an + Dat.=動手做", {"bastelt": "「動手做」是 basteln，主詞是 Emil。", "an": "basteln 搭配固定的介系詞。", "einer": "這裡的 an 接 Dativ，Alarmanlage 是陰性。", "dauernd": "「不停地」是 L19 的副詞。", "Dauernd": "「不停地」是 L19 的副詞。", "komplizierten": "「複雜的」是 L20 的形容詞。einer 後面、Dativ：字尾是 -en。"}, null, null, [["dauernd", "不停地", "L19", "副詞"], ["kompliziert", "複雜的", "L20", "形容詞"]], [["die Alarmanlage", "警報器"]]]]},
+ {s:["Unter meinem Bett finden wir einen alten Schlüssel: Keller 13. Aber unser Haus hat nur zwölf Keller! Hinter einem Regal im Keller entdecken wir eine Tür. Der Schlüssel passt. An der Wand hängen Fotos von allen Nachbarn. Auf dem letzten Foto bin ich.", "我們在我的床底下找到一把舊鑰匙：13 號地下室。可是我們這棟樓只有十二間地下室！在地下室的架子後面，我們發現了一扇門。鑰匙剛好合。牆上掛著所有鄰居的照片。最後一張照片，是我。"],o:[
+  ["空氣聞起來像生肉。", "Die Luft riecht wie rohes Fleisch.", "L22 riechen wie …", "聞起來像", "riechen wie …=聞起來像;die Luft=空氣", {"rohem": "nach 接 Dativ。Fleisch 是中性，這裡沒有冠詞，所以形容詞要帶 dem 的字尾。", "Luft": "「空氣」是陰性名詞：die …", "riecht": "「聞起來」是 riechen，主詞是 die Luft。", "wie": "「像……一樣」用哪個詞？", "rohes": "「生的」是 L22 的形容詞。沒有冠詞，中性：形容詞要帶 das 的字尾。", "Fleisch": "「肉」是 L22 的名詞。這裡不加冠詞。"}, null, null, [["roh", "生的", "L22", "形容詞"], ["das Fleisch", "肉", "L22", "名詞"]], null, {"Die Luft riecht nach rohem Fleisch.": "也對！意思是「空氣裡有生肉味」。動詞表的說法是 riechen wie：Die Luft riecht wie rohes Fleisch."}],
+  ["我們必須為困難的情況做好準備。", "Wir müssen uns auf eine schwierige Situation vorbereiten.|Auf eine schwierige Situation müssen wir uns vorbereiten.", "L23 sich vorbereiten auf + Akk.", "為……做準備", "sich vorbereiten auf + Akk.=為……做準備;müssen=必須", {"müssen": "「必須」用情態動詞。", "uns": "反身代名詞要跟主詞 wir 一致。", "auf": "sich vorbereiten 搭配固定的介系詞。", "vorbereiten": "有情態動詞時，不定式放句尾，而且不拆開。", "eine": "auf 在這裡接 Akkusativ，Situation 是陰性。", "schwierige": "「困難的」是 L23 的形容詞。eine 後面、陰性、Akkusativ：字尾是 -e。", "Situation": "「情況」是 L23 的名詞。"}, null, null, [["schwierig", "困難的", "L23", "形容詞"], ["die Situation", "情況", "L23", "名詞"]]],
+  ["一條紅線把我的照片和一份舊報紙連在一起。", "Ein roter Faden verbindet mein Foto mit einer alten Zeitung.", "L22 etwas mit etwas verbinden", "連接", "etwas verbinden mit + Dat.=把……和……連在一起;rot=紅色的;das Foto=照片;alt=舊的", {"roter": "ein 後面、陽性、Nominativ：形容詞字尾是什麼？", "Faden": "「線」是陽性名詞 der Faden。", "verbindet": "「連接」是 verbinden，字幹以 -d 結尾，要加 e。", "mein": "「我的照片」是 Akkusativ，Foto 是中性。", "mit": "verbinden 搭配固定的介系詞。", "einer": "mit 接 Dativ，Zeitung 是陰性。", "alten": "einer 後面、Dativ：形容詞字尾是 -en。", "Zeitung": "「報紙」是 L20 的名詞。陰性；mit 接 Dativ。"}, null, null, [["die Zeitung", "報紙", "L20", "名詞"]], [["der Faden", "線"]]],
+  ["這個房間看起來像一間現代的實驗室。", "Das Zimmer sieht wie ein modernes Labor aus.|Das Zimmer sieht aus wie ein modernes Labor.|Dieses Zimmer sieht wie ein modernes Labor aus.|Dieses Zimmer sieht aus wie ein modernes Labor.|Der Raum sieht wie ein modernes Labor aus.|Der Raum sieht aus wie ein modernes Labor.", "L22 aussehen wie …", "看起來像", "aussehen wie … (sieht … aus)=看起來像;das Zimmer=房間", {"sieht": "aussehen 是可分動詞，第三人稱單數母音會變：e → ie。", "wie": "「像……一樣」用哪個詞？", "ein": "Labor 是中性；wie 後面和主詞同格（Nominativ）。", "aus": "aussehen 是可分動詞，還缺前綴。", "Labor": "「實驗室」是 L22 的名詞。", "modernes": "「現代的」是 L19 的形容詞。ein 後面、中性、Nominativ：字尾是 -es。"}, null, null, [["modern", "現代的", "L19", "形容詞"], ["das Labor", "實驗室", "L22", "名詞"]]]]},
+ {s:["Da kommen Schritte näher! Wir rennen zu Frau Krause, unserer netten alten Nachbarin. Sie macht uns sofort Kaffee. „Das alles nur wegen einer kleinen Schraube am Aufzug!“, sagt sie. Woher weiß sie das? Da vibriert das Handy: „Trinkt den Kaffee nicht!“", "腳步聲越來越近！我們跑去找 Frau Krause，那位親切的老鄰居。她馬上替我們煮了咖啡。「這一切，都只因為電梯上一顆小小的螺絲！」她說。她怎麼會知道？這時手機震動了：「不要喝那杯咖啡！」"],o:[
+  ["我當然拒絕了她的邀請。", "Ich lehne ihre Einladung natürlich ab.|Natürlich lehne ich ihre Einladung ab.", "L24 etwas ablehnen", "拒絕", "etwas ablehnen (lehnt … ab)=拒絕;ihr=她的", {"lehne": "ablehnen 是可分動詞，主詞是 ich。", "ab": "可分動詞的前綴放在句子最後。", "ihre": "「她的」是 ihr-；Einladung 是陰性、Akkusativ。", "Einladung": "「邀請」是 L24 的名詞。", "natürlich": "「當然」是 L22 的副詞。", "Natürlich": "「當然」是 L22 的副詞。"}, "Frau Krause lächelt nicht mehr. Da geht die Tür auf: die Polizei – und Julia! Sie hat die Nachrichten geschrieben. Frau Krause wollte das Haus teuer verkaufen, aber ohne Mieter. Julia wusste das und musste sich verstecken. „Der Kaffee“, sagt sie, „war im März auch schon schlecht.“", "Frau Krause 不笑了。這時門開了：是警察，還有 Julia！訊息是她傳的。Frau Krause 想高價賣掉房子，但不能有房客。Julia 知道這件事，只好躲起來。「那咖啡，」她說，「三月的時候就很難喝了。」", [["die Einladung", "邀請", "L24", "名詞"], ["natürlich", "當然", "L22", "副詞"]]],
+  ["我們用一個把戲成功騙過了 Frau Krause。", "Es gelingt uns, Frau Krause mit einem Trick zu täuschen.|Uns gelingt es, Frau Krause mit einem Trick zu täuschen.|Mit einem Trick gelingt es uns, Frau Krause zu täuschen.", "L24 es gelingt jemandem, … zu + Inf.", "某人成功做到", "es gelingt jemandem, … zu + Inf.=某人成功做到;jemanden täuschen=欺騙某人", {"Es": "gelingen 的主詞不是「我們」，而是 es。", "gelingt": "「成功做到」是 gelingen，主詞是 es。", "uns": "「成功做到的人」用 Dativ；wir 的 Dativ 是？", "zu": "es gelingt 後面接 zu + 不定式。", "täuschen": "「欺騙」；不定式放在最後，zu 的後面。", "mit": "「用」一個把戲：表示手段的介系詞。", "einem": "mit 接 Dativ，Trick 是陽性。", "Trick": "「把戲」是 L20 的名詞。"}, "Wir halten nur die Tassen in der Hand und lächeln. Frau Krause wird nervös. „Warum schlaft ihr denn nicht ein?“, fragt sie. Ups! Da geht die Tür auf: die Polizei – und Julia. Sie hat alles am Telefon gehört. „Mein Kaffee war im März auch so“, sagt sie.", "我們只是把杯子拿在手上微笑。Frau Krause 開始緊張。「你們怎麼還沒睡著？」她問。糟糕，說溜嘴了！這時門開了：是警察，還有 Julia。她在電話裡全都聽到了。「我三月喝的咖啡也是這樣。」她說。", [["der Trick", "把戲", "L20", "名詞"]]],
+  ["這件事，我永遠無法原諒 Frau Krause。", "Das kann ich Frau Krause niemals verzeihen.|Ich kann Frau Krause das niemals verzeihen.|Ich kann das Frau Krause niemals verzeihen.|Das kann ich Frau Krause nie verzeihen.", "L24 jemandem verzeihen", "原諒某人", "jemandem verzeihen=原諒某人;können=能夠;das=這件事", {"kann": "用情態動詞 können，主詞是 ich。", "Das": "「這件事」是 Akkusativ；「原諒的人」是 Dativ。", "verzeihen": "有情態動詞時，不定式放句尾。", "niemals": "「永遠不」是 L20 的副詞。不需要再加 nicht。"}, "Sie weint und erzählt alles: die Schraube, die Fotos, das viele Geld für das leere Haus. Die Polizei nimmt sie mit. Um 23.07 Uhr vibriert das Handy zum letzten Mal: „Danke. Jetzt kann ich nach Hause kommen. Julia.“", "她哭著說出一切：那顆螺絲、那些照片，還有把空屋賣掉能拿到的一大筆錢。警察把她帶走了。23:07，手機最後一次震動：「謝謝。現在我可以回家了。Julia」", [["niemals", "永遠不", "L20", "副詞"]]],
+  ["我的懷疑漸漸得到了證實。", "Allmählich bestätigt sich mein Verdacht.|Mein Verdacht bestätigt sich allmählich.", "L23 sich bestätigen", "得到證實", "sich bestätigen=得到證實", {"Mein": "主詞是「我的懷疑」，不是 ich；Verdacht 是陽性。", "Verdacht": "「懷疑」是陽性名詞，以 V 開頭。", "bestätigt": "「得到證實」用 sich bestätigen，主詞是 Verdacht。", "sich": "「得到」證實：bestätigen 要用反身形式。", "mein": "主詞是「我的懷疑」，不是 ich；Verdacht 是陽性。", "Allmählich": "「漸漸」是 L24 的副詞。", "allmählich": "「漸漸」是 L24 的副詞。"}, "„Welche Schraube meinen Sie?“, frage ich. „Keine!“, sagt sie schnell. Da fällt etwas aus ihrer Tasche und rollt über den Boden. Es ist klein und aus Metall. Alle sehen es an. „Ach“, sagt Frau Krause, „diese Schraube.“", "「您說的是哪顆螺絲？」我問。「沒有啊！」她馬上說。這時，有東西從她的口袋掉出來，滾過地板。它很小，是金屬做的。大家都盯著它看。「啊，」Frau Krause 說，「這顆螺絲啊。」", [["allmählich", "漸漸", "L24", "副詞"]], [["der Verdacht", "懷疑"]]]]},
+ ]},
+{id:"gast",t:"Der neunte Gast",sub:"八個朋友，九個盤子，一間雪中小屋",
+ open:["Mit sieben Freunden verbringe ich ein Wochenende in einer Hütte in den Alpen. Draußen schneit es, und das Internet funktioniert nicht. Lena deckt den Tisch für acht Personen. Aber als wir essen wollen, stehen dort neun Teller. Auf dem neunten Teller liegt ein Zettel: „Einer von euch lügt.“", "我和七個朋友到阿爾卑斯山的小屋度週末。外面下著雪，網路也不通。Lena 擺了八個人的餐具。可是我們要吃飯時，桌上卻有九個盤子。第九個盤子上放著一張紙條：「你們當中有一個人在說謊。」"],
+ steps:[
+ {o:[
+  ["沒有人能向我們解釋這張不尋常的紙條。", "Niemand kann uns diesen ungewöhnlichen Zettel erklären.|Niemand kann uns den ungewöhnlichen Zettel erklären.|Diesen ungewöhnlichen Zettel kann uns niemand erklären.", "L19 jemandem etwas erklären", "向某人解釋某事", "jemandem etwas erklären=向某人解釋某事;niemand=沒有人;können=能夠;der Zettel=紙條", {"Niemand": "「沒有人」是一個詞，不需要再加 nicht。", "kann": "用情態動詞 können，主詞是 niemand（單數）。", "uns": "「向某人」解釋：用 Dativ，不需要介系詞。", "den": "「解釋的內容」用 Akkusativ，Zettel 是陽性。", "erklären": "有情態動詞時，不定式放句尾。", "diesen": "「解釋的內容」用 Akkusativ，Zettel 是陽性。", "ungewöhnlichen": "「不尋常的」是 L24 的形容詞。陽性、Akkusativ：字尾是 -en。"}, null, null, [["ungewöhnlich", "不尋常的", "L24", "形容詞"]]],
+  ["我不太喜歡這裡的氣氛。", "Die Atmosphäre hier gefällt mir nicht besonders.|Die Atmosphäre gefällt mir hier nicht besonders.|Mir gefällt die Atmosphäre hier nicht besonders.|Hier gefällt mir die Atmosphäre nicht besonders.", "L19 jemandem gefallen", "使某人不太喜歡", "jemandem gefallen (gefällt)=使某人喜歡;hier=這裡", {"gefällt": "用 gefallen，主詞是「紙條」：a → ä。", "mir": "gefallen 的「喜歡的人」用 Dativ。", "Mir": "gefallen 的「喜歡的人」用 Dativ。", "besonders": "「（nicht besonders）不太」是 L24 的副詞。", "Atmosphäre": "「氣氛」是 L20 的名詞。它是 gefallen 的主詞。"}, null, null, [["die Atmosphäre", "氣氛", "L20", "名詞"], ["besonders", "（nicht besonders）不太", "L24", "副詞"]]],
+  ["Ben 幾乎沒辦法專心吃飯。", "Ben kann sich kaum auf das Essen konzentrieren.|Ben kann sich kaum aufs Essen konzentrieren.|Ben kann sich auf das Essen kaum konzentrieren.", "L20 sich konzentrieren auf + Akk.", "專注於", "sich konzentrieren auf + Akk.=專注於;können=能夠;das Essen=餐點", {"kann": "「沒辦法」用情態動詞 können。", "sich": "第三人稱的反身代名詞。", "auf": "sich konzentrieren 搭配固定的介系詞。", "Essen": "「吃飯」這裡當名詞用，要大寫。", "konzentrieren": "有情態動詞時，不定式放句尾。", "kaum": "「幾乎不」是 L21 的副詞。不需要再加 nicht。"}, null, null, [["kaum", "幾乎不", "L21", "副詞"]]],
+  ["我一直留意著每一個聲響。", "Ich achte dauernd auf jedes Geräusch.|Dauernd achte ich auf jedes Geräusch.", "L20 achten auf + Akk.", "留意", "achten auf + Akk.=留意;jeder/jedes/jede=每一個", {"achte": "「留意」是 achten，主詞是 ich。", "auf": "achten 搭配固定的介系詞。", "jedes": "auf 在這裡接 Akkusativ，Geräusch 是中性。", "dauernd": "「不停地」是 L19 的副詞。", "Dauernd": "「不停地」是 L19 的副詞。", "Geräusch": "「聲響」是 L20 的名詞。"}, null, null, [["dauernd", "不停地", "L19", "副詞"], ["das Geräusch", "聲響", "L20", "名詞"]]]]},
+ {s:["Plötzlich geht das Licht aus. Jemand schreit. Als das Licht wieder angeht, ist ein Stuhl leer. Ben ist weg!", "燈突然熄了。有人尖叫。燈再亮起來時，有一張椅子空了。Ben 不見了！"],o:[
+  ["我們就是找不到 Ben。（用 gelingen，現在式）", "Es gelingt uns einfach nicht, Ben zu finden.|Uns gelingt es einfach nicht, Ben zu finden.", "L24 es gelingt jemandem, … zu + Inf.", "某人成功做到", "es gelingt jemandem, … zu + Inf.=某人成功做到;finden=找到", {"Es": "gelingen 的主詞不是「我們」，而是 es。", "gelingt": "「成功做到」是 gelingen，主詞是 es。", "uns": "「成功做到的人」用 Dativ；wir 的 Dativ 是？", "nicht": "否定 gelingen，放在逗號之前。", "zu": "es gelingt 後面接 zu + 不定式。", "einfach": "「（einfach nicht）就是（不）」是 L23 的副詞。在這裡是加強語氣，放在 nicht 前面。"}, null, null, [["einfach", "（einfach nicht）就是（不）", "L23", "副詞"]]],
+  ["只有 Lena 沒有參與大家共同的搜尋。", "Nur Lena beteiligt sich nicht an der gemeinsamen Suche.", "L19 sich beteiligen an + Dat.", "參與", "sich beteiligen an + Dat.=參與;nur=只有;die Suche=搜尋", {"beteiligt": "「參與」用 sich beteiligen，主詞是 Lena。", "sich": "第三人稱的反身代名詞。", "an": "sich beteiligen 搭配固定的介系詞。", "der": "這裡的 an 接 Dativ，Suche 是陰性。", "Suche": "「搜尋」是 suchen 的名詞。", "gemeinsamen": "「共同的」是 L23 的形容詞。der 後面、Dativ：字尾是 -en。"}, null, null, [["gemeinsam", "共同的", "L23", "形容詞"]]],
+  ["我立刻想像最壞的情況。", "Ich stelle mir sofort das Schlimmste vor.|Sofort stelle ich mir das Schlimmste vor.", "L23 sich (Dat.) etwas vorstellen", "想像", "sich (Dat.) etwas vorstellen (stellt … vor)=想像某事", {"stelle": "vorstellen 是可分動詞，主詞是 ich。", "mir": "這裡的反身代名詞是 Dativ，因為 Akkusativ 是「想像的內容」。", "vor": "可分動詞的前綴放在句子最後。", "sofort": "「立刻」是 L21 的副詞。", "Sofort": "「立刻」是 L21 的副詞。", "das": "「想像的內容」用 Akkusativ，中性。", "Schlimmste": "schlimm 的最高級當名詞用，要大寫。"}, null, null, [["sofort", "立刻", "L21", "副詞"]], [["das Schlimmste", "最壞的情況"]]],
+  ["突然，那把大刀也不見了。", "Plötzlich fehlt auch das große Messer.|Auch das große Messer fehlt plötzlich.", "L20 fehlen", "缺少、不見了", "etwas fehlt=某物不見了;auch=也;groß=大的", {"fehlt": "「不見了」是 fehlen，主詞就是不見的東西。", "Auch": "「也」。", "auch": "「也」。", "das": "它是 fehlen 的主詞，Messer 是中性。", "Plötzlich": "「突然」是 L24 的副詞。放在句首時，動詞還是在第二位。", "plötzlich": "「突然」是 L24 的副詞。放在句首時，動詞還是在第二位。"}, null, null, [["plötzlich", "突然", "L24", "副詞"]], [["das Messer", "刀"]]]]},
+ {s:["In Bens Zimmer liegt sein Handy auf dem Boden. Auf dem Display steht eine Nachricht an Lena: „Ich will mein Geld zurück!“ Alle sehen Lena an. Sie wird ganz blass.", "Ben 的房間裡，他的手機掉在地板上。螢幕上有一則要傳給 Lena 的訊息：「我要拿回我的錢！」大家都看著 Lena。她臉色發白。"],o:[
+  ["Lena 已經向 Ben 借了很多錢。", "Lena hat sich bereits viel Geld von Ben geliehen.|Lena hat sich bereits von Ben viel Geld geliehen.|Lena hat sich von Ben bereits viel Geld geliehen.|Lena hat bereits viel Geld von Ben geliehen.|Lena hat sich schon viel Geld von Ben geliehen.", "L23 sich (Dat.) etwas leihen von + Dat.", "向……借", "sich (Dat.) etwas leihen von + Dat.=向……借;viel Geld=很多錢", {"hat": "事情已經發生，用 Perfekt。", "sich": "「向人借」用 sich leihen；沒有 sich 時，常常是「借給人」。", "von": "「向某人」借：用哪個介系詞？", "viel": "Geld 不可數，viel 不加字尾。", "geliehen": "leihen 是強變化動詞：ei → ie，放在句尾。", "bereits": "「已經」是 L24 的副詞。"}, null, null, [["bereits", "已經", "L24", "副詞"], ["von", "向、從", "L23", "介系詞"]]],
+  ["Lena 想在國外為自己建立新的生活。", "Lena will sich im Ausland ein neues Leben aufbauen.|Lena möchte sich im Ausland ein neues Leben aufbauen.|Lena will sich ein neues Leben im Ausland aufbauen.|Im Ausland will sich Lena ein neues Leben aufbauen.", "L23 sich (Dat.) etwas aufbauen", "為自己建立", "sich (Dat.) etwas aufbauen=為自己建立;wollen=想要;neu=新的;das Leben=生活", {"will": "「想要」用情態動詞 wollen，主詞是 Lena。", "sich": "「為自己」：反身代名詞，這裡是 Dativ。", "neues": "ein 後面、中性、Akkusativ：形容詞字尾是什麼？", "aufbauen": "有情態動詞時，可分動詞不拆開，放句尾。", "im": "in + dem 的縮寫；表示位置，用 Dativ。", "Ausland": "「（im Ausland）國外」是 L23 的名詞。"}, null, null, [["das Ausland", "（im Ausland）國外", "L23", "名詞"]]],
+  ["Lena 用她的薪水沒辦法把錢還給 Ben。", "Mit ihrem Gehalt kann Lena Ben das Geld nicht zurückzahlen.|Lena kann Ben das Geld mit ihrem Gehalt nicht zurückzahlen.|Von ihrem Gehalt kann Lena Ben das Geld nicht zurückzahlen.", "L23 jemandem etwas zurückzahlen", "把錢還給某人", "jemandem etwas zurückzahlen=把錢還給某人;können=能夠;ihr=她的;das Geld=錢", {"kann": "「沒辦法」用情態動詞 können。", "Ben": "「還給某人」用 Dativ，直接放在 das Geld 前面，不需要介系詞。", "das": "「錢」是 Akkusativ，Geld 是中性。", "nicht": "否定詞放在句尾的不定式前面。", "zurückzahlen": "「還錢」：zurück + zahlen；有情態動詞時不拆開，放句尾。", "Mit": "「用」她的薪水：表示手段的介系詞。", "mit": "「用」她的薪水：表示手段的介系詞。", "ihrem": "mit 接 Dativ，Gehalt 是中性。", "Gehalt": "「薪水」是 L21 的名詞。"}, null, null, [["das Gehalt", "薪水", "L21", "名詞"]]],
+  ["Lena 承受著財務壓力。", "Lena leidet unter finanziellem Druck.|Lena leidet unter dem finanziellen Druck.", "L21 leiden unter + Dat.", "苦於、承受", "leiden unter + Dat.=承受", {"leidet": "「承受（痛苦）」是 leiden，字幹以 -d 結尾，要加 e。", "unter": "leiden 搭配固定的介系詞。", "finanziellem": "「財務上的」是 L23 的形容詞。陽性、Dativ、沒有冠詞：形容詞要帶 dem 的字尾。", "finanziellen": "「財務上的」是 L23 的形容詞。陽性、Dativ、沒有冠詞：形容詞要帶 dem 的字尾。", "Druck": "「壓力」是 L24 的名詞。"}, null, null, [["finanziell", "財務上的", "L23", "形容詞"], ["der Druck", "壓力", "L24", "名詞"]], null, {"Lena steht unter finanziellem Druck.": "也對！unter Druck stehen 也很常用。這裡練習的是動詞表的 leiden unter：Lena leidet unter finanziellem Druck."}]]},
+ {s:["„Aber ich habe nichts gemacht!“, ruft Lena. Da klopft es dreimal an der Tür. Draußen steht niemand. Aber im Schnee sehen wir frische Spuren. Sie führen zu einem alten Stall.", "「可是我什麼都沒做！」Lena 喊道。這時傳來三下敲門聲。外面沒有人。但雪地上有新的腳印，一路通往一間舊馬廄。"],o:[
+  ["我們為一個危險的夜晚做準備。", "Wir bereiten uns auf eine gefährliche Nacht vor.", "L23 sich vorbereiten auf + Akk.", "為……做準備", "sich vorbereiten auf + Akk. (bereitet … vor)=做準備;die Nacht=夜晚", {"bereiten": "vorbereiten 是可分動詞，主詞是 wir。", "uns": "反身代名詞要跟主詞 wir 一致。", "auf": "sich vorbereiten 搭配固定的介系詞。", "gefährliche": "「危險的」是 L23 的形容詞。eine 後面、陰性、Akkusativ：字尾是 -e。", "vor": "可分動詞的前綴放在句子最後。", "eine": "auf 在這裡接 Akkusativ，Nacht 是陰性。"}, null, null, [["gefährlich", "危險的", "L23", "形容詞"]]],
+  ["我幾乎無法再信任我的朋友。", "Ich kann mich kaum noch auf meine Freunde verlassen.|Auf meine Freunde kann ich mich kaum noch verlassen.|Ich kann mich auf meine Freunde kaum noch verlassen.", "L20 sich verlassen auf + Akk.", "信任、依靠", "sich verlassen auf + Akk.=信任;können=能夠;meine Freunde=我的朋友們", {"kann": "用情態動詞 können。", "mich": "反身代名詞要跟主詞 ich 一致。", "auf": "sich verlassen 搭配固定的介系詞。", "verlassen": "有情態動詞時，不定式放句尾。", "meine": "auf 在這裡接 Akkusativ，Freunde 是複數。", "noch": "「幾乎不再」是兩個詞：kaum …", "kaum": "「（kaum noch）幾乎不再」是 L21 的副詞。不需要再加 nicht。"}, null, null, [["kaum", "（kaum noch）幾乎不再", "L21", "副詞"]]],
+  ["情況突然改變了。（用現在式）", "Plötzlich ändert sich die Situation.|Die Situation ändert sich plötzlich.", "L22 sich ändern", "改變", "sich ändern=改變", {"Plötzlich": "「突然」是 L24 的副詞。", "plötzlich": "「突然」是 L24 的副詞。", "ändert": "「（自己）改變」用 sich ändern，主詞是 die Situation。", "sich": "沒有人去改變它，所以 ändern 要用反身形式。", "Situation": "「情況」是 L23 的名詞。它是主詞。"}, null, null, [["plötzlich", "突然", "L24", "副詞"], ["die Situation", "情況", "L23", "名詞"]]],
+  ["途中我們遇到一隻野生動物。", "Unterwegs begegnen wir einem wilden Tier.|Wir begegnen unterwegs einem wilden Tier.|Unterwegs begegnet uns ein wildes Tier.", "L19 jemandem begegnen", "遇見某人", "jemandem begegnen=遇見", {"begegnen": "「遇見」是 begegnen，主詞是 wir。", "einem": "begegnen 接 Dativ，Tier 是中性。", "Unterwegs": "「途中」是 L23 的副詞。", "unterwegs": "「途中」是 L23 的副詞。", "wilden": "「野生的」是 L20 的形容詞。einem 後面、Dativ：字尾是 -en。", "wildes": "「野生的」是 L20 的形容詞。einem 後面、Dativ：字尾是 -en。", "Tier": "「動物」是 L22 的名詞。"}, null, null, [["unterwegs", "途中", "L23", "副詞"], ["wild", "野生的", "L20", "形容詞"], ["das Tier", "動物", "L22", "名詞"]]]]},
+ {s:["Im Stall brennt Licht. Langsam öffnen wir die Tür. Dort sitzt Ben an einem Tisch, und neben ihm sitzt eine alte Frau. „Endlich“, sagt sie. „Ich bin euer neunter Gast.“", "馬廄裡亮著燈。我們慢慢打開門。Ben 坐在一張桌子旁，他旁邊坐著一位老太太。「你們終於來了，」她說，「我是你們的第九位客人。」"],o:[
+  ["我們當然參加她的遊戲。", "Wir machen natürlich bei ihrem Spiel mit.|Natürlich machen wir bei ihrem Spiel mit.", "L19 mitmachen bei + Dat.", "參與", "mitmachen bei + Dat. (macht … mit)=參與;ihr=她的;das Spiel=遊戲", {"machen": "mitmachen 是可分動詞，主詞是 wir。", "bei": "mitmachen 搭配固定的介系詞。", "ihrem": "bei 接 Dativ，Spiel 是中性；「她的」是 ihr-。", "mit": "可分動詞的前綴放在句子最後。", "natürlich": "「當然」是 L22 的副詞。", "Natürlich": "「當然」是 L22 的副詞。"}, "„Wer den Lügner findet, bekommt den Kuchen“, sagt sie. Da lacht Ben laut. Er hat für uns ein Krimi-Wochenende gebucht! Wir spielen bis zum Morgen. Lena gewinnt. Sie wusste, dass Ben lügt: Er kann seine Ohren nicht kontrollieren.", "「找到說謊的人，就能得到蛋糕。」她說。這時 Ben 大笑。原來他替我們訂了一個偵探週末！我們一直玩到天亮。Lena 贏了。她早就知道 Ben 在說謊：他控制不了自己的耳朵。", [["natürlich", "當然", "L22", "副詞"]]],
+  ["Ben 期待一次難忘的體驗。", "Ben freut sich auf ein unvergessliches Erlebnis.", "L23 sich freuen auf + Akk.", "期待", "sich freuen auf + Akk.=期待", {"freut": "「期待」用 sich freuen，主詞是 Ben。", "sich": "第三人稱的反身代名詞。", "auf": "期待「未來的事」用哪個介系詞？（über 是為已發生的事高興。）", "ein": "auf 在這裡接 Akkusativ，Erlebnis 是中性。", "unvergessliches": "「難忘的」是 L19 的形容詞。ein 後面、中性、Akkusativ：字尾是 -es。", "Erlebnis": "「體驗」是 L19 的名詞。"}, "„Ihr habt meinen Geburtstag vergessen“, sagt er. „Also habe ich mir selbst eine Party gemacht.“ Die alte Frau ist seine Oma. Sie bringt einen Kuchen mit neun Kerzen. Wir singen sehr laut und sehr falsch.", "「你們忘了我的生日，」他說，「所以我替自己辦了一場派對。」老太太是他的奶奶。她端來一個插著九根蠟燭的蛋糕。我們唱得很大聲，也很走音。", [["unvergesslich", "難忘的", "L19", "形容詞"], ["das Erlebnis", "體驗", "L19", "名詞"]]],
+  ["Ben 立刻愛上了老太太的孫女。（用 Perfekt）", "Ben hat sich sofort in die Enkelin der alten Frau verliebt.|Ben hat sich sofort in die Enkelin der Frau verliebt.", "L23 sich verlieben in + Akk.", "愛上", "sich verlieben in + Akk.=愛上;die alte Frau=老太太", {"hat": "事情已經發生，用 Perfekt。", "sich": "verlieben 是反身動詞。", "in": "「愛上某人」用哪個介系詞？", "die": "in 在這裡接 Akkusativ，Enkelin 是陰性。", "der": "「老太太的」用 Genitiv，陰性。", "alten": "Genitiv、der 後面：形容詞字尾是 -en。", "verliebt": "verlieben 的過去分詞不加 ge-，放在句尾。", "sofort": "「立刻」是 L21 的副詞。"}, "Deshalb braucht er sein Geld zurück: für zwei Ringe. Wir lachen und gratulieren. „Aber der Zettel war gemein“, sagt Lena. Ben sieht die alte Frau an. Die alte Frau sieht Ben an. „Welcher Zettel?“", "所以他才需要把錢要回來：要買兩枚戒指。我們笑著恭喜他。「可是那張紙條太過分了。」Lena 說。Ben 看著老太太。老太太看著 Ben。「什麼紙條？」", [["sofort", "立刻", "L21", "副詞"], ["in", "（這裡：愛上）", "L23", "介系詞"]], [["die Enkelin", "孫女"]]],
+  ["老太太就是不想原諒 Ben。", "Die alte Frau will Ben einfach nicht verzeihen.|Die alte Frau möchte Ben einfach nicht verzeihen.", "L24 jemandem verzeihen", "原諒某人", "jemandem verzeihen=原諒某人;die alte Frau=老太太;wollen=想要", {"will": "「想要」用情態動詞 wollen。", "verzeihen": "「原諒」；有情態動詞時，不定式放句尾。", "nicht": "否定詞放在句尾的不定式前面。", "alte": "die 後面、陰性、Nominativ：形容詞字尾是 -e。", "einfach": "「（einfach nicht）就是（不）」是 L23 的副詞。在這裡是加強語氣，放在 nicht 前面。"}, "„Er hat gestern mein Auto kaputt gefahren“, sagt sie, „und euch hat er nichts erzählt.“ Ben wird rot. Die Strafe ist hart: Er muss den ganzen Winter ihren Schnee wegräumen. Und wir? Wir bekommen heiße Schokolade und sehen zu.", "「他昨天撞壞了我的車，」她說，「卻什麼都沒告訴你們。」Ben 臉紅了。處罰很重：整個冬天他都得替她剷雪。我們呢？我們喝著熱巧克力，在旁邊看。", [["einfach", "（einfach nicht）就是（不）", "L23", "副詞"]]]]},
+ ]},
+{id:"koffer",t:"Der falsche Koffer",sub:"五萬歐元，和一張自己的照片",
+ open:["Am Freitagnachmittag kommt Lukas in Hamburg an. Im Hotel öffnet er seinen schwarzen Koffer. Aber das sind nicht seine Sachen! Im Koffer liegen 50 000 Euro, eine rote Perücke und ein Foto. Der Mann auf dem Foto ist er selbst. Auf der Rückseite steht: „Freitag, 20 Uhr.“", "星期五下午，Lukas 抵達漢堡。他在旅館打開自己的黑色行李箱。可是這些不是他的東西！箱子裡有五萬歐元、一頂紅色假髮和一張照片。照片上的男人就是他自己。背面寫著：「星期五，晚上八點。」"],
+ steps:[
+ {o:[
+  ["Lukas 特別喜歡那頂時髦的假髮。（用 gefallen）", "Die schicke Perücke gefällt Lukas besonders gut.|Lukas gefällt die schicke Perücke besonders gut.|Die schicke Perücke gefällt Lukas besonders.|Besonders gut gefällt Lukas die schicke Perücke.", "L19 jemandem gefallen", "使某人喜歡", "jemandem gefallen (gefällt)=使某人喜歡", {"Die": "gefallen 的主詞是「被喜歡的東西」，用 Nominativ。", "Perücke": "「假髮」在上面的故事裡出現過。", "gefällt": "gefallen 的主詞是「假髮」（第三人稱單數）：a → ä。", "Lukas": "「喜歡的人」用 Dativ；人名不變形。", "gut": "「特別喜歡」：besonders … gefallen。", "schicke": "「時髦的」是 L21 的形容詞。die 後面、陰性、Nominativ：字尾是 -e。", "besonders": "「（besonders gut）特別」是 L24 的副詞。", "Besonders": "「（besonders gut）特別」是 L24 的副詞。"}, null, null, [["schick", "時髦的", "L21", "形容詞"], ["besonders", "（besonders gut）特別", "L24", "副詞"]], [["die Perücke", "假髮"]]],
+  ["Lukas 可以用這筆錢立刻把帳戶恢復正常。", "Mit dem Geld kann Lukas sofort sein Konto in Ordnung bringen.|Mit dem Geld kann Lukas sein Konto sofort in Ordnung bringen.|Lukas kann mit dem Geld sofort sein Konto in Ordnung bringen.|Lukas kann mit dem Geld sein Konto sofort in Ordnung bringen.", "L21 etwas in Ordnung bringen", "把……恢復正常", "etwas in Ordnung bringen=把……恢復正常;das Geld=錢;können=可以", {"Mit": "「用這筆錢」用哪個介系詞？", "mit": "「用這筆錢」用哪個介系詞？", "dem": "mit 接 Dativ，Geld 是中性。", "kann": "用情態動詞 können。", "sein": "「他的」：Konto 是中性、Akkusativ。", "Ordnung": "固定說法：in … bringen。", "bringen": "有情態動詞時，不定式放句尾。", "Konto": "「帳戶」是 L21 的名詞。", "sofort": "「立刻」是 L21 的副詞。"}, null, null, [["das Konto", "帳戶", "L21", "名詞"], ["sofort", "立刻", "L21", "副詞"], ["mit", "用、和", "L21", "介系詞"]]],
+  ["Lukas 想不帶入境許可就移民到澳洲。", "Lukas will ohne Einreisegenehmigung nach Australien auswandern.|Lukas möchte ohne Einreisegenehmigung nach Australien auswandern.|Ohne Einreisegenehmigung will Lukas nach Australien auswandern.", "L23 auswandern nach …", "移民到", "auswandern nach …=移民到;wollen=想要;Australien=澳洲", {"will": "「想要」用情態動詞 wollen，主詞是 Lukas。", "nach": "「到」某個國家（沒有冠詞）用哪個介系詞？", "auswandern": "有情態動詞時，可分動詞不拆開，放句尾。", "ohne": "「沒有、不帶」是 L23 的介系詞。", "Ohne": "「沒有、不帶」是 L23 的介系詞。", "Einreisegenehmigung": "「入境許可」是 L23 的名詞。這裡不加冠詞。"}, null, null, [["ohne", "沒有、不帶", "L23", "介系詞"], ["die Einreisegenehmigung", "入境許可", "L23", "名詞"], ["nach", "到（國家）", "L23", "介系詞"]]],
+  ["Lukas 有耐心，就等著看會發生什麼事。（用 sich überraschen lassen）", "Lukas hat Geduld und lässt sich überraschen.", "L23 sich überraschen lassen", "等著看、讓自己驚喜", "sich überraschen lassen (lässt sich …)=等著看會發生什麼事;Geduld haben=有耐心;und=而且", {"lässt": "lassen 第三人稱單數：a → ä。", "sich": "第三人稱的反身代名詞。", "überraschen": "lassen 搭配不定式，放在句尾，不加 zu。", "hat": "Geduld 搭配動詞 haben。", "Geduld": "「耐心」是 L21 的名詞。搭配 haben，不加冠詞。"}, null, null, [["die Geduld", "耐心", "L21", "名詞"]]]]},
+ {s:["Da klingelt das Telefon im Hotelzimmer. Eine Frauenstimme flüstert: „Sie haben meinen Koffer. Kommen Sie in das Café am Hafen. Sofort. Und allein!“", "這時，旅館房間的電話響了。一個女人的聲音低聲說：「您拿了我的行李箱。請到港口邊的咖啡館來。馬上。一個人來！」"],o:[
+  ["Lukas 沒有拒絕這個不尋常的邀請。", "Lukas lehnt die ungewöhnliche Einladung nicht ab.|Lukas lehnt diese ungewöhnliche Einladung nicht ab.", "L24 etwas ablehnen", "拒絕", "eine Einladung ablehnen (lehnt … ab)=拒絕邀請", {"lehnt": "ablehnen 是可分動詞，主詞是 Lukas。", "Einladung": "「邀請」是 L24 的名詞。", "nicht": "nicht 放在可分前綴前面。", "ab": "可分動詞的前綴放在句子最後。", "ungewöhnliche": "「不尋常的」是 L24 的形容詞。die 後面、陰性、Akkusativ：字尾是 -e。"}, null, null, [["ungewöhnlich", "不尋常的", "L24", "形容詞"], ["die Einladung", "邀請", "L24", "名詞"]]],
+  ["Lukas 期待一場刺激的見面。", "Lukas freut sich auf ein aufregendes Treffen.", "L23 sich freuen auf + Akk.", "期待", "sich freuen auf + Akk.=期待;das Treffen=見面", {"freut": "「期待」用 sich freuen，主詞是 Lukas。", "sich": "第三人稱的反身代名詞。", "auf": "期待「未來的事」用哪個介系詞？（über 是為已發生的事高興。）", "Treffen": "動詞 treffen 當名詞用，要大寫。", "ein": "auf 在這裡接 Akkusativ，Treffen 是中性。", "aufregendes": "「刺激的」是 L19 的形容詞。ein 後面、中性、Akkusativ：字尾是 -es。"}, null, null, [["aufregend", "刺激的", "L19", "形容詞"]]],
+  ["Lukas 立刻離開那間優雅的旅館。", "Lukas verlässt sofort das elegante Hotel.|Lukas verlässt das elegante Hotel sofort.|Sofort verlässt Lukas das elegante Hotel.", "L23 etwas verlassen", "離開某地", "einen Ort verlassen (verlässt)=離開某地;das Hotel=旅館", {"verlässt": "「離開」是 verlassen，不需要 sich；第三人稱單數：a → ä。", "das": "verlassen 直接接 Akkusativ，不加介系詞。", "elegante": "「優雅的」是 L21 的形容詞。das 後面、Akkusativ：字尾是 -e。", "sofort": "「立刻」是 L21 的副詞。", "Sofort": "「立刻」是 L21 的副詞。"}, null, null, [["sofort", "立刻", "L21", "副詞"], ["elegant", "優雅的", "L21", "形容詞"]]],
+  ["途中一輛沒開燈的計程車引起他的注意。", "Unterwegs fällt ihm ein Taxi ohne Licht auf.|Ihm fällt unterwegs ein Taxi ohne Licht auf.|Ein Taxi ohne Licht fällt ihm unterwegs auf.", "L24 jemandem auffallen", "引起某人注意", "jemandem auffallen (fällt … auf)=引起某人注意;das Taxi=計程車;das Licht=燈", {"fällt": "auffallen 是可分動詞，第三人稱單數：a → ä。", "ihm": "auffallen 的「注意到的人」用 Dativ；er 的 Dativ 是？", "ohne": "「沒有」是 L23 的介系詞。", "Licht": "「燈光」是中性名詞，這裡不加冠詞。", "auf": "可分動詞的前綴放在句子最後。", "Unterwegs": "「途中」是 L23 的副詞。", "unterwegs": "「途中」是 L23 的副詞。"}, null, null, [["unterwegs", "途中", "L23", "副詞"], ["ohne", "沒有", "L23", "介系詞"]]]]},
+ {s:["Im Café sitzt eine junge Frau mit Sonnenbrille. „Ich heiße Nora“, sagt sie. „Das Geld ist mir egal. Aber jemand will Sie heute um 20 Uhr töten.“ Lukas sieht auf die Uhr. Es ist 19.30 Uhr.", "咖啡館裡坐著一個戴墨鏡的年輕女人。「我叫 Nora，」她說，「錢我不在乎。可是有人今晚八點要殺您。」Lukas 看了看時鐘。現在是七點半。"],o:[
+  ["Nora 已經好幾個星期承受著很大的壓力。", "Nora leidet bereits seit Wochen unter großem Stress.|Bereits seit Wochen leidet Nora unter großem Stress.|Nora leidet schon seit Wochen unter großem Stress.", "L21 leiden unter + Dat.", "受……所苦", "leiden unter + Dat.=受……所苦;die Woche, -n=星期;groß=大的", {"leidet": "「受苦」是 leiden，字幹以 -d 結尾，要加 e。", "unter": "leiden 搭配固定的介系詞。", "großem": "陽性、Dativ、沒有冠詞：形容詞要帶 dem 的字尾。", "Wochen": "「好幾個星期」用複數。", "bereits": "「已經」是 L24 的副詞。", "Bereits": "「已經」是 L24 的副詞。", "seit": "「從……以來」是 L23 的介系詞。持續到現在，所以動詞用現在式。", "Stress": "「壓力」是 L21 的名詞。陽性；unter 在這裡接 Dativ。"}, null, null, [["bereits", "已經", "L24", "副詞"], ["seit", "從……以來", "L23", "介系詞"], ["der Stress", "壓力", "L21", "名詞"]]],
+  ["Lukas 立刻愛上了這個年輕女人。（用現在式）", "Lukas verliebt sich sofort in die junge Frau.|Sofort verliebt sich Lukas in die junge Frau.|Lukas verliebt sich sofort in diese junge Frau.", "L23 sich verlieben in + Akk.", "愛上", "sich verlieben in + Akk.=愛上;die Frau=女人", {"verliebt": "「愛上」用 sich verlieben，主詞是 Lukas。", "sich": "verlieben 是反身動詞。", "in": "「愛上某人」用哪個介系詞？", "die": "in 在這裡接 Akkusativ，Frau 是陰性。", "junge": "「年輕的」是 L19 的形容詞。die 後面、陰性、Akkusativ：字尾是 -e。", "sofort": "「立刻」是 L21 的副詞。", "Sofort": "「立刻」是 L21 的副詞。"}, null, null, [["sofort", "立刻", "L21", "副詞"], ["jung", "年輕的", "L19", "形容詞"], ["in", "（這裡：愛上）", "L23", "介系詞"]]],
+  ["Nora 和 Lukas 分享一個危險的秘密。", "Nora teilt ein gefährliches Geheimnis mit Lukas.|Nora teilt mit Lukas ein gefährliches Geheimnis.", "L21 etwas mit jemandem teilen", "和某人分享", "etwas teilen mit + Dat.=和某人分享", {"teilt": "「分享」是 teilen，主詞是 Nora。", "ein": "「秘密」是 Akkusativ，Geheimnis 是中性。", "Geheimnis": "「秘密」：從 geheim（秘密的）變來。", "mit": "「和某人」分享，用哪個介系詞？", "gefährliches": "「危險的」是 L23 的形容詞。ein 後面、中性、Akkusativ：字尾是 -es。"}, null, null, [["gefährlich", "危險的", "L23", "形容詞"]], [["das Geheimnis", "秘密"]]],
+  ["Nora 一直留意著腳步聲和聲響。（都用複數）", "Nora achtet dauernd auf Schritte und Geräusche.|Dauernd achtet Nora auf Schritte und Geräusche.", "L20 achten auf + Akk.", "留意", "achten auf + Akk.=留意;und=和", {"achtet": "「留意」是 achten，字幹以 -t 結尾，要加 e。", "auf": "achten 搭配固定的介系詞。", "dauernd": "「不停地」是 L19 的副詞。", "Dauernd": "「不停地」是 L19 的副詞。", "Schritte": "「腳步聲」是 L20 的名詞。這裡用複數，不加冠詞。", "Geräusche": "「聲響」是 L20 的名詞。這裡用複數，不加冠詞。"}, null, null, [["dauernd", "不停地", "L19", "副詞"], ["der Schritt", "腳步聲", "L20", "名詞"], ["das Geräusch", "聲響", "L20", "名詞"]]]]},
+ {s:["Plötzlich geht das Licht aus. Ein Glas fällt auf den Boden. Nora nimmt den Koffer, und sie laufen durch die Küche nach draußen. Hinter ihnen hören sie ein Motorrad. Es kommt schnell näher.", "燈突然熄了。一個玻璃杯掉到地上。Nora 拿起行李箱，兩人穿過廚房跑到外面。他們聽到身後有摩托車的聲音，而且很快就逼近了。"],o:[
+  ["他們在橋上碰巧遇到一位警察。", "Auf der Brücke begegnen sie zufällig einem Polizisten.|Sie begegnen auf der Brücke zufällig einem Polizisten.|Sie begegnen zufällig auf der Brücke einem Polizisten.|Zufällig begegnen sie auf der Brücke einem Polizisten.", "L19 jemandem begegnen", "遇見某人", "jemandem begegnen=遇見;der Polizist, -en=警察", {"der": "表示位置（wo?）時，auf 接 Dativ，Brücke 是陰性。", "begegnen": "「遇見」是 begegnen，主詞是 sie（他們）。", "einem": "begegnen 接 Dativ，Polizist 是陽性。", "Polizisten": "Polizist 是 n-Deklination：除了 Nominativ 單數，都要加 -en。", "zufällig": "「碰巧」是 L24 的副詞。", "Zufällig": "「碰巧」是 L24 的副詞。"}, null, null, [["zufällig", "碰巧", "L24", "副詞"]], [["die Brücke", "橋"]]],
+  ["在這個情況下，Lukas 必須信任 Nora。", "In dieser Situation muss sich Lukas auf Nora verlassen.|In dieser Situation muss Lukas sich auf Nora verlassen.|Lukas muss sich in dieser Situation auf Nora verlassen.", "L20 sich verlassen auf + Akk.", "信任、依靠", "sich verlassen auf + Akk.=信任;müssen=必須", {"muss": "「必須」用情態動詞，主詞是 Lukas。", "sich": "第三人稱的反身代名詞。", "auf": "sich verlassen 搭配固定的介系詞。", "verlassen": "有情態動詞時，不定式放句尾。", "In": "「在……情況下」用哪個介系詞？", "in": "「在……情況下」用哪個介系詞？", "dieser": "in 在這裡接 Dativ，Situation 是陰性。", "Situation": "「情況」是 L23 的名詞。"}, null, null, [["die Situation", "情況", "L23", "名詞"]]],
+  ["他們很難捨棄這筆錢。（用 können）", "Sie können sich nur schwer von dem Geld trennen.|Sie können sich schwer von dem Geld trennen.|Sie können sich nur schwer vom Geld trennen.|Sie können sich schwer vom Geld trennen.|Sie können sich nur schwer von diesem Geld trennen.", "L21 sich trennen von + Dat.", "捨棄、分開", "sich trennen von + Dat.=捨棄;können=能夠;das Geld=錢", {"sich": "第三人稱的反身代名詞。", "von": "sich trennen 搭配固定的介系詞。", "dem": "von 接 Dativ，Geld 是中性。", "trennen": "有情態動詞時，不定式放句尾。", "können": "用情態動詞，主詞是 sie（他們）。", "nur": "「很難」：nur schwer；nur 可以省略。", "schwer": "「（nur schwer）很難」是 L21 的副詞。當副詞用，不加字尾。"}, null, null, [["schwer", "（nur schwer）很難", "L21", "副詞"], ["von", "從、和……（分開）", "L21", "介系詞"]]],
+  ["儘管如此，Lukas 還是努力保持冷靜。", "Trotzdem bemüht sich Lukas, ruhig zu bleiben.|Lukas bemüht sich trotzdem, ruhig zu bleiben.|Trotzdem bemüht Lukas sich, ruhig zu bleiben.", "L23 sich bemühen, … zu + Inf.", "努力", "sich bemühen, … zu + Inf.=努力;ruhig bleiben=保持冷靜", {"bemüht": "「努力」用 sich bemühen，主詞是 Lukas。", "sich": "bemühen 是反身動詞。", "ruhig": "「冷靜的」是形容詞。", "zu": "sich bemühen 後面接 zu + 不定式。", "bleiben": "「保持」某個狀態：ruhig …", "Trotzdem": "「儘管如此」是 L22 的副詞。放在句首時，動詞還是在第二位。", "trotzdem": "「儘管如此」是 L22 的副詞。放在句首時，動詞還是在第二位。"}, null, null, [["trotzdem", "儘管如此", "L22", "副詞"]]]]},
+ {s:["Das Motorrad hält direkt vor ihnen. Langsam nimmt der Fahrer den Helm ab. Lukas kann es nicht glauben: Der Mann sieht genauso aus wie er!", "摩托車就停在他們面前。騎士慢慢脫下安全帽。Lukas 不敢相信：那個男人長得跟他一模一樣！"],o:[
+  ["Lukas 幾乎沒關心過他的家人。（用 sich interessieren，Perfekt）", "Lukas hat sich kaum für seine Familie interessiert.|Für seine Familie hat sich Lukas kaum interessiert.|Für seine Familie hat Lukas sich kaum interessiert.", "L19 sich interessieren für + Akk.", "對……感興趣、關心", "sich interessieren für + Akk.=關心;sein=他的", {"hat": "說的是過去，用 Perfekt。", "sich": "第三人稱的反身代名詞。", "für": "sich interessieren 搭配固定的介系詞。", "seine": "für 接 Akkusativ，Familie 是陰性。", "interessiert": "以 -ieren 結尾的動詞，過去分詞不加 ge-，放在句尾。", "Für": "sich interessieren 搭配固定的介系詞。", "kaum": "「幾乎不」是 L21 的副詞。不需要再加 nicht。", "Familie": "「家人」是 L23 的名詞。"}, "Jetzt bekommt er die Antwort. „Ich bin Jan“, sagt der Mann, „dein Zwillingsbruder.“ Jan ist Polizist. Der Mörder sucht ihn, nicht Lukas. Auf der Brücke sehen sie schon blaues Licht: Es ist 20 Uhr, und die Kollegen sind pünktlich.", "現在他得到答案了。「我是 Jan，」那個男人說，「你的雙胞胎兄弟。」Jan 是警察。兇手要找的是他，不是 Lukas。橋上已經看得到藍色警燈：現在是八點，同事們很準時。", [["kaum", "幾乎不", "L21", "副詞"], ["die Familie", "家人", "L23", "名詞"], ["für", "對（感興趣）", "L19", "介系詞"]]],
+  ["Nora 積極深入地參與了這個計畫。（用 Perfekt）", "Nora hat intensiv an diesem Plan mitgearbeitet.|Nora hat an diesem Plan intensiv mitgearbeitet.", "L22 mitarbeiten an + Dat.", "參與（工作）", "mitarbeiten an + Dat.=參與;der Plan=計畫", {"hat": "提示寫了用 Perfekt：haben + 過去分詞。", "an": "mitarbeiten 搭配固定的介系詞。", "diesem": "這裡的 an 接 Dativ，Plan 是陽性。", "mitgearbeitet": "可分動詞的過去分詞：ge 夾在中間，mit-ge-…，放在句尾。", "intensiv": "「深入地、積極地」是 L22 的副詞。當副詞用，不加字尾。"}, "Sie setzt die rote Perücke auf und steigt auf das Motorrad. „Danke für den Koffer“, sagt sie. „Allein war er mir zu schwer.“ Dann sind beide weg. In seiner Jacke findet Lukas ein neues Foto von sich. Auf der Rückseite steht: „Nächsten Freitag.“", "她戴上紅色假髮，坐上摩托車。「謝謝你幫忙拿行李箱，」她說，「我一個人拿太重了。」然後兩人就消失了。Lukas 在外套裡找到一張自己的新照片。背面寫著：「下星期五。」", [["intensiv", "深入地、積極地", "L22", "副詞"], ["an", "參與（某事）", "L22", "介系詞"]]],
+  ["Lukas 漸漸適應新的情況。", "Lukas passt sich allmählich an die neue Situation an.|Allmählich passt sich Lukas an die neue Situation an.|Allmählich passt Lukas sich an die neue Situation an.|Lukas passt sich an die neue Situation allmählich an.", "L24 sich anpassen an + Akk.", "適應", "sich anpassen an + Akk. (passt … an)=適應;neu=新的", {"passt": "anpassen 是可分動詞，主詞是 Lukas。", "sich": "第三人稱的反身代名詞。", "an": "sich anpassen 需要兩個 an：一個是介系詞，一個是放在句尾的前綴。", "die": "這裡的 an 接 Akkusativ，Situation 是陰性。", "neue": "die 後面、陰性、Akkusativ：形容詞字尾是 -e。", "allmählich": "「漸漸」是 L24 的副詞。", "Allmählich": "「漸漸」是 L24 的副詞。", "Situation": "「情況」是 L23 的名詞。"}, "„Wie viel bekomme ich?“, fragt er, denn jetzt versteht er alles. Der Mann ist Schauspieler und spielt Lukas in einem Film. Die Perücke, das Geld, das Motorrad: Alles gehört zum Film! „Und der Mörder?“, fragt Lukas. Nora blättert im Drehbuch. „Komisch“, sagt sie. „Hier steht nichts von einem Mörder.“", "「那我可以拿多少錢？」他問，因為他現在全懂了。那個男人是演員，在一部電影裡扮演 Lukas。假髮、錢、摩托車：全都是拍片用的！「那兇手呢？」Lukas 問。Nora 翻了翻劇本。「奇怪，」她說，「這裡完全沒提到什麼兇手。」", [["allmählich", "漸漸", "L24", "副詞"], ["die Situation", "情況", "L23", "名詞"]]],
+  ["這個不尋常的男人立刻讓 Lukas 非常興奮。（用 begeistern）", "Der ungewöhnliche Mann begeistert Lukas sofort.|Dieser ungewöhnliche Mann begeistert Lukas sofort.", "L19 jemanden begeistern", "激發某人的熱情", "jemanden begeistern=激發某人的熱情;der Mann=男人", {"Der": "begeistern 的主詞是「讓人興奮的人或事」，用 Nominativ。", "begeistert": "主詞是「這個男人」（第三人稱單數）。", "Lukas": "「感到興奮的人」是 Akkusativ 受詞；人名不變形。", "sofort": "「立刻」是 L21 的副詞。", "ungewöhnliche": "「不尋常的」是 L24 的形容詞。der 後面、Nominativ：字尾是 -e。"}, "„Endlich!“, ruft er. „Können Sie am Montag für mich ins Büro gehen?“ Der Mann denkt nach. „Eigentlich wollte ich Sie töten“, sagt er. „Aber gut. Wie sind die Überstunden?“ Nora schließt den Koffer. „Männer“, sagt sie und geht nach Hause.", "「終於等到了！」他喊道，「您星期一可以替我去上班嗎？」那個男人想了想。「我本來是要殺您的，」他說，「不過也好。加班多嗎？」Nora 關上行李箱。「男人喔。」她說完就回家了。", [["ungewöhnlich", "不尋常的", "L24", "形容詞"], ["sofort", "立刻", "L21", "副詞"]]]]},
+ ]},
+];
+// Valenz und Beispiel aus der Verbliste der Lehrkraft
+const SRC={
+"L19 jemandem gefallen": [
+"Subjekt: etwas/jemand · Dat-Objekt: jemandem",
+"Das hat meinem Großvater gefallen."
+],
+"L19 jemandem begegnen": [
+"Subjekt: jemand · Dat-Objekt: jemandem · Perfekt mit sein",
+"Übrigens ist er meiner Großmutter bei einem Marlene-Dietrich-Film begegnet."
+],
+"L19 jemandem etwas erklären": [
+"Subjekt: jemand · Dat-Objekt: jemandem · Akk-Objekt: etwas",
+"hat er seinen Lehrern erklärt."
+],
+"L19 jemanden begeistern": [
+"Subjekt: etwas/jemand · Akk-Objekt: jemanden",
+"unsere Mütter und Väter begeistert?"
+],
+"L19 sich beschäftigen mit + Dat.": [
+"Subjekt: jemand · Akk-Objekt: sich · mit + Dat.",
+"Mein Vater hat sich schon in der Schule intensiv mit Mathematik und Physik beschäftigt."
+],
+"L19 basteln an + Dat.": [
+"Subjekt: jemand · an + Dat.",
+"an seinen elektronischen Geräten gebastelt hat."
+],
+"L19 sich interessieren für + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · für + Akk.",
+"Meine Mutter hat sich immer schon für Politik interessiert."
+],
+"L19 sich beteiligen an + Dat.": [
+"Subjekt: jemand · Akk-Objekt: sich · an + Dat.",
+"Später hat sie sich an Demonstrationen gegen die Atomkraft beteiligt"
+],
+"L19 mitmachen bei + Dat.": [
+"Subjekt: jemand · bei + Dat.",
+"bei Friedensmärschen mitgemacht."
+],
+"L20 sich verlassen auf + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · auf + Akk.",
+"Geräuschemacher verlassen sich nicht auf Computer"
+],
+"L20 sich konzentrieren auf + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · auf + Akk.",
+"konzentriert sich das Filmteam vor allem auf die Handlung und die Dialoge."
+],
+"L20 achten auf + Akk.": [
+"Subjekt: jemand · auf + Akk.",
+"Wir sollten auf den Ton achten."
+],
+"L20 fehlen": [
+"Subjekt: etwas",
+"Die Geräusche fehlen zuerst im Film."
+],
+"L21 sich erholen von + Dat.": [
+"Subjekt: jemand · Akk-Objekt: sich · von + Dat.",
+"Ich erhole mich bei meiner Shoppingtour vom Bürostress."
+],
+"L21 etwas mit jemandem teilen": [
+"Subjekt: jemand · Akk-Objekt: etwas · mit + Dat.",
+"Das muss ich mit jemandem teilen."
+],
+"L21 leiden unter + Dat.": [
+"Subjekt: jemand · unter + Dat.",
+"leiden unter Stress am Arbeitsplatz."
+],
+"L21 sich trennen von + Dat.": [
+"Subjekt: jemand · Akk-Objekt: sich · von + Dat.",
+"Ich kann mich schwer von Sachen trennen."
+],
+"L21 etwas in Ordnung bringen": [
+"Subjekt: jemand · Akk-Objekt: etwas",
+"Ich bringe mein Konto mit ein paar Überstunden wieder in Ordnung."
+],
+"L22 etwas gegen + Akk. tun": [
+"Subjekt: jemand · Akk-Objekt: etwas · gegen + Akk.",
+"Wir müssen etwas gegen den Klimawandel tun."
+],
+"L22 etwas mit etwas verbinden": [
+"Subjekt · Akk-Objekt: etwas · mit + Dat.",
+"Man verbindet die Zellhaufen miteinander."
+],
+"L22 aussehen wie …": [
+"Subjekt: etwas/jemand · wie …",
+"Das Kunstfleisch sieht wie Hackfleisch aus."
+],
+"L22 riechen wie …": [
+"Subjekt: etwas/jemand · wie …",
+"Das Fleisch aus dem Labor riecht wie echtes Fleisch."
+],
+"L22 sich ändern": [
+"Subjekt: etwas · Akk-Objekt: sich",
+"Das Klima ändert sich."
+],
+"L22 mitarbeiten an + Dat.": [
+"Subjekt: jemand · an + Dat.",
+"Viele Forscher haben an der Entwicklung mitgearbeitet."
+],
+"L23 etwas verlassen": [
+"Subjekt: jemand · Akk-Objekt: etwas",
+"Die Wagners verlassen ihre Heimat."
+],
+"L23 sich überraschen lassen": [
+"Subjekt: jemand · Akk-Objekt: sich",
+"Die Wagners lassen sich überraschen."
+],
+"L23 sich bestätigen": [
+"Subjekt: etwas · Akk-Objekt: sich",
+"Ihre Hoffnungen bestätigen sich."
+],
+"L23 jemandem etwas zurückzahlen": [
+"Subjekt: jemand · Dat-Objekt: jemandem · Akk-Objekt: etwas",
+"Er zahlt dem Eigentümer das Geld zurück."
+],
+"L23 sich (Dat.) etwas leihen von + Dat.": [
+"Subjekt: jemand · Dat-Objekt: sich · Akk-Objekt: etwas · von + Dat.",
+"Dietrich leiht sich Geld von der Bank."
+],
+"L23 auswandern nach …": [
+"Subjekt: jemand · Direktiv-Ergänzung: irgendwohin · Perfekt mit sein",
+"Viele Deutsche sind nach Amerika ausgewandert."
+],
+"L23 sich bemühen, … zu + Inf.": [
+"Subjekt: jemand · Akk-Objekt: sich · um + Akk. / zu + Inf.",
+"Sie bemühen sich, erfolgreich zu sein."
+],
+"L23 sich (Dat.) etwas aufbauen": [
+"Subjekt: jemand · Dat-Objekt: sich · Akk-Objekt: etwas",
+"Clemens baut sich ein neues Leben auf."
+],
+"L23 sich (Dat.) etwas vorstellen": [
+"Subjekt: jemand · Dat-Objekt: sich · Akk-Objekt: etwas",
+"Ich kann mir ein Leben in Chile gut vorstellen."
+],
+"L23 sich vorbereiten auf + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · auf + Akk.",
+"Er bereitet sich auf die Reise vor."
+],
+"L23 sich freuen auf + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · auf + Akk.",
+"Clemens freut sich auf sein neues Leben."
+],
+"L23 sich verlieben in + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · in + Akk.",
+"Sie hat sich in einen Chilenen verliebt."
+],
+"L24 jemandem auffallen": [
+"Subjekt: etwas/jemand · Dat-Objekt: jemandem · Perfekt mit sein",
+"Dirk fällt Sonja sofort auf."
+],
+"L24 jemanden ansprechen": [
+"Subjekt: jemand · Akk-Objekt: jemanden",
+"Beim Büfett spricht Dirk Sonja an."
+],
+"L24 jemanden amüsieren": [
+"Subjekt: etwas · Akk-Objekt: jemanden",
+"Sein Dialekt amüsiert Sonja."
+],
+"L24 etwas ablehnen": [
+"Subjekt: jemand · Akk-Objekt: etwas",
+"Sonja lehnt die Einladung nicht ab."
+],
+"L24 sich anpassen an + Akk.": [
+"Subjekt: jemand · Akk-Objekt: sich · an + Akk.",
+"Dirk passt sich an seine Freundin an."
+],
+"L24 es gelingt jemandem, … zu + Inf.": [
+"Subjekt: es · Dat-Objekt: jemandem · zu + Inf.",
+"Es gelingt ihnen, sich treu zu bleiben."
+],
+"L24 jemandem verzeihen": [
+"Subjekt: jemand · Dat-Objekt: jemandem · (Akk-Objekt: etwas)",
+"Sonja verzeiht Dirk den Fehler."
+]
+};
+
+const PREP=["an","auf","aus","bei","durch","für","gegen","hinter","in","mit","nach","neben","ohne","über","um","unter","von","vor","zu","am","im","ins","vom","zum","zur","beim","aufs","ans"];
+const FAMS=[["sehen","sehe","sieht","siehst","seht"],["leiden","leide","leidet","leidest"],["lassen","lasse","lässt","lasst"],["der","die","das","den","dem","des"],["ein","eine","einen","einem","einer","eines"],["ich","mich","mir"],["sich","mich","mir","dich","dir","uns","euch"],["er","ihn","ihm"],["sie","ihr","ihnen","ihn","ihm"],["wir","uns"],["sein","bin","bist","ist","sind","seid","war","waren"],["haben","habe","hast","hat","habt","hatte","hatten"],["können","kann","kannst","könnt","konnte"],["müssen","muss","musst","müsst","musste"],["wollen","will","willst","wollt","wollte"],["fallen","falle","fällt","fällst","fiel"],["sprechen","spreche","spricht","sprichst","sprach"],["laden","lade","lädt","ladet","lud"],["leihen","leiht","geliehen","geleiht","lieh"],["verlassen","verlasse","verlässt","verlasst","verließ"],["gefallen","gefalle","gefällt","gefallt"],["niemand","niemanden","niemandem"],["jemand","jemanden","jemandem"],["alle","allen","alles","aller"],["dieser","diese","dieses","diesen","diesem"]];
+const SEP=["mit","auf","ab","an","ein","vor","aus","zurück"];
+const low=s=>s.toLowerCase();
+const fold=s=>low(s).replace(/ae|ä/g,"a").replace(/oe|ö/g,"o").replace(/ue|ü/g,"u").replace(/ß/g,"ss");
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function sim(a,b){a=low(a);b=low(b);if(fold(a)===fold(b))return .95;
+ if(PREP.includes(a)&&PREP.includes(b))return .5;
+ for(const f of FAMS)if(f.includes(a)&&f.includes(b))return .7;
+ const m=Math.max(a.length,b.length),n=Math.min(a.length,b.length);if(n<4)return 0;
+ const x=fold(a),y=fold(b),d=lev(x,y);let p=0;while(p<n&&x[p]===y[p])p++;
+ if(d<=2&&d/m<=.34)return .85-d*.05;if(p>=4&&p/n>=.7)return .65;return 0}
+function toks(s){const r=[];const re=/([A-Za-zÄÖÜäöüßÀ-ÿ0-9]+(?:['’-][A-Za-zÄÖÜäöüß]+)*)(\s*,)?/g;let m;while(m=re.exec(s))r.push({w:m[1],c:!!m[2]});return r}
+function align(U,T){const mt=U.map(()=>-1),k=U.map(()=>"extra"),used=new Set();
+ U.forEach((u,i)=>{let b=-1;T.forEach((t,j)=>{if(!used.has(j)&&low(t.w)===low(u.w)&&(b<0||Math.abs(j-i)<Math.abs(b-i)))b=j});if(b>=0){mt[i]=b;k[i]="ok";used.add(b)}});
+ const c=[];U.forEach((u,i)=>{if(mt[i]<0)T.forEach((t,j)=>{if(!used.has(j)){const s=sim(u.w,t.w);if(s)c.push([s-Math.abs(i-j)*.02,i,j])}})});
+ c.sort((a,b)=>b[0]-a[0]);for(const[,i,j]of c)if(mt[i]<0&&!used.has(j)){mt[i]=j;k[i]="form";used.add(j)}
+ const miss=T.map((_,j)=>j).filter(j=>!used.has(j));let inv=0;const q=mt.filter(x=>x>=0);for(let i=1;i<q.length;i++)if(q[i]<q[i-1])inv++;
+ const n=x=>k.filter(y=>y===x).length;return{mt,k,miss,inv,cost:miss.length*3+n("extra")*2+n("form")+inv*.6}}
+// Liefert genau EINEN nächsten Schritt: Wort → Form → Stellung → Groß-/Kleinschreibung → Komma
+function check(input,opt){const vs=opt[1].split("|").concat(Object.keys(opt[10]||{})),tips=opt[5]||{};input=input.trim();
+ if(!input)return{type:"empty"};if(/[\u3400-\u9fff]/.test(input))return{type:"zh"};
+ const U=toks(input);if(!U.length)return{type:"empty"};
+ let best;for(const v of vs){const T=toks(v),a=align(U,T);if(!best||a.cost<best.cost)best={...a,T,v}}
+ const{T,mt,k,miss,inv,v}=best,chips=U.map((u,i)=>({w:u.w+(u.c?",":""),k:k[i]}));
+ const ok=k.filter(x=>x==="ok").length,pct=Math.round(100*ok/Math.max(T.length,U.length));
+ const R=(type,key,x)=>({type,key:type+":"+key,chips,pct,v,...x});
+ const ext=U.map((u,i)=>i).filter(i=>k[i]==="extra");
+ for(const i of ext)for(const p of SEP){const w=low(U[i].w);if(w.startsWith(p)&&w.length>p.length+3){const r=w.slice(p.length);const j=miss.find(j=>sim(r,T[j].w)>=.6||low(T[j].w)===r);if(j!==undefined&&T.some(t=>low(t.w)===p))return R("split",w,{u:U[i].w,p,t:T[j].w,tip:tips[T[j].w]})}}
+ if(miss.length){const j=miss.find(j=>tips[T[j].w])??miss[0];return R("miss",T[j].w,{t:T[j].w,n:miss.length,tip:tips[T[j].w],ext:ext.map(i=>U[i].w)})}
+ if(ext.length)return R("extra",U[ext[0]].w,{u:U[ext[0]].w});
+ const f=k.indexOf("form");if(f>=0){const t=T[mt[f]].w,u=U[f].w;return R("form",t,{u,t,tip:tips[t],uml:fold(u)===fold(t)})}
+ if(inv){let i=0;while(mt[i]===i)i++;chips.forEach((c,n)=>{if(n>=i)c.k="order"});return R("order",i,{good:U.slice(0,i).map(u=>u.w).join(" "),next:T[i].w})}
+ const cs=U.map((u,i)=>i).filter(i=>U[i].w!==T[i].w);if(cs.length){cs.forEach(i=>chips[i].k="form");return R("case",cs.map(i=>T[i].w).join(),{us:cs.map(i=>U[i].w),ts:cs.map(i=>T[i].w)})}
+ const cm=T.findIndex((t,i)=>t.c!==U[i].c);if(cm>=0){chips[cm].k="form";return R("comma",cm,{need:T[cm].c,w:T[cm].w})}
+ return{type:"ok",v,chips,pct:100}}
+
+const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),KEY="mein-krimi-2";
+// Adresse der Google-Tabelle (Web-App). Leer = Vorschau, nichts wird gesendet.
+const API="https://script.google.com/macros/s/AKfycbzHQQMS_QDlP1-BRa32bLIOac0NCu65sDHiW-k2vzywwygJf0hNUwhkz5AcFY3QJ4Rp/exec",END=new Date("2027-01-15T00:00:00+08:00"),open_=()=>new Date()<END;
+let S=null,view="home",busy=false;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const enter=(name,sid)=>{S={log:[],run:null,q:[],cnt:{},...get(KEY+":"+sid),name,sid};put(KEY,{name,sid});save()};
+const save=()=>{if(S)put(KEY+":"+S.sid,S)};
+const sid_=(id,i,o)=>`${id}-${i+1}${"abcd"[o]}`,ALL=STORIES.flatMap(s=>s.steps.flatMap((p,i)=>p.o.map((_,o)=>sid_(s.id,i,o))));
+const nDone=(f=()=>true)=>ALL.filter(x=>f(x)&&S.cnt[x]>0).length,sum=()=>ALL.reduce((a,x)=>a+(S.cnt[x]||0),0);
+// Rückstand senden: Einträge bleiben gespeichert, bis die Tabelle sie bestätigt
+async function flush(){if(!S||!API||busy||!S.q.length)return stat();busy=true;const me=S,part=me.q.slice(0,50);stat();
+ try{const r=await(await fetch(API,{method:"POST",body:JSON.stringify({name:me.name,sid:me.sid,items:part})})).json();if(!r.ok)throw 0;const ok=new Set(r.ids);me.q=me.q.filter(x=>!ok.has(x.id));put(KEY+":"+me.sid,me);busy=false;me.err=0;if(me.q.length)return flush()}catch(e){busy=false;me.err=1}stat()}
+const pull=async(name,sid)=>API?(await fetch(API+"?"+new URLSearchParams({name,no:sid}))).json():{ok:true};
+const merge=r=>{if(!r.counts)return;const c={...r.counts};for(const x of S.q)if(new Date(x.t)<END)c[x.s]=(c[x.s]||0)+1;S.cnt=c;save()};
+function stat(){const e=$("#net");if(!e)return;e.textContent=!S?"":!API?"預覽版：紀錄不會送給老師":S.q.length?(S.err?`還有 ${S.q.length} 筆紀錄沒送出，連上網路後會自動再送`:`正在送出 ${S.q.length} 筆紀錄…`):"練習紀錄都已送出"}
+addEventListener("online",flush);addEventListener("visibilitychange",flush);setInterval(flush,30000);
+const st=()=>STORIES.find(s=>s.id===S.run.id),step=()=>st().steps[S.run.i],opt=()=>step().o[S.run.cur.o];
+const pic={
+handy:`<svg viewBox="0 0 300 320" aria-hidden="true"><rect width="300" height="320" fill="#0c5c63"/><path d="M0 0H92V320H0ZM208 0h92v320h-92Z" fill="#084249"/><path d="M118 0V96M182 0V96" stroke="#06292e" stroke-width="5"/><path d="M92 0h116v320H92Z" fill="#0f7a80" opacity=".5"/><g transform="rotate(-11 150 190)"><rect x="92" y="72" width="122" height="226" rx="17" fill="#06292e"/><rect x="86" y="66" width="122" height="226" rx="17" fill="#1d1320"/><rect x="95" y="84" width="104" height="184" rx="5" fill="#ffe9a6"/><path d="M95 200 199 120v148H95Z" fill="#ffd75c"/><text x="147" y="140" text-anchor="middle" font-family="Rokkitt,serif" font-weight="800" font-size="40" fill="#1d1320">23.07</text><rect x="104" y="160" width="84" height="44" rx="8" fill="#c4122f"/><path d="M114 174h64M114 188h44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="m95 236 30-10 14 16 26-22 34 14" fill="none" stroke="#1d1320" stroke-width="2"/></g></svg>`,
+gast:`<svg viewBox="0 0 300 320" aria-hidden="true"><rect width="300" height="320" fill="#3b2a6b"/><circle cx="226" cy="62" r="27" fill="#fff1c9"/><path d="M0 190 74 92l44 58 52-76 130 126v120H0Z" fill="#5a489a"/><path d="m74 92 24 32-20-6-16 14-12-8ZM170 74l33 32-22-4-14 17-19-13Z" fill="#fff"/><path d="M0 236q80-40 160-14t140-8v106H0Z" fill="#e9e6f7"/><path d="M84 176h132v78H84Z" fill="#6e3423"/><path d="M150 176h66v78h-66Z" fill="#4c2015"/><path d="M66 184 150 122l84 62-10 9-74-53-74 53Z" fill="#fff"/><path d="M102 196h34v30h-34Z" fill="#ffc917"/><path d="M119 196v30M102 211h34" stroke="#4c2015" stroke-width="4"/><path d="M172 200h28v54h-28Z" fill="#1d1320"/><path d="M0 268q90-26 180-6t120-2v60H0Z" fill="#fff"/><path d="m190 274 5 8m3 8 5 8m-26-8 4 8m2 9 5 8" stroke="#8d82bd" stroke-width="6" stroke-linecap="round"/><g fill="#fff"><circle cx="36" cy="40" r="3"/><circle cx="92" cy="58" r="4"/><circle cx="140" cy="28" r="3"/><circle cx="262" cy="130" r="4"/><circle cx="24" cy="128" r="4"/><circle cx="180" cy="42" r="2"/></g></svg>`,
+koffer:`<svg viewBox="0 0 300 320" aria-hidden="true"><rect width="300" height="320" fill="#c4122f"/><path d="M0 232h300v88H0Z" fill="#8e0a20"/><path d="M110 118V92q0-14 14-14h52q14 0 14 14v26" fill="none" stroke="#1d1320" stroke-width="12"/><path d="M62 262h196l22 20H84Z" fill="#5f0514"/><g fill="#cfe8c4" stroke="#2f6b3a" stroke-width="3"><path d="m58 100 60-22 14 36-60 22ZM176 84l60 12-8 38-60-12Z"/></g><path d="M126 122q-14-46 26-48 38 0 30 48Z" fill="#ff6a3d"/><path d="M134 118q-4-30 18-34M152 118q2-22 14-28" stroke="#c43d17" stroke-width="4" fill="none"/><rect x="44" y="118" width="212" height="146" rx="13" fill="#2b1c2f"/><path d="M150 118h93q13 0 13 13v120q0 13-13 13h-93Z" fill="#1d1320"/><path d="M44 158h212" stroke="#54405a" stroke-width="4"/><rect x="82" y="146" width="24" height="26" rx="4" fill="#ffc917"/><rect x="194" y="146" width="24" height="26" rx="4" fill="#ffc917"/><g transform="rotate(7 150 214)"><rect x="118" y="182" width="64" height="66" fill="#fff"/><rect x="124" y="188" width="52" height="42" fill="#9fc6d8"/><path d="M132 230q18-24 36 0Z" fill="#1d1320"/><circle cx="150" cy="206" r="10" fill="#f0c4a0"/></g></svg>`};
+const show=(v,html)=>{view=v;app.innerHTML=html;$("#home").hidden=v==="home"||!S;$("#rep").hidden=!S;stat()};
+const top0=()=>{scrollTo(0,0);app.focus({preventScroll:true})};
+function login(msg=""){const u=get(KEY)||{};show("login",`<section class="intro"><h1>先登記，再開始練習</h1><p>請輸入真實姓名和學號，老師會用它們登記成績。</p><form id="lf" class="sheet" novalidate><label for="nm">姓名</label><input id="nm" autocomplete="name" value="${esc(u.name)}"><label for="sid">學號</label><input id="sid" autocomplete="off" autocapitalize="characters" value="${esc(u.sid)}"><p id="lm" class="err" role="alert">${esc(msg)}</p><button class="go" id="ok">開始</button></form></section>`);
+ $("#lf").onsubmit=async e=>{e.preventDefault();const name=$("#nm").value.normalize("NFKC").trim().replace(/\s+/g," "),sid=$("#sid").value.normalize("NFKC").replace(/\s/g,"").toUpperCase(),m=t=>$("#lm").textContent=t;
+  if([...name].length<2){m("請輸入完整的姓名。");return $("#nm").focus()}if(!/^[A-Z0-9]{6,12}$/.test(sid)){m("學號應該是 6 到 12 個數字或英文字母，請再檢查一次。");return $("#sid").focus()}
+  const b=$("#ok");b.disabled=true;b.textContent="確認中…";let r=null;try{r=await pull(name,sid)}catch(e){}
+  if(r&&r.known===false){b.disabled=false;b.textContent="開始";return m("班級名單裡找不到這組姓名和學號。請檢查有沒有打錯，還是不行就告訴老師。")}
+  enter(name,sid);if(r)merge(r);home();top0();flush()}}
+const rule=()=>open_()?"計分到 2027 年 1 月 14 日 23:59 為止。60 句都練過一次，就有 70 分；之後練得越多次，成績越高。":"計分已經在 2027 年 1 月 14 日 23:59 截止。你還是可以繼續練習，但不再計入成績。";
+function home(){if(!S)return login();const n=nDone();show("home",`<section class="intro"><h1>選一個開頭，把故事寫完</h1><p>每次從四個情節裡選一個，試著寫成德文。寫錯沒關係，我會一步一步帶你改到正確。</p><div class="sheet prog"><p><b>${esc(S.name)}</b>　${esc(S.sid)}　<button class="link" id="out">不是我，換人</button></p><p class="n"><b>${n}</b> / 60 句練過了，總共練了 ${sum()} 次</p><div class="meter" role="img" aria-label="60 句中練過 ${n} 句"><i style="width:${n/.6}%"></i></div><p>${n===60?"已經達到 70 分的基本要求。":`再練 ${60-n} 個沒練過的句子，就達到 70 分的基本要求。`}${rule()}</p></div>${S.run&&!S.run.end?`<div><button class="go" id="res">繼續「${st().t}」</button></div>`:""}</section><section class="covers">${STORIES.map(s=>`<button class="cover" data-s="${s.id}">${pic[s.id]}<span><h2 lang="de">${s.t}</h2>${s.sub}<br><b>${nDone(x=>x.startsWith(s.id+"-"))} / 20 句練過</b></span></button>`).join("")}</section>`);
+ $("#out").onclick=()=>{put(KEY,{out:1});S=null;login();top0()};if($("#res"))$("#res").onclick=()=>{play();top0()};
+ document.querySelectorAll(".cover").forEach(b=>b.onclick=()=>start(b.dataset.s))}
+function start(id){S.run={id,i:0,done:[],cur:null,zh:false};save();play();top0()}
+const para=(a)=>`<p lang="de">${a[0]}</p>${S.run.zh?`<p class="zh">${a[1]}</p>`:""}`;
+function story(){const r=S.run,s=st();let h=para(s.open);s.steps.forEach((x,i)=>{if(i>r.i)return;if(x.s)h+=(i===r.i&&!r.end?`<div id="new" style="margin-top:12px">${para(x.s)}</div>`:para(x.s));if(r.done[i]!=null){const o=x.o[r.done[i]];h+=`<p lang="de"><mark>${esc(o[1].split("|")[0])}</mark></p>`;if(r.end&&i===4)h+=para([o[6],o[7]])}});return h}
+const newCur=o=>({o,tries:0,first:"",firstPct:0,lv:{},chunk:0,sk:0,sol:0,flag:0,text:"",msg:"",chips:null,ok:0});
+function play(){const r=S.run;if(r.end)return fin();const c=r.cur;load(r.id).catch(()=>{});
+ show("play",`<div class="play"><section class="sheet story"><h2 lang="de">${st().t}</h2><div>${story()}</div><button class="link" id="tz">${r.zh?"隱藏中文":"顯示中文"}</button></section><section class="sheet" id="work"><div class="bar" role="img" aria-label="第 ${r.i+1} 句，共 5 句">${[0,1,2,3,4].map(i=>`<i class="${i<r.i||(i===r.i&&c?.ok)?"d":""}"></i>`).join("")}</div>${c?work(c):`<h3>接下來發生什麼事？</h3><div class="opts">${step().o.map((o,i)=>`<button data-o="${i}">${o[0]}<small>${(n=>n?`練過 ${n} 次`:"還沒練過")(S.cnt[sid_(S.run.id,S.run.i,i)])}</small></button>`).join("")}</div>`}</section></div>`);
+ $("#tz").onclick=()=>{r.zh=!r.zh;save();play()};
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{r.cur=newCur(+b.dataset.o);save();play();$("#de")?.focus()});if(c)bind(c)}
+const row=x=>`<dt lang="de">${x[0]}</dt><dd>${x[1]}</dd>`;
+const skel=v=>v.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>w[0]+"_".repeat(w.length-1));
+function work(c){const o=opt(),K=o[2].replace(/^L\d+ /,""),b=o[4].split(";").map(x=>{const i=x.lastIndexOf("=");return[x.slice(0,i),x.slice(i+1)]});
+ if(c.ok){const vs=o[1].split("|"),note=o[10]?.[c.v],alt=note?[]:vs.filter(v=>v!==c.v);return`<h3>寫對了！</h3><button class="go nxt" id="next">${S.run.i===4?"看結局 →":"下一句 →"}</button><p class="big" lang="de">${esc(c.v)}</p><p class="zh">${o[0]}</p>${note?`<p class="say">${note}（朗讀唸的是動詞表的說法。）</p>`:""}${c.first!==c.v?`<p class="zh">你一開始寫的是：<span lang="de">${esc(c.first)}</span></p>`:""}<div class="box"><b lang="de">${K}</b><br>${o[3]}<br><span class="zh"><span lang="de">${SRC[o[2]][0]}</span><br>${o[2].slice(0,3)} 例句：<span lang="de">„${SRC[o[2]][1]}“</span></span><b class="sub">這句用到的課文生詞</b><dl>${o[8].map(w=>row([w[0],w[1]+`（${w[2]} ${w[3]}）`])).join("")}</dl></div>${alt.length?`<p class="zh">也可以說：<span lang="de">${esc(alt[0])}</span></p>`:""}<div class="row"><button id="say">朗讀</button><button id="slow">慢速朗讀</button><span id="sm" role="status"></span></div>`}
+ return`<p class="task">${o[0]}</p><p class="zh">這句會用到 ${o[8].length} 個課文生詞：${o[8].map(w=>w[2]+" "+w[3]).join("、")}</p>${o[9]?`<p class="say">先告訴你這個字：${o[9].map(w=>`<b lang="de">${w[0]}</b> ${w[1]}`).join("、")}</p>`:""}${c.sol===1?`<div class="box"><p>看清楚動詞的位置和字尾，記在腦中，再自己寫一次。</p><p class="big" lang="de">${esc(o[1].split("|")[0])}</p><button class="go" id="mem">記住了，我自己寫</button></div>`:`<label for="de">用德文寫寫看</label><textarea id="de" lang="de" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(c.text)}</textarea><div class="row uml">${["ä","ö","ü","ß"].map(x=>`<button data-u="${x}" aria-label="輸入 ${x}">${x}</button>`).join("")}<button class="go" id="chk">檢查</button></div>`}
+ <div aria-live="polite">${c.msg?`<div class="say">${c.chips?`<div class="chips" lang="de" style="margin-bottom:10px">${c.chips.map(x=>`<span class="${x.k}">${esc(x.w)}</span>`).join("")}</div>`:""}${c.msg}</div>`:""}</div>
+ ${c.chunk?`<div class="box"><b>動詞</b><dl>${b.slice(0,1).map(row).join("")}</dl><b class="sub">課文生詞</b><dl>${o[8].map(w=>row([w[0],w[1]+`（${w[2]} ${w[3]}）`])).join("")}</dl>${b.length>1?`<b class="sub">其他</b><dl>${b.slice(1).map(row).join("")}</dl>`:""}</div>`:""}${c.sk&&c.sol!==1?`<div class="box"><b>句子骨架</b><p class="sk" lang="de">${skel(o[1].split("|")[0])}</p></div>`:""}
+ <div class="row">${c.chunk?"":`<button id="h1">給我詞塊</button>`}${c.chunk&&!c.sk?`<button id="h2">給我句子骨架</button>`:""}${c.tries>=3&&c.sol!==1?`<button id="h3">看答案</button>`:""}${c.tries?`<button class="link" id="flag" ${c.flag?"disabled":""}>${c.flag?"已記進報告，老師可以看到":"我覺得我的句子也對"}</button>`:`<button class="link" id="back">換一個情節</button>`}</div><p class="zh">整句改到正確後，這裡就會出現「${S.run.i===4?"看結局":"下一句"}」按鈕。</p>`}
+const q=w=>`<b lang="de">${esc(w)}</b>`;
+function say(r,n){const T=r.tip?r.tip+" ":"";switch(r.type){
+ case"empty":return"先寫幾個你知道的詞，不完整也沒關係。";case"zh":return"這裡要寫德文。不知道從哪裡開始的話，可以按「給我詞塊」。";
+ case"split":return`${q(r.u)} 是可分動詞。在主要句裡要拆開：動詞放第二位，${q(r.p)} 放到最後。`;
+ case"miss":{const e=n>0?"":r.ext.length?"劃掉的詞可能說得通，不過這一句要練習課文裡的說法。":"";return`${e}${n<1?`還少了 ${r.n} 個詞。先想其中一個：${T||"看看中文句子，還有哪個意思沒寫到？"}`:n<2?`${T}這個詞以 ${q(r.t[0])} 開頭，有 ${r.t.length} 個字母。`:`這個詞是 ${q(r.t)}。把它放進句子裡。`}`}
+ case"extra":return`${q(r.u)} 在這個句子裡不需要，把它拿掉。`;
+ case"form":if(r.uml)return`${q(r.u)} 幾乎對了。注意變音（ä、ö、ü）或 ß。`;return n<1?`詞都找到了。現在看 ${q(r.u)} 的形式：${T||"注意主詞、格或單複數，字尾要變。"}`:n<2?`${T}正確形式的開頭是 ${q(r.t.slice(0,Math.max(1,r.t.length-2)))}，總共 ${r.t.length} 個字母。`:`正確的形式是 ${q(r.t)}。`;
+ case"order":return n<1?`每個詞都對了，只剩順序。主要句的變位動詞放第二位；過去分詞、不定式和可分前綴放最後。有 dass 或疑問詞的子句，變位動詞放最後。`:r.good?`到 ${q(r.good)} 為止都對。下一個詞是 ${q(r.next)}。`:`句子可以從 ${q(r.next)} 開始。`;
+ case"case":return n<1?`只剩大小寫。句首和名詞要大寫，其他的詞小寫。看看 ${r.us.map(q).join("、")}。`:`應該寫成 ${r.ts.map(q).join("、")}。`;
+ case"comma":return r.need?`最後一步：${q(r.w)} 後面要加逗號，因為後面是子句或 zu 不定式。`:`${q(r.w)} 後面不需要逗號。`}}
+function bind(c){const o=opt(),re=()=>{save();play()},ta=$("#de"),on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
+ if(ta){ta.oninput=()=>{c.text=ta.value;save()};ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}};
+  document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ta.setRangeText(b.dataset.u,ta.selectionStart,ta.selectionEnd,"end");c.text=ta.value;save();ta.focus()})}
+ const go=()=>{const r=check(c.text,o);if(r.type!=="empty"&&r.type!=="zh"){c.tries++;if(c.tries===1){c.first=c.text.trim();c.firstPct=r.pct}}
+  if(r.type==="ok"){c.ok=1;c.v=r.v;c.pts=Math.max(3,c.sol?3:10-(c.tries-1)-c.chunk-2*c.sk);S.log.push({t:new Date().toLocaleString("zh-TW",{hour12:false}),s:st().t,zh:o[0],k:o[2],first:c.first,fp:c.firstPct,n:c.tries,h:[c.chunk&&"詞塊",c.sk&&"骨架",c.sol&&"答案"].filter(Boolean).join("、"),pts:c.pts,flag:c.flag||"",v:c.v});S.run.done[S.run.i]=c.o;const x=sid_(S.run.id,S.run.i,c.o),L=S.log[S.log.length-1];if(open_())S.cnt[x]=(S.cnt[x]||0)+1;if(API)S.q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),s:x,t:new Date().toISOString(),n:c.tries,h:L.h,p:L.pts,f:L.first,v:L.flag});re();flush();$("#work").scrollIntoView({block:"start"});$("#next").focus({preventScroll:true});return}
+  const n=c.lv[r.key]||0;c.lv[r.key]=n+1;c.msg=say(r,n);c.chips=r.chips||null;re();const t=$("#de");t.focus();t.setSelectionRange(t.value.length,t.value.length)};
+ on("#chk",go);on("#h1",()=>{c.chunk=1;re()});on("#h2",()=>{c.sk=1;re()});on("#h3",()=>{c.sol=1;c.msg="";c.chips=null;c.text="";re()});on("#mem",()=>{c.sol=2;re();$("#de").focus()});
+ on("#back",()=>{S.run.cur=null;re()});on("#flag",()=>{c.flag=c.text.trim();re()});on("#say",()=>speak(c,1));on("#slow",()=>speak(c,.75));
+ on("#next",()=>{au.pause();const r=S.run;r.cur=null;if(r.i===4)r.end=1;else r.i++;save();play();const e=$("#new");if(e)e.scrollIntoView({block:"start"});else top0()})}
+const au=new Audio(),snd={};
+const load=id=>snd[id]||(snd[id]=fetch(`audio-${id}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete snd[id];throw e}));
+async function speak(c,v){const m=$("#sm"),k=Math.max(0,opt()[1].split("|").indexOf(c.v));m.textContent="";try{const d=await load(S.run.id);au.src="data:audio/mpeg;base64,"+d[`${S.run.i}-${c.o}-${k}`];au.defaultPlaybackRate=au.playbackRate=v;await au.play()}catch(e){if(e?.name!=="AbortError")m.textContent="錄音無法播放，請再按一次。"}}
+function fin(){const r=S.run,s=st(),L=S.log.slice(-5),sum=L.reduce((a,x)=>a+x.pts,0);
+ show("end",`<div class="end"><section class="sheet story"><h2 lang="de">${s.t}</h2><div>${story()}</div><button class="link" id="tz">${r.zh?"隱藏中文":"顯示中文"}</button></section><section class="sheet"><h2>這個故事你寫了五句</h2><p class="score">${sum} / 50</p><p class="zh">這是這一輪的正確度，只供參考；成績看的是練習次數。</p><p>看中文，先說出德文，再點開對答案。</p><div>${s.steps.map((x,i)=>{const o=x.o[r.done[i]];return`<details><summary>${o[0]}</summary><p lang="de"><b>${esc(o[1].split("|")[0])}</b><br>${o[2]}<br><span class="zh">${o[8].map(w=>w[0]+"（"+w[1]+"）").join("、")}</span></p></details>`}).join("")}</div><div class="row"><button class="go" id="again">換別的情節再寫一次</button><button id="other">選另一個故事</button></div></section></div>`);
+ $("#tz").onclick=()=>{r.zh=!r.zh;save();fin()};$("#again").onclick=()=>start(r.id);$("#other").onclick=()=>{home();top0()}}
+const lab=t=>{t.querySelectorAll("tbody td").forEach(d=>d.dataset.l=t.rows[0].cells[d.cellIndex].textContent)};
+function report(){const L=S.log;show("rep",`<div class="end"><section class="sheet"><h2>學習報告</h2><p>${esc(S.name)} ${esc(S.sid)}</p><p>${rule()}</p>${STORIES.map(s=>`<h3 lang="de">${s.t}</h3><div class="grid">${s.steps.map((p,i)=>p.o.map((o,j)=>{const n=S.cnt[sid_(s.id,i,j)]||0;return`<span class="${n?"y":""}" title="${esc(o[0])}">${i+1}${"abcd"[j]}<b>${n}</b></span>`}).join("")).join("")}</div>`).join("")}<p class="zh">數字是每一句練過的次數。例如 3b 是第三步的第二個選項。</p>${L.length?`<p>寫完 ${L.length} 句，這台裝置上平均 ${(L.reduce((a,x)=>a+x.pts,0)/L.length).toFixed(1)} 分（每句滿分 10 分）。</p><div class="scroll"><table class="stack"><thead><tr><th>句子</th><th>第一次寫的</th><th>檢查次數</th><th>用過的提示</th><th>分數</th></tr></thead><tbody>${L.map(x=>`<tr><td><span lang="de">${esc(x.v)}</span><br><span class="zh">${esc(x.k)}</span></td><td lang="de">${esc(x.first)}${x.flag?`<br><span class="zh">學生認為也對：${esc(x.flag)}</span>`:""}</td><td>${x.n}</td><td>${x.h||"無"}</td><td>${x.pts}</td></tr>`).join("")}</tbody></table></div><div class="row"><button class="go" id="cp">複製報告</button><span id="cpm" role="status"></span></div>`:`<p>還沒有紀錄。寫完第一句，這裡就會出現結果。</p>`}</section></div>`);
+ const t=$("table");if(t)lab(t);if($("#cp"))$("#cp").onclick=async()=>{const x=[["姓名","學號","時間","故事","中文","詞塊","第一次寫的","第一次正確率","檢查次數","提示","分數","學生認為也對"],...L.map(x=>[S.name,S.sid,x.t,x.s,x.zh,x.k,x.first,x.fp+"%",x.n,x.h,x.pts,x.flag])].map(r=>r.map(c=>String(c).replace(/\s+/g," ")).join("\t")).join("\n");try{await navigator.clipboard.writeText(x);$("#cpm").textContent="已複製，可以貼到試算表。"}catch(e){$("#cpm").textContent="無法複製，請改用截圖。"}}}
+$("#home").onclick=()=>{home();top0()};$("#rep").onclick=()=>{report();top0()};
+{const u=get(KEY);if(u&&u.sid&&u.name&&!u.out){enter(u.name,u.sid);home();flush();pull(u.name,u.sid).then(r=>{if(r.known===false){S=null;login("班級名單裡找不到這組姓名和學號，請檢查一次。")}else{merge(r);if(view==="home")home()}}).catch(()=>{})}else login()}
+}
+</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>
